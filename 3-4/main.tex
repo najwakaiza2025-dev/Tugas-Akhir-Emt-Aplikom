@@ -1,0 +1,317 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+
+\title{Tugas Aplikom}
+\author{Najwa Kaiza Saputri [FMIPA 2025]}
+\date{December 2026}
+
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\usepackage{hyperref}
+\usepackage{enumitem}
+
+\title{Menyelesaikan Masalah-Masalah Aljabar Menggunakan EMT}
+\author{Najwa Kaiza Saputri \\ NIM: 25030630015 \\ Prodi: Matematika \\ Mata Kuliah: Aplikasi Komputer}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section*{Pendahuluan}
+Euler Math Toolbox (EMT) merupakan perangkat lunak matematika yang mampu melakukan perhitungan numerik maupun simbolik secara terintegrasi. Dalam pembelajaran Aljabar, EMT berperan sebagai alat bantu untuk menyederhanakan, menjabarkan, memfaktorkan, serta menyelesaikan berbagai bentuk persamaan dan pertidaksamaan secara sistematis. Melalui EMT, mahasiswa dapat memahami hubungan antara konsep teoretis aljabar dengan implementasi komputasionalnya.
+
+EMT memiliki antarmuka baris perintah (command line) yang memungkinkan pengguna menuliskan ekspresi matematika secara langsung. Untuk perhitungan simbolik, EMT terintegrasi dengan Computer Algebra System (CAS) bernama Maxima, yang diaktifkan melalui awalan \texttt{\&}. Sementara itu, output dalam bentuk LaTeX dapat ditampilkan menggunakan awalan \texttt{\$\&}.
+
+Notebook ini disusun sebagai laporan tugas yang mencakup operasi bentuk aljabar, fungsi matematika, bilangan kompleks, matematika simbolik, fungsi buatan sendiri, penyelesaian persamaan dan pertidaksamaan, manipulasi matriks dan vektor, hingga penerapan aljabar dalam kehidupan sehari-hari. Setiap bab dilengkapi dengan contoh, perintah EMT, hasil, dan interpretasi.
+
+\tableofcontents
+\newpage
+
+\section{Operasi Bentuk-Bentuk Aljabar}
+
+\subsection{Menyederhanakan Bentuk Aljabar}
+Menyederhanakan bentuk aljabar dilakukan dengan menggunakan sifat-sifat operasi aljabar dan aturan pangkat sehingga diperoleh bentuk yang lebih sederhana dan ekuivalen. Dalam EMT, operasi aljabar dapat dilakukan menggunakan operator dasar seperti \texttt{+}, \texttt{-}, \texttt{*}, \texttt{/}, dan \texttt{\^}. Untuk perhitungan simbolik, EMT menggunakan kemampuan aljabar simbolik sehingga variabel tetap dipertahankan sebagai simbol.
+
+Sebagai contoh, bentuk berikut dapat disederhanakan dengan mengalikan koefisien dan menggunakan sifat perpangkatan:
+\begin{verbatim}
+>&6*x^(-3)*y^5*(-7*x^2*y^(-9))
+\end{verbatim}
+
+Hasil:
+\[
+-42x^{-1}y^{-4} = \frac{-42}{xy^4}
+\]
+
+Interpretasi: Koefisien menghasilkan \(6 \times (-7) = -42\), sedangkan pangkat masing-masing variabel dijumlahkan: \(x^{-3} \cdot x^{2} = x^{-1}\) dan \(y^{5} \cdot y^{-9} = y^{-4}\). Sehingga bentuk akhirnya dapat ditulis sebagai \(-42x^{-1}y^{-4} = \frac{-42}{xy^4}\).
+
+Dalam aljabar, bentuk seperti \(6x^{-3}y^{5}\) disebut monomial, yaitu bentuk aljabar yang terdiri dari satu suku. Operasi perkalian monomial dilakukan dengan mengalikan koefisien dan menjumlahkan pangkat variabel yang sama. Konsep ini sejalan dengan Hukum Eksponen:
+\[
+a^m \cdot a^n = a^{m+n}, \quad (a^m)^n = a^{mn}, \quad \frac{a^m}{a^n} = a^{m-n} \text{ untuk } a \neq 0.
+\]
+
+\subsection{Menjabarkan Bentuk Aljabar}
+Menjabarkan bentuk aljabar berarti mengubah bentuk perkalian beberapa faktor menjadi bentuk penjumlahan atau pengurangan suku-suku dengan menggunakan sifat distributif. Secara umum, \(a(b+c)=ab+ac\). EMT menyediakan fungsi \texttt{expand()} untuk menjabarkan bentuk aljabar secara simbolik.
+
+\begin{verbatim}
+>&expand((6*x^(-3)+y^5)*(-7*x^2-y^(-9)))
+\end{verbatim}
+
+Setiap suku pada faktor pertama dikalikan dengan setiap suku pada faktor kedua. Fungsi \texttt{expand()} secara otomatis melakukan proses penjabaran dan menghasilkan bentuk aljabar yang ekuivalen dengan bentuk awal.
+
+\section{Perhitungan Numerik dan Fungsi Matematika}
+
+\subsection{Bentuk Umum Command Line}
+Command line pada EMT dapat terdiri atas satu atau beberapa perintah. Beberapa perintah dalam satu baris dapat dipisahkan menggunakan tanda titik koma (\texttt{;}) atau koma. Tanda titik koma digunakan untuk menjalankan perintah tanpa menampilkan hasilnya, sedangkan hasil perintah terakhir akan ditampilkan jika tidak diakhiri dengan titik koma.
+
+Variabel dapat diberikan nilai menggunakan tanda \texttt{=} atau \texttt{:=}. Pada notebook ini digunakan \texttt{:=} agar lebih jelas membedakan proses pemberian nilai kepada variabel.
+
+\begin{verbatim}
+>r:=2;
+>h:=4;
+>pi*r^2*h/3
+\end{verbatim}
+
+Hasil: \(16.7551608191\).
+
+Interpretasi: Variabel \(r\) diberi nilai 2 dan \(h\) diberi nilai 4. Selanjutnya EMT menghitung \(\frac{\pi r^2 h}{3}\) dan menghasilkan nilai numerik \(16.7551608191\).
+
+\subsection{Urutan Eksekusi Perintah}
+Perintah pada EMT dijalankan sesuai urutan eksekusi. Nilai suatu variabel dapat berubah setelah diberikan nilai baru. Simbol \texttt{\%} digunakan untuk merujuk pada hasil perhitungan sebelumnya.
+
+\begin{verbatim}
+>x := 1; x := cos(x)
+\end{verbatim}
+
+Hasil: \(0.540302305868\).
+
+Interpretasi: Mula-mula \(x=1\). Setelah dihitung \(\cos(x)\), nilai \(x\) berubah menjadi \(\cos(1) \approx 0.5403\). Ketika perintah berikutnya dijalankan, nilai baru tersebut digunakan sebagai masukan fungsi \(\cos()\).
+
+\section{Fungsi Matematika}
+
+\subsection{Operasi Dasar}
+EMT menyediakan berbagai operator matematika untuk perhitungan numerik maupun simbolik:
+\begin{itemize}
+\item \texttt{+} untuk penjumlahan
+\item \texttt{-} untuk pengurangan
+\item \texttt{*} untuk perkalian
+\item \texttt{/} untuk pembagian
+\item \texttt{\^} untuk perpangkatan
+\item \texttt{!} untuk faktorial
+\end{itemize}
+Penggunaan tanda kurung sangat penting untuk memastikan urutan operasi.
+
+\begin{verbatim}
+>(cos(pi/4)+1)^3*(sin(pi/4)+1)^2
+\end{verbatim}
+
+Hasil: \(14.4978445072\).
+
+Interpretasi: EMT mengikuti urutan operasi matematika; tanda kurung digunakan agar bagian tertentu dihitung terlebih dahulu.
+
+\subsection{Fungsi Matematika Standar}
+EMT menyediakan fungsi matematika standar, antara lain:
+\begin{itemize}
+\item Trigonometri: \texttt{sin}, \texttt{cos}, \texttt{tan}, \texttt{arctan}, \texttt{arcsin}, \texttt{arccos}
+\item Logaritma dan eksponensial: \texttt{log}, \texttt{exp}, \texttt{log10}
+\item Akar: \texttt{sqrt}
+\item Pembulatan: \texttt{floor}, \texttt{ceil}, \texttt{round}
+\item Nilai mutlak: \texttt{abs}
+\item Bilangan kompleks: \texttt{re}, \texttt{im}, \texttt{conj}, \texttt{arg}
+\end{itemize}
+
+\begin{verbatim}
+>sqrt(sin(10°)/cos(20°))
+\end{verbatim}
+
+Hasil: \(0.429875017772\).
+
+Fungsi trigonometri dalam EMT menggunakan satuan radian secara default. Untuk menggunakan derajat, dapat digunakan simbol derajat (\(^\circ\)) atau mengalikan dengan \(\frac{\pi}{180}\).
+
+\subsection{Perhitungan Pecahan Secara Eksak}
+Selain hasil desimal, EMT dapat menampilkan hasil pecahan eksak menggunakan perintah \texttt{fraction}.
+
+\begin{verbatim}
+>1/3+1/7
+>fraction(%)
+\end{verbatim}
+
+Hasil: \(0.47619047619\) dan \(\frac{10}{21}\).
+
+Interpretasi: Hasil \(\frac{1}{3} + \frac{1}{7} = \frac{10}{21}\) ditampilkan dalam bentuk pecahan eksak.
+
+\subsection{Format Hasil Perhitungan}
+Format output dapat diubah menggunakan \texttt{defformat} (default, 12 digit) dan \texttt{longestformat} (16 digit).
+
+\begin{verbatim}
+>defformat; pi
+>longestformat; pi
+\end{verbatim}
+
+Hasil: \(3.14159265359\) dan \(3.141592653589793\).
+
+\section{Bilangan Kompleks}
+
+\subsection{Definisi Bilangan Kompleks}
+Bilangan kompleks berbentuk
+\[
+z = a + bi
+\]
+dengan \(a\) bagian riil, \(b\) koefisien imajiner, dan \(i = \sqrt{-1}\). Dalam EMT, satuan imajiner ditulis dengan huruf \texttt{I}.
+
+Bilangan kompleks memiliki representasi:
+\begin{enumerate}
+\item Bentuk Rectangular: \(z = a + bi\)
+\item Bentuk Polar: \(z = r(\cos\theta + i\sin\theta)\)
+\item Bentuk Eksponensial: \(z = re^{i\theta}\)
+\end{enumerate}
+dengan \(r = |z| = \sqrt{a^2 + b^2}\) adalah modulus dan \(\theta = \arg(z)\) adalah argumen.
+
+\subsection{Operasi pada Bilangan Kompleks}
+Diberikan \(z = 2 + 3i\). Tentukan bagian riil, imajiner, konjugat, dan argumen.
+
+\begin{verbatim}
+>z=2+3*I;
+>re(z)
+>im(z)
+>conj(z)
+>arg(z)
+>deg(arg(z))
+\end{verbatim}
+
+Hasil: \(Re(z)=2\), \(Im(z)=3\), konjugat \(2-3i\), argumen \(\approx 0.9828\) rad dan \(\approx 56.31^\circ\).
+
+\subsection{Akar Bilangan Negatif}
+\begin{verbatim}
+>sqrt(complex(-1))
+\end{verbatim}
+
+Hasil: \(6.123233995736766\times 10^{-17}+1i\).
+
+Interpretasi: Hasil mendekati \(0 + i = i\). Bagian \(6.12 \times 10^{-17}\) muncul akibat pembulatan numerik.
+
+\section{Matematika Simbolik}
+
+\subsection{Pengantar Maxima}
+EMT menggunakan Maxima sebagai CAS. Perintah simbolik diawali dengan \texttt{\&}, dan output LaTeX dengan \texttt{\$\&}. Maxima adalah sistem aljabar komputer yang dikembangkan sejak tahun 1960-an. Maxima sering digunakan untuk manipulasi ekspresi simbolik, penyelesaian persamaan, kalkulus (turunan, integral, limit), aljabar linear, dan teori bilangan.
+
+\subsection{Menyederhanakan dan Menjabarkan Ekspresi}
+Sederhanakan dan jabarkan \((x+1)(x-2)\).
+\begin{verbatim}
+>$&expand((x+1)*(x-2))
+\end{verbatim}
+Hasil:
+\[
+x^2 - x - 2
+\]
+
+\subsection{Turunan Secara Simbolik}
+Tentukan turunan dari \(\frac{x^3 - 1}{x + 1}\).
+\begin{verbatim}
+>$&diff((x^3-1)/(x+1),x)
+\end{verbatim}
+Hasil:
+\[
+\frac{3x^2}{x+1} - \frac{x^3 - 1}{(x+1)^2}
+\]
+Sederhanakan dengan \texttt{ratsimp}:
+\begin{verbatim}
+>$&diff((x^3-1)/(x+1),x)|ratsimp
+\end{verbatim}
+Hasil:
+\[
+\frac{2x^3 + 3x^2 + 1}{x^2 + 2x + 1}
+\]
+
+\subsection{Faktorisasi}
+\begin{verbatim}
+>$&factor(x^2+9*x+20)
+\end{verbatim}
+Hasil:
+\[
+(x+4)(x+5)
+\]
+
+\section{Fungsi Buatan Sendiri}
+
+\subsection{Definisi Fungsi Numerik}
+Fungsi numerik didefinisikan dengan \texttt{function f(x) := ekspresi}. Definisikan \(f(x) = x\sqrt{x^2 + 1}\).
+\begin{verbatim}
+>function f(x):=x*sqrt(x^2+1)
+>f(2)
+\end{verbatim}
+Hasil: \(4.47213595499958\).
+
+Interpretasi: \(f(2) = 2\sqrt{5} \approx 4.4721\). Dalam EMT terdapat dua cara mendefinisikan fungsi: fungsi numerik (\texttt{function f(x) := ...}) untuk perhitungan numerik, dan fungsi simbolik (\texttt{f(x) \&= ...}) untuk perhitungan simbolik dengan Maxima.
+
+\subsection{Fungsi pada Vektor}
+\begin{verbatim}
+>f(0:0.1:1)
+\end{verbatim}
+Hasil: vektor \([0, 0.1005, 0.2040, 0.3132, 0.4308, 0.5590, 0.6997, 0.8545, 1.0245, 1.2108, 1.4142]\). Fungsi vektorisasi otomatis diterapkan pada setiap elemen vektor.
+
+\section{Persamaan dan Sistem Persamaan}
+
+\subsection{Persamaan Kuadrat}
+Tentukan penyelesaian dari \(x^2 + 2x = 4\).
+\begin{verbatim}
+>$&solve(x^2+2*x=4,x)
+\end{verbatim}
+Hasil:
+\[
+[x = -\sqrt{5} - 1, \; x = \sqrt{5} - 1]
+\]
+Solusi numeriknya \(x \approx -3.236\) dan \(x \approx 1.236\).
+
+\subsection{Sistem Persamaan}
+Selesaikan sistem
+\[
+\begin{cases}
+x + y = 3 \\
+x^2 + y^2 = 5
+\end{cases}
+\]
+\begin{verbatim}
+>$&solve([x+y=3, x^2+y^2=5], [x,y])
+\end{verbatim}
+Hasil:
+\[
+[[x = 2, y = 1], [x = 1, y = 2]]
+\]
+Terdapat dua pasangan solusi \((x,y)\) yang memenuhi persamaan.
+
+\section{Pertidaksamaan}
+
+\subsection{Pertidaksamaan Kuadrat}
+Tentukan himpunan penyelesaian \(x^2 - 1 > 0\).
+\begin{verbatim}
+>&fourier_elim([x^2-1>0], [x])
+\end{verbatim}
+Hasil: \texttt{[1 < x] or [x < -1]}. Himpunan penyelesaian \((-\infty, -1) \cup (1, \infty)\).
+
+Pertidaksamaan kuadrat \(ax^2 + bx + c > 0\) dapat diselesaikan dengan: (1) membentuk akar-akar persamaan, (2) membuat garis bilangan dan menentukan tanda pada setiap interval, (3) menentukan interval yang sesuai dengan tanda pertidaksamaan.
+
+\subsection{Sistem Pertidaksamaan}
+\begin{verbatim}
+>$&fourier_elim([y-x<5, x-y<7, 10<y], [x,y])
+\end{verbatim}
+Kondisi yang harus dipenuhi \(x\) dan \(y\) secara bersamaan. \texttt{fourier\_elim} adalah fungsi dalam Maxima yang digunakan untuk mengeliminasi variabel dari sistem pertidaksamaan linear. Fungsi ini sangat berguna untuk menyelesaikan sistem pertidaksamaan dengan banyak variabel.
+
+\section{Matriks dan Vektor}
+
+\subsection{Vektor dan Matriks}
+\begin{verbatim}
+>v=[4,5,6,3,2,1]
+>A=[1,2;3,4]
+\end{verbatim}
+Hasil: vektor \([4,5,6,3,2,1]\) dan matriks \(\begin{pmatrix}1&2\\3&4\end{pmatrix}\).
+
+Dalam EMT, matriks dan vektor adalah tipe data fundamental. Beberapa cara membuat matriks: matriks \(2\times2\) dengan \texttt{A=[1,2;3,4]}.
+
+\end{document}
+
+

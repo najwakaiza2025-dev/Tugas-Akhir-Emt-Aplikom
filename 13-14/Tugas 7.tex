@@ -1,0 +1,631 @@
+\documentclass[12pt, a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[indonesian]{babel}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{float}
+
+\geometry{top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm}
+
+% Konfigurasi tampilan kode EMT
+\lstdefinestyle{emtstyle}{
+    backgroundcolor=\color{gray!10},
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    frame=single,
+    rulecolor=\color{gray!40},
+    keepspaces=true,
+    showstringspaces=false
+}
+\lstset{style=emtstyle}
+
+\begin{document}
+
+% ==================== HALAMAN JUDUL / HEADER ====================
+\begin{center}
+    {\LARGE \textbf{PERHITUNGAN STATISTIKA DENGAN MENGGUNAKAN EMT}} \\[0.5cm]
+    \begin{tabular}{ll}
+        \textbf{NAMA} & : Najwa Kaiza Saputri \\
+        \textbf{NIM} & : 25030630015 \\
+        \textbf{Prodi/Kelas} & : Matematika E \\
+        \textbf{Mata Kuliah} & : Aplikasi Komputer \\
+    \end{tabular}
+\end{center}
+\vspace{0.5cm}
+
+% ==================== PENDAHULUAN ====================
+\section*{Pendahuluan}
+Euler Math Toolbox (EMT) merupakan perangkat lunak komputasi numerik dan simbolik yang menyediakan paket prosedur serta fungsi statistika yang komprehensif sebagai alternatif pengolahan dan visualisasi data statistika. Melalui lingkungan kerja notebook interaktif, EMT memadukan bahasa pemrograman berbasis matriks dengan sistem aljabar komputer (CAS) dan kapabilitas grafik tingkat lanjut. Rangkuman ini disusun secara sistematis dengan struktur sub-bab terperinci yang mencakup seluruh topik inti dari materi referensi mulai dari pengelolaan data matriks, pembacaan dan penulisan berkas/web, analisis statistika deskriptif, distribusi probabilitas kontinu maupun diskrit, visualisasi grafik beragam, analisis regresi dan korelasi, pemrograman fungsi kustom, simulasi Monte Carlo, hingga pengujian hipotesis dan metode numerik stokastik. Setiap sub-bab dilengkapi penjelasan konseptual, variasi perintah EMT yang valid, contoh keluaran numerik, serta penjelasan hasil visualisasinya.
+
+% ==================== TUJUAN PEMBELAJARAN ====================
+\section*{Tujuan Pembelajaran}
+\begin{enumerate}
+    \item Menyimpan data dalam bentuk matriks, untuk dianalisis lebih lanjut;
+    \item Menghasilkan data acak (simulasi) dengan menggunakan fungsi distribusi tertentu;
+    \item Membaca data yang tersimpan di dalam berkas dengan berbagai format (teks biasa, CSV, dsb.) untuk dianalisis lebih lanjut;
+    \item Membaca data dari Internet untuk dianalisis lebih lanjut;
+    \item Melakukan perhitungan terkait analisis data statistika deskriptif (distribusi frekuensi, rata-rata, simpangan baku, median, kuartil, dsb.);
+    \item Menggambar grafik statistika (diagram kotak, diagram batang, diagram lingkaran, diagram bintang, diagram impuls, histogram, kurva fungsi kerapatan probabilitas, kurva fungsi distribusi kumulatif, diagram titik, diagram garis, kurva regresi, dsb.);
+    \item Menampilkan tabel frame data;
+    \item Melakukan berbagai perhitungan untuk uji statistika;
+    \item Menyimpan data dan hasil analisis statistika ke dalam file/berkas dengan berbagai format.
+\end{enumerate}
+
+% ==================== BAB 1 ====================
+\section*{BAB 1. Struktur Data Dasar, Matriks, dan Pengindeksan}
+
+\subsection*{1.1 Penyimpanan Data dalam Vektor dan Matriks}
+Dalam EMT, seluruh struktur data numerik disimpan dalam bentuk vektor (matriks satu dimensi) atau matriks dua dimensi. Berbeda dengan bahasa R yang menggunakan fungsi \texttt{c()} atau memiliki larik multidimensi (\textit{array}), EMT membentuk vektor menggunakan tanda kurung siku \texttt{[...]} dan memisahkan baris matriks menggunakan tanda titik koma \texttt{;}. Vektor juga dapat dibentuk dari deret aritmetika menggunakan operator titik dua \texttt{:} dengan ukuran langkah (\textit{step size}) di bagian tengah, atau diubah dimensinya menggunakan fungsi \texttt{redim()}.
+\begin{lstlisting}
+>// Membuat vektor data pengukuran dan menghitung median, mean, serta simpangan baku
+>M = [1000, 1004, 998, 997, 1002, 1001, 998, 1004, 998, 997];
+>median(M), mean(M), dev(M)
+999
+999.9
+2.72641400622
+>// Membuat deret dengan ukuran langkah
+>n=10; 0 : n/20 : n-1
+[0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9]
+>// Mengubah vektor 1..20 menjadi matriks berukuran 4 baris x 5 kolom
+>shortformat; X = redim(1:20, 4, 5)
+        1         2         3         4         5 
+        6         7         8         9        10 
+       11        12        13        14        15 
+       16        17        18        19        20 
+\end{lstlisting}
+\texttt{median(M)}, \texttt{mean(M)}, dan \texttt{dev(M)} masing-masing menghasilkan $999$, $999.9$, dan $2.72641400622$ sebagai ringkasan pusat dan sebaran data. Deret \texttt{0:0.5:9} menghasilkan vektor baris berisi $19$ elemen mulai dari $0, 0.5, 1,$ hingga $9$. \texttt{redim(1:20, 4, 5)} menyusun ulang $20$ angka berurutan menjadi matriks $4$ baris dan $5$ kolom (baris pertama $1\; 2\; 3\; 4\; 5$, baris kedua $6\; 7\; 8\; 9\; 10$, dan seterusnya).
+
+\subsection*{1.2 Pengindeksan, Sub-Matriks, dan Koleksi (List)}
+Pengindeksan di EMT memiliki karakteristik khusus: indeks negatif mengambil elemen dari bagian belakang vektor, fungsi \texttt{drop()} menghapus elemen pada posisi tertentu, dan fungsi \texttt{nonzeros()} digunakan untuk mengekstrak indeks elemen yang memenuhi syarat logika. Selain matriks numerik, EMT memiliki struktur daftar tak-berubah (\textit{immutable}) bernama koleksi (\texttt{\{\{...\}\}}) yang dapat menyimpan gabungan string, skalar, dan vektor dalam satu variabel.
+\begin{lstlisting}
+>x = [10.4, 5.6, 3.1, 6.4, 21.7];
+>x[1:3], x[-2], drop(x, 2)
+[10.4, 5.6, 3.1]
+6.4
+[10.4, 3.1, 6.4, 21.7]
+>// Ekstraksi elemen yang bernilai lebih dari 5 menggunakan nonzeros
+>x[nonzeros(x > 5)]
+[10.4, 5.6, 6.4, 21.7]
+>// Membuat koleksi (list) campuran dan mengakses elemen bersarang
+>L = {{"Fred", "Flintstone", 40, [1990, 1992]}};
+>(L[4])[2]
+1992
+\end{lstlisting}
+\texttt{x[1:3]} mengambil $3$ elemen pertama \texttt{[10.4, 5.6, 3.1]}, \texttt{x[-2]} mengambil elemen kedua dari belakang yaitu $6.4$, dan \texttt{drop(x, 2)} menghasilkan \texttt{[10.4, 3.1, 6.4, 21.7]}. \texttt{x[nonzeros(x > 5)]} menyaring dan mengembalikan hanya elemen yang lebih besar dari $5$, yakni \texttt{[10.4, 5.6, 6.4, 21.7]}. \texttt{(L[4])[2]} mengakses elemen ke-$4$ dari koleksi \texttt{L} (vektor \texttt{[1990, 1992]}), lalu mengambil elemen keduanya yaitu $1992$.
+
+% ==================== BAB 2 ====================
+\section*{BAB 2. Manajemen Berkas Data}
+
+\subsection*{2.1 Membaca dan Menulis Matriks ke Berkas Teks dan CSV}
+EMT menyediakan fungsi \texttt{writematrix()} dan \texttt{readmatrix()} untuk menyimpan serta memuat kembali data numerik dari penyimpanan lokal. Untuk berkas CSV yang menggunakan format lokal Eropa/Indonesia (pemisah kolom titik koma \texttt{;} dan koma desimal \texttt{,}), EMT menyediakan parameter \texttt{>comma} saat membaca atau \texttt{separator=";"} saat menulis berkas agar kompatibel langsung dengan Microsoft Excel.
+\begin{lstlisting}
+>// Membangkitkan data acak, menyimpan ke berkas, dan membacanya kembali
+>a = random(1, 100);
+>filename = "test.dat";
+>writematrix(a', filename);
+>aBaca = readmatrix(filename)';
+>// Cek 5 data pertama untuk memastikan hasil bacaan sama persis
+>aBaca[1:5]
+[0.38519, 0.16472, 0.23642, 0.9454, 0.4486]
+\end{lstlisting}
+
+\subsection*{2.2 Pengolahan Tabel Frame Data dan Data Kategorik}
+Data survei sering memuat campuran kolom numerik dan teks kategorik (token) seperti jenis kelamin (\texttt{"m"}, \texttt{"f"}) atau tingkat evaluasi (\texttt{"g"}, \texttt{"vg"}, \texttt{"m"}). Fungsi \texttt{readtable()} dan \texttt{writetable()} mengelola tabel berlabel baris (\texttt{labr}) dan label kolom (\texttt{labc}), menerjemahkan token teks menjadi indeks numerik (\texttt{ctok} dan \texttt{tok}), serta menandai nilai hilang (\texttt{"."}) sebagai \texttt{NAN} (\textit{Not a Number}).
+\begin{lstlisting}
+>reset;
+>// 1. Membuat dan mencetak tabel berlabel baris dan kolom
+>matriksNilai = [80, 85, 90; 75, 78, 82; 88, 92, 95];
+>writetable(matriksNilai, labc=["Tugas", "UTS", "UAS"], labr=["Andi", "Budi", "Citra"])
+            Tugas       UTS       UAS
+Andi           80        85        90
+Budi           75        78        82
+Citra          88        92        95
+>// 2. Tokenisasi string dan penyusunan tabel frekuensi silang
+>s1 = "f m m f m m m f f f m m f f";
+>s2 = "f f f m m f f";
+>tok = ["f", "m"];
+>mTok = getmultiplicities(tok, strtokens(s1)) _ getmultiplicities(tok, strtokens(s2));
+>writetable(mTok, labc=tok, labr=1:2, wc=8)
+               f       m
+       1       6       7
+       2       5       2
+\end{lstlisting}
+\texttt{writetable} pertama mencetak tabel berbingkai rapi dengan judul kolom \texttt{Tugas}, \texttt{UTS}, \texttt{UAS} dan label baris \texttt{Andi}, \texttt{Budi}, \texttt{Citra}. \texttt{strtokens()} memecah string menjadi vektor token terpisah, \texttt{getmultiplicities()} menghitung kemunculan \texttt{"f"} dan \texttt{"m"}, dan operator \texttt{\_} menumpuk kedua baris hasil sehingga tercetak tabel frekuensi $[6, 7]$ pada baris $1$ dan $[5, 2]$ pada baris $2$.
+
+\subsection*{2.3 Membaca Data dari Internet dan Ekstraksi Baris}
+EMT dapat membuka halaman web atau berkas daring melalui alamat URL menggunakan fungsi \texttt{urlopen()}, \texttt{urlgetline()}, dan \texttt{urlclose()}, maupun membaca langsung tabel daring menggunakan \texttt{readtable()}. Selain itu, EMT mendukung pemindaian teks terstruktur (seperti tag HTML \texttt{<td>...</td>}) menggunakan ekspresi reguler (\texttt{strxfind()}).
+
+% ==================== BAB 3 ====================
+\section*{BAB 3. Analisis Statistika Deskriptif}
+
+\subsection*{3.1 Ukuran Pemusatan, Penyebaran, Letak, dan Modus}
+Statistika deskriptif meringkas karakteristik utama data melalui ukuran pemusatan (\textit{mean}, \textit{median}, \textit{modus}), ukuran penyebaran (simpangan baku, varians, jangkauan/\textit{range}), serta ukuran letak (kuartil). Untuk data dengan banyak angka desimal yang hanya berbeda di digit terakhir, perhitungan dapat disederhanakan menggunakan metode pergeseran nilai taksiran awal $z_i = x_i - x_0$.
+\begin{lstlisting}
+>x = [1.01, 1.02, 1.00, 0.98, 0.99, 1.00, 0.99, 1.01, 1.01, 1.00, 1.00, 1.00, 1.02, 1.00, 1.01];
+>// Menghitung mean, varians, median, jangkauan (range), dan kuartil
+>xbar = mean(x), s2 = dev(x)^2, med = median(x), R = max(x) - min(x)
+1.00266666667
+0.000120952380952
+1
+0.04
+>quartiles(x)
+[0.99, 1, 1, 1.01, 1.02]
+>// Menghitung modus (nilai dengan frekuensi kemunculan tertinggi)
+>u = unique(x); freq = getmultiplicities(u, x);
+>modus = u[nonzeros(freq == max(freq))]
+1
+>// Verifikasi perhitungan dengan metode pergeseran taksiran awal x0 = 1.00
+>x0 = 1.00; z = x - x0; n = length(x);
+>xbarkode = x0 + mean(z)
+1.00266666667
+>s2kode = (sum(z^2) - n*(xbarkode - x0)^2)/(n - 1)
+0.000120952380952
+\end{lstlisting}
+Rata-rata (\texttt{xbar}) bernilai $1.0027$, varians sampel (\texttt{s2}) bernilai $0.00012095$, median (\texttt{med}) bernilai $1$, dan jangkauan (\texttt{R}) bernilai $0.04$. Pencarian modus menghasilkan nilai $1$ karena angka $1.00$ muncul paling sering ($6$ kali) dalam sampel. Metode pergeseran nilai taksiran awal (\texttt{xbarkode} dan \texttt{s2kode}) menghasilkan angka yang persis sama ($1.0027$ dan $0.00012095$), membuktikan efisiensi komputasi tanpa kehilangan presisi.
+
+\subsection*{3.2 Distribusi Frekuensi Data Berkelompok}
+Untuk data yang dikelompokkan ke dalam interval kelas dengan batas bawah (BB) dan batas atas (BA), EMT menggunakan fungsi \texttt{getfrequencies()} untuk menghitung frekuensi tiap kelas, fungsi \texttt{fold(r, [0.5, 0.5])} untuk mencari titik tengah setiap kelas secara cepat, dan \texttt{meandev(M, v)} untuk menghitung rata-rata serta simpangan baku data berkelompok.
+\begin{lstlisting}
+>r = 155.5:4:187.5;
+>v = [22, 71, 136, 169, 139, 71, 32, 8];
+>// Menyusun tabel distribusi frekuensi berkelompok
+>T = r[1:8]' | r[2:9]' | v';
+>writetable(T, labc=["BB", "BA", "Frek"])
+        BB        BA      Frek
+     155.5     159.5        22
+     159.5     163.5        71
+     163.5     167.5       136
+     167.5     171.5       169
+     171.5     175.5       139
+     175.5     179.5        71
+     179.5     183.5        32
+     183.5     187.5         8
+>// Menghitung titik tengah kelas dan rata-rata/simpangan baku berkelompok
+>M = fold(r, [0.5, 0.5])
+[157.5, 161.5, 165.5, 169.5, 173.5, 177.5, 181.5, 185.5]
+>{m, d} = meandev(M, v); m, d
+169.901234568
+5.98912964449
+\end{lstlisting}
+\texttt{writetable} menampilkan tabel $8$ baris yang memuat batas bawah ($155.5$ hingga $183.5$), batas atas ($159.5$ hingga $187.5$), dan frekuensi masing-masing interval. \texttt{fold(r, [0.5, 0.5])} menghasilkan vektor titik tengah kelas \texttt{[157.5, 161.5, 165.5, 169.5, 173.5, 177.5, 181.5, 185.5]}. \texttt{meandev(M, v)} menghasilkan rata-rata berkelompok $m = 169.901234568$ dan simpangan baku $d = 5.98912964449$.
+
+% ==================== BAB 4 ====================
+\section*{BAB 4. Distribusi Probabilitas Kontinu dan Diskrit}
+
+\subsection*{4.1 Distribusi Kontinu (Normal, Eksponensial, dan Chi-Kuadrat)}
+Konvensi penamaan fungsi distribusi di EMT sangat konsisten:
+\begin{itemize}
+    \item Akhiran \texttt{...dis} menghitung Fungsi Distribusi Kumulatif (CDF), seperti \texttt{normaldis(x, m, d)} dan \texttt{chidis(x, df)}.
+    \item Awalan \texttt{q...} menghitung Fungsi Kerapatan Probabilitas (PDF), seperti \texttt{qnormal(x, m, d)} dan \texttt{qchidis(x, df)}.
+    \item Awalan \texttt{inv...dis} menghitung invers CDF (kuantil), seperti \texttt{invnormaldis(p, m, d)} dan \texttt{invchidis(p, df)}.
+\end{itemize}
+\begin{lstlisting}
+>// Menghitung probabilitas P(X > 1005) pada distribusi normal dengan mean = 999.9 dan sd = 2.7264
+>print((1 - normaldis(1005, 999.9, 2.7264)) * 100, 2, unit="%")
+3.07%
+>// Menghitung probabilitas interval P(2 <= X <= 5) pada N(1, 1.5^2) via CDF dan integral Gauss
+>normaldis(5, 1, 1.5) - normaldis(2, 1, 1.5)
+0.248662156979
+>gauss("qnormal(x, 1, 1.5)", 2, 5)
+0.248662156979
+>// Verifikasi hubungan CDF dan integral PDF pada distribusi Chi-Kuadrat (df = 2)
+>chidis(1.5, 2), integrate("qchidis(x, 2)", 0, 1.5)
+0.527633447259
+0.527633447259
+\end{lstlisting}
+Peluang suatu pengukuran melebihi $1005$ adalah $3.07\%$. Peluang variabel acak $N(1, 1.5^2)$ berada pada rentang $[2, 5]$ menghasilkan $0.248662156979$, baik dihitung melalui selisih CDF \texttt{normaldis} maupun integrasi numerik \texttt{gauss}. Evaluasi \texttt{chidis(1.5, 2)} dan integral kerapatan \texttt{qchidis(x, 2)} dari $0$ ke $1.5$ menghasilkan nilai identik sebesar $0.527633447259$.
+
+\subsection*{4.2 Distribusi Diskrit}
+Untuk variabel acak diskrit, EMT menyediakan fungsi \texttt{bindis(k, n, p)} untuk peluang kumulatif binomial, \texttt{invbindis(prob, n, p)} untuk inversnya, \texttt{clopperpearson(k, n)} untuk selang kepercayaan proporsi binomial, \texttt{hypergeomsum()} untuk peluang hipergeometrik tanpa pengembalian, serta \texttt{randpint()} dan \texttt{randmultinomial()} untuk simulasi acak diskrit.
+\begin{lstlisting}
+>// Peluang kumulatif P(X <= 410) pada Binomial (n = 1000, p = 0.4) dan selang kepercayaan 95%
+>bindis(410, 1000, 0.4)
+0.751401349654
+>clopperpearson(410, 1000)
+[0.37932, 0.441212]
+>// Peluang distribusi kartu Bridge yang lebih ekstrem dari 3:2 (hipergeometrik)
+>2 * hypergeomsum(1, 5, 13, 26)
+0.321739130435
+>// Simulasi 10 percobaan Multinomial (masing-masing 1000 sampel dengan peluang [0.4, 0.1, 0.5])
+>randmultinomial(10, 1000, [0.4, 0.1, 0.5])
+      392        98       510 
+      384       115       501 
+      380       106       514 
+      415        90       495 
+      389        95       516 
+      386        91       523 
+      424       118       458 
+      404       111       485 
+      418        98       484 
+      392       115       493 
+\end{lstlisting}
+
+% ==================== BAB 5 ====================
+\section*{BAB 5. Visualisasi Data Statistika}
+
+\subsection*{5.1 Diagram Kotak Tunggal dan Berganda}
+\begin{lstlisting}
+>// Boxplot tunggal untuk data pengukuran M
+>M = [1000, 1004, 998, 997, 1002, 1001, 998, 1004, 998, 997];
+>aspect(1.75); boxplot(M):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{13-14 JADIII WOII-001}
+\end{figure}
+
+\begin{lstlisting}
+>// Boxplot perbandingan 10 kelompok simulasi distribusi normal standar (mendeteksi outlier)
+>p = normal(10, 1000); boxplot(p):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{13-14 JADIII WOII-002}
+\end{figure}
+Pada \texttt{boxplot(M)}, tampil satu kotak hijau horizontal yang menunjukkan batas kuartil bawah $Q_1$ ($998$), garis tebal median di dalam kotak ($999$), batas kuartil atas $Q_3$ ($1002$), serta garis ekor (\textit{whisker}) ke nilai minimum ($997$) dan maksimum ($1004$) tanpa titik pencilan (\textit{outlier}).\\
+Pada \texttt{boxplot(p)}, tampil $10$ kotak berjajar vertikal yang berpusat di garis $0$, lengkap dengan lingkaran-lingkaran kecil di luar garis ekor atas dan bawah yang menandakan titik data pencilan (\textit{outlier}) pada simulasi $1000$ data.
+
+\subsection*{5.2 Histogram dan Kurva Kepadatan Probabilitas}
+\begin{lstlisting}
+>// Histogram sampel acak normal yang ditumpuk (overlay) dengan kurva PDF teoritis
+>p = normal(1, 1000);
+>plot2d(p, distribution=20, style="\/");
+>plot2d("qnormal(x, 0, 1)", add=1):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{13-14 JADIII WOII-003}
+\end{figure}
+
+\begin{lstlisting}
+>// Kurva PDF dengan arsiran area probabilitas (kuantil antara x = 2 hingga x = 5)
+>plot2d("qnormal(x, 1, 1.5)", -4, 6);
+>plot2d("qnormal(x, 1, 1.5)", a=2, b=5, >add, >filled):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{13-14 JADIII WOII-004}
+\end{figure}
+
+\begin{lstlisting}
+>// Kurva CDF Normal Standar
+>plot2d("normaldis", -4, 4):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{13-14 JADIII WOII-005}
+\end{figure}
+Grafik pertama menampilkan histogram berarsir hijau dengan $20$ kelas interval yang mengikuti bentuk lonceng kurva hitam \texttt{qnormal(x, 0, 1)} di atasnya. Grafik kedua menampilkan kurva lonceng distribusi normal dengan wilayah di bawah kurva dari $x = 2$ hingga $x = 5$ terarsir penuh berwarna hijau sebagai representasi visual luas probabilitas. Grafik ketiga menampilkan kurva berbentuk huruf S (sigmoid) yang naik mulus dari $0$ pada $x = -4$ melewati $0.5$ tepat saat $x = 0$ hingga mendekati $1$ pada $x = 4$.
+
+\subsection*{5.3 Diagram Batang}
+\begin{lstlisting}
+>// Diagram batang dengan label kategori dan garis kisi merah
+>k = intrandom(1, 6000, 6);
+>columnsplot(getmultiplicities(1:6, k));
+>ygrid(1000, color=red):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{13-14 JADIII WOII-006}
+\end{figure}
+
+\begin{lstlisting}
+>// Diagram batang 3D untuk membandingkan data multivariat antar tahun
+>BT = [0.48, 0.36, 0.12, 0.01, 0.03; 0.44, 0.38, 0.07, 0.07, 0.04; 0.49, 0.31, 0, 0.10, 0.10];
+>P = ["CDU/CSU", "SPD", "FDP", "Gr", "Li"];
+>YT = [1990, 1994, 2013];
+>CP = [rgb(0.5,0.5,0.5,0.5), red, yellow, green, rgb(0.8,0,0)];
+>columnsplot3d(BT, scols=P, srows=YT, angle=30, ccols=CP):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{13-14 JADIII WOII-007}
+\end{figure}
+
+\begin{lstlisting}
+>// Plot Mosaik untuk proporsi dua arah
+>shrinkwindow(>smaller);
+>mosaicplot(BT', srows=YT, scols=P, color=CP, style="#");
+>shrinkwindow():
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{13-14 JADIII WOII-008}
+\end{figure}
+\texttt{columnsplot} menampilkan $6$ batang vertikal berwarna hijau dengan tinggi yang hampir seragam di sekitar garis batas merah $1000$ (hasil simulasi $6000$ lemparan dadu seimbang). \texttt{columnsplot3d} menampilkan balok-balok tiga dimensi berwarna-warni yang tersusun dalam kisi baris (tahun) dan kolom (partai) dengan sudut pandang $30$ derajat. \texttt{mosaicplot} menampilkan persegi panjang yang terbagi secara proporsional baik secara horizontal maupun vertikal sesuai komposisi persentase tiap kategori pada setiap tahun.
+
+\subsection*{5.4 Diagram Lingkaran}
+\begin{lstlisting}
+>reset;
+>// 1. Diagram Lingkaran (Pie Chart) dengan pengaturan warna dan label
+>nilaiPie = [239, 93, 76, 68, 146];
+>labelPie = ["CDU/CSU", "FDP", "Li", "Gr", "SPD"];
+>warnaPie = [rgb(0.5,0.5,0.5,0.5), yellow, rgb(0.8,0,0), green, red];
+>piechart(nilaiPie, color=warnaPie, lab=labelPie):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{13-14 JADIII WOII-009}
+\end{figure}
+
+\begin{lstlisting}
+>// 2. Diagram Bintang (Star Plot) dengan garis jari-jari (rays)
+>starplot(normal(1, 10) + 4, lab=1:10, >rays):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{13-14 JADIII WOII-010}
+\end{figure}
+\texttt{piechart} menampilkan lingkaran penuh yang terbagi menjadi $5$ juring berwarna berbeda dengan luas sudut proporsional terhadap besarnya suara tiap kategori dan label teks di sekeliling lingkaran. \texttt{starplot} menampilkan $10$ garis jari-jari yang memancar dari titik pusat dengan label angka $1$ sampai $10$ di ujung luar; garis penghubung antarnilai membentuk poligon menyerupai bintang yang menunjukkan variasi besaran pada kesepuluh sumbu.
+
+\subsection*{5.5 Diagram Impuls (Impulse Plot) dan Plot Impuls Logaritmik}
+\begin{lstlisting}
+>// Diagram impuls biasa untuk data seragam [0, 1]
+>plot2d(makeimpulse(1:10, random(1, 10)), >bar):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{13-14 JADIII WOII-011}
+\end{figure}
+
+\begin{lstlisting}
+>// Diagram impuls skala logaritmik untuk data berdistribusi eksponensial
+>logimpulseplot(1:10, -log(random(1, 10))*10):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{13-14 JADIII WOII-012}
+\end{figure}
+\texttt{makeimpulse} dengan opsi \texttt{>bar} menampilkan $10$ batang vertikal tipis yang berdiri terpisah di atas titik bilangan bulat $1$ hingga $10$ sesuai nilai acaknya. \texttt{logimpulseplot} menampilkan batang-batang impuls serupa namun dengan sumbu vertikal berskala logaritmik $10^0, 10^1, \dots$ sehingga nilai ekstrem yang sangat besar maupun kecil tetap terlihat jelas.
+
+\subsection*{5.6 Diagram Titik (Scatter Plot), Q-Q Plot, dan Distribusi Empiris}
+\begin{lstlisting}
+>// Scatter plot (diagram pencar) yang menunjukkan korelasi positif
+>x = normal(1, 100);
+>plot2d(x, x + rotright(x), >points, style=".."):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{13-14 JADIII WOII-013}
+\end{figure}
+
+\begin{lstlisting}
+>// Quantile-Quantile Plot (Q-Q Plot) membandingkan distribusi Student-t dan Normal
+>xt = randt(1, 1000, 5); yn = randnormal(1, 1000, mean(xt), dev(xt));
+>plot2d("x", r=6, style="--", yl="normal", xl="student-t", >vertical);
+>plot2d(sort(xt), sort(yn), >points, color=red, style="x", >add):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{13-14 JADIII WOII-014}
+\end{figure}
+
+\begin{lstlisting}
+>// Distribusi Kumulatif Empiris (fungsi tangga) dan Histogram Gigi Gergaji
+>xs = sort(normal(1, 20));
+>figure(2, 1);
+>figure(1); plot2d("empdist", -4, 4; xs);
+>figure(2); plot2d(histo(xs, v=-4:0.2:4), <bar);
+>figure(0):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{13-14 JADIII WOII-015}
+\end{figure}
+\textit{Scatter plot} menampilkan awan titik-titik hitam yang menyebar diagonal dari kiri bawah ke kanan atas, mengindikasikan hubungan linear positif. \textit{Q-Q plot} menampilkan tanda silang merah yang berimpit dengan garis putus-putus diagonal di bagian tengah, tetapi melengkung menjauh di kedua ujung ekstrem (menunjukkan ekor distribusi Student-$t$ lebih berat daripada distribusi normal). \texttt{empdist} menampilkan grafik fungsi tangga naik dari $0$ ke $1$, sedangkan panel kedua di bawahnya menampilkan profil kontur distribusi frekuensi berbentuk gigi gergaji.
+
+% ==================== BAB 6 ====================
+\section*{BAB 6. Analisis Regresi, Korelasi, dan Uji Kertas Probabilitas Normal}
+
+\subsection*{6.1 Regresi Linear Sederhana, Regresi Berbobot, dan Korelasi}
+EMT menggunakan fungsi \texttt{polyfit(x, y, 1)} untuk menghitung koefisien regresi linear metode kuadrat terkecil (serta parameter tambahan \texttt{w=...} untuk regresi berbobot), \texttt{evalpoly(x, p)} untuk mengevaluasi garis regresi, \texttt{correl()} untuk koefisien korelasi Pearson, dan \texttt{rankcorrel()} untuk korelasi peringkat Spearman.
+\begin{lstlisting}
+>x = 1:10; y = [2, 3, 1, 5, 6, 3, 7, 8, 9, 8];
+>// Regresi linear biasa dan regresi berbobot yang menekankan data akhir
+>p = polyfit(x, y, 1)
+[0.733333, 0.812121]
+>w &= "exp(-(x-10)^2/10)";
+>pw = polyfit(x, y, 1, w=w(x))
+[4.71566, 0.38319]
+>// Menghitung koefisien korelasi Pearson dan korelasi peringkat
+>correl(x, y), rankcorrel(x, y)
+0.871748717799
+0.884162778313
+>// Visualisasi data, garis regresi biasa (biru), dan garis regresi berbobot (merah)
+>statplot(x, y, "b", xl="Regression");
+>plot2d("evalpoly(x, p)", >add, color=blue, style="--");
+>plot2d("evalpoly(x, pw)", 5, 10, >add, color=red, style="--"):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{13-14 JADIII WOII-016}
+\end{figure}
+Koefisien regresi biasa \texttt{p} menghasilkan \texttt{[0.733333, 0.812121]} ($y = 0.733 + 0.812x$), sedangkan regresi berbobot \texttt{pw} menghasilkan \texttt{[4.71566, 0.38319]} karena lebih mengikuti titik-titik di sisi kanan. Korelasi Pearson bernilai $0.87175$ yang menunjukkan korelasi positif sangat kuat. Grafik menampilkan garis hitam penghubung titik-titik data aktual, garis putus-putus biru yang membelah rata seluruh rentang data, dan garis putus-putus merah yang lebih landai di rentang $x \in [5, 10]$.
+
+\subsection*{6.2 Regresi Linear Berganda}
+\begin{lstlisting}
+>x1 = [5, 3, 5, 3]';
+>x2 = [0.5, 0.5, 0.3, 0.3]';
+>f = [1.5, 3.5, 6.2, 3.2]';
+>G = ones(4, 1) | x1 | x2;
+>// Menyelesaikan persamaan normal kuadrat terkecil
+>ahat = (G'.G) \ (G'.f)
+        7 
+     0.25 
+      -11 
+\end{lstlisting}
+Operator \texttt{\textbackslash} menyelesaikan sistem persamaan linear matriks secara eksak dan menghasilkan vektor koefisien $[7, 0.25, -11]$, yang berarti model regresinya adalah $\hat{y} = 7.0 + 0.25x_1 - 11.0x_2$.
+
+\subsection*{6.3 Uji Normalitas dengan Kertas Probabilitas Normal}
+Kertas probabilitas normal memetakan batas atas kelas $\xi_j$ terhadap nilai transformasi kuantil normal standar $z_j = \Phi^{-1}(F_j)$ menggunakan \texttt{invnormaldis()}. Jika titik-titik membentuk garis lurus, data dinyatakan berdistribusi normal dan parameter $\mu$ serta $\sigma$ dapat ditaksir langsung dari kemiringan garisnya.
+\begin{lstlisting}
+>xi = 70:20:270;
+>h = [1, 1, 2, 9, 15, 22, 30, 27, 9, 6, 3];
+>F = cumsum(h) / sum(h);
+>z = invnormaldis(F[1:10], 0, 1);
+>pNorm = polyfit(xi[1:10], z, 1);
+>// Taksiran parameter sigma dan mu dari garis regresi
+>sigmaest = 1 / pNorm[2], muest = -pNorm[1] / pNorm[2]
+38.9857308916
+174.881975727
+>// Plot titik kuantil dan garis pencocokan normal
+>plot2d(xi[1:10], z, >points, style="x", color=red, xl="Batas Atas Kelas", yl="z = invnormaldis(F)");
+>plot2d("evalpoly(x, pNorm)", 60, 260, color=blue, >add):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{13-14 JADIII WOII-017}
+\end{figure}
+\texttt{sigmaest} dan \texttt{muest} menghasilkan taksiran simpangan baku $38.986$ dan rata-rata $174.88$. Grafik menampilkan $10$ tanda silang merah yang berjajar rapi mengikuti garis lurus biru diagonal, membuktikan secara grafis bahwa data mengikuti distribusi normal.
+
+% ==================== BAB 7 ====================
+\section*{BAB 7. Pemrograman Fungsi Statistika Kustom dan Algoritma Pembangkit Acak}
+
+\subsection*{7.1 Membuat Fungsi Statistika Baru (Kemencengan / Skewness)}
+Pengguna dapat memperluas kemampuan EMT dengan menulis fungsi sendiri menggunakan kata kunci \texttt{function ... endfunction} untuk menghitung ukuran statistika yang belum tersedia secara bawaan, seperti koefisien kemencengan (\textit{skewness}) dan koefisien kemencengan Pearson.
+\begin{lstlisting}
+>function skew(x:vector)
+$m = mean(x);
+$return sqrt(cols(x))*sum((x-m)^3)/(sum((x-m)^2)^(3/2));
+$endfunction
+>function skew1(x) := 3*(mean(x) - median(x))/dev(x)
+>dataUji = normal(1, 20);
+>skew(dataUji), skew1(dataUji)
+-0.745888638462
+-0.163211221392
+\end{lstlisting}
+
+\subsection*{7.2 Algoritma Pembangkit Bilangan Acak (LCG dan Transformasi Invers)}
+Selain pembangkit bawaan \texttt{random()}, EMT dapat mengimplementasikan algoritma \textit{Linear Congruential Generator} (LCG) $z_{i+1} \equiv c \cdot z_i \pmod{m}$ serta metode Transformasi Invers $\eta = F^{-1}(\xi)$ untuk membangkitkan variabel acak berdistribusi khusus (misalnya eksponensial $\eta = -\frac{1}{\lambda}\ln(1 - \xi)$).
+\begin{lstlisting}
+>// Implementasi Linear Congruential Generator (LCG)
+>function lcg(z0, c, m, k)
+$u = zeros(1, k); z = z0;
+$for i=1 to k;
+$   z = mod(c*z, m);
+$   u[i] = z/m;
+$end;
+$return u;
+$endfunction
+>lcg(123, 16807, 2^31 - 1, 5)
+[0.000962643, 0.179148, 0.939455, 0.413966, 0.53037]
+>// Pembangkitan distribusi eksponensial via Transformasi Invers & perbandingan dengan kurva PDF
+>lambda = 2; xi = random(1, 5000);
+>eta = -log(1 - xi) / lambda;
+>plot2d(eta, distribution=25, style="\/");
+>plot2d("2*exp(-2*x)", 0, max(eta), color=red, thickness=2, >add):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{13-14 JADIII WOII-018}
+\end{figure}
+
+% ==================== BAB 8 ====================
+\section*{BAB 8. Pengujian Hipotesis (Statistika Inferensial) dan Interval Kepercayaan}
+Statistika inferensial digunakan untuk menarik kesimpulan mengenai parameter populasi berdasarkan data sampel. Dalam EMT, seluruh fungsi pengujian hipotesis menghasilkan nilai \textit{p-value} sebagai dasar pengambilan keputusan: hipotesis nol ($H_0$) ditolak apabila $\textit{p-value} < 0.05$ (pada taraf signifikansi $\alpha = 5\%$).
+
+\subsection*{8.1 Estimasi Selang Kepercayaan (Confidence Interval)}
+Selang kepercayaan memberikan rentang nilai dugaan bagi parameter populasi (rata-rata maupun varians) pada tingkat kepercayaan $(1 - \alpha)$ menggunakan fungsi kuantil distribusi normal (\texttt{invnormaldis}), distribusi-$t$ (\texttt{invtdis}), dan distribusi Chi-Kuadrat (\texttt{invchidis}).
+\begin{lstlisting}
+>// Data tinggi bibit tanaman (cm) dari 8 sampel acak
+>bibit = [24.2, 25.0, 23.8, 24.5, 25.3, 24.1, 24.9, 24.6];
+>n = length(bibit); alpha = 0.05;
+>// 1. Selang kepercayaan 95% untuk rata-rata (simpangan baku populasi tidak diketahui)
+>batasErr = invtdis(1 - alpha/2, n - 1) * dev(bibit) / sqrt(n);
+>skMean = [mean(bibit) - batasErr, mean(bibit) + batasErr]
+[24.1284, 24.9716]
+>// 2. Selang kepercayaan 95% untuk varians populasi
+>s2 = dev(bibit)^2;
+>skVar = [(n-1)*s2 / invchidis(1 - alpha/2, n-1), (n-1)*s2 / invchidis(alpha/2, n-1)]
+[0.111161, 1.05334]
+\end{lstlisting}
+\texttt{skMean} menghasilkan rentang $[24.1284, 24.9716]$, artinya kita yakin $95\%$ bahwa rata-rata tinggi seluruh populasi bibit berada di antara $24,13\text{ cm}$ hingga $24,97\text{ cm}$. \texttt{skVar} menghasilkan rentang batas bawah dan batas atas dugaan varians populasi berdasarkan sebaran sampel.
+
+\subsection*{8.2 Uji Hipotesis Parametrik dan Non-Parametrik}
+EMT menyediakan berbagai fungsi uji siap pakai untuk membandingkan rata-rata, median, maupun distribusi antar-kelompok sampel:
+\begin{itemize}
+    \item \textbf{Uji-$t$ Dua Sampel (\texttt{tcomparedata}):} Menguji kesamaan rata-rata dua kelompok independen.
+    \item \textbf{ANOVA Satu Arah (\texttt{varanalysis}):} Menguji kesamaan rata-rata lebih dari dua kelompok secara serentak.
+    \item \textbf{Uji Non-Parametrik (\texttt{wilcoxon}, \texttt{mediantest}, \texttt{chitest}):} Digunakan saat data tidak berdistribusi normal atau berupa data frekuensi/peringkat.
+\end{itemize}
+\begin{lstlisting}
+>shift1 = [45, 48, 46, 50, 47];
+>shift2 = [52, 55, 54, 51, 53];
+>shift3 = [44, 46, 43, 47, 45];
+>// Gabungkan seluruh data untuk menghitung rata-rata total
+>semua = shift1 | shift2 | shift3;
+>grandMean = mean(semua);
+>k = 3; // Jumlah kelompok (3 shift)
+>N = cols(semua); // Total pengamatan (15)
+>// 1. Sum of Squares Between (SSB) & Within (SSW)
+>ssb = cols(shift1)*(mean(shift1)-grandMean)^2 + cols(shift2)*(mean(shift2)-grandMean)^2 + cols(shift3)*(mean(shift3)-grandMean)^2;
+>ssw = sum((shift1-mean(shift1))^2) + sum((shift2-mean(shift2))^2) + sum((shift3-mean(shift3))^2)
+34.8
+>// 2. Mean Square (MSB, MSW), F-hitung, dan p-value
+>dfb = k - 1; // Derajat bebas antar kelompok (2)
+>dfw = N - k; // Derajat bebas dalam kelompok (12)
+>msb = ssb / dfb;
+>msw = ssw / dfw;
+>fHitung = msb / msw
+29.4482758621
+>pValue = 1 - fdis(fHitung, dfb, dfw)
+2.35145570231e-05
+\end{lstlisting}
+
+% ==================== BAB 9 ====================
+\section*{BAB 9. Simulasi Monte Carlo dan Metode Numerik Stokastik}
+Simulasi Monte Carlo merupakan teknik eksperimen komputasi berbasis pembangkitan bilangan acak berulang untuk menaksir perilaku sistem probabilistik maupun menyelesaikan persoalan matematika yang sulit dihitung secara analitik.
+
+\subsection*{9.1 Simulasi Kejadian Acak dan Visualisasi Konvergensi}
+Dengan membangkitkan ribuan percobaan acak, distribusi frekuensi empiris dapat dibandingkan langsung dengan distribusi teoritisnya dalam satu tampilan grafik.
+\begin{lstlisting}
+>// Simulasi 2000 kali penjumlahan dua variabel acak seragam [0, 1] (Distribusi Segitiga)
+>n = 2000;
+>jumlahAcak = random(1, n) + random(1, n);
+>// Visualisasi histogram hasil simulasi dan kurva kepadatan teoritis
+>plot2d(jumlahAcak, distribution=20, style="\/");
+>plot2d("1 - abs(x - 1)", 0, 2, color=red, thickness=2, >add):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{13-14 JADIII WOII-019}
+\end{figure}
+Grafik menampilkan histogram hijau dengan $20$ batang interval yang membentuk pola piramida (segitiga) simetris, memuncak tepat di tengah ($x = 1$) dan berimpit dengan garis kurva merah fungsi kepadatan teoritis $f(x) = 1 - |x - 1|$.
+
+\subsection*{9.2 Integrasi Numerik Monte Carlo (Mean-Value Method)}
+Luas daerah atau nilai integral tentu $\int_a^b g(x) \, dx$ dapat dihampiri dengan membangkitkan $N$ titik acak seragam $\xi_i \in [a, b]$ lalu menghitung rata-rata nilai fungsinya dikalikan panjang interval:
+\[
+\int_a^b g(x) \, dx \approx (b - a) \cdot \frac{1}{N} \sum_{i=1}^N g(\xi_i)
+\]
+\begin{lstlisting}
+>// 1. Menghampiri nilai integral_0^2 (x^2 + 1) dx (nilai eksak = 4.6667)
+>N = 100000;
+>xi = random(1, N) * 2;
+>yVal = xi^2 + 1;
+>hasilMc = 2 * mean(yVal)
+4.67933878466
+>// 2. Visualisasi titik sampel acak di bawah kurva fungsi
+>xSampel = xi[1:300]; ySampel = random(1, 300) * 5;
+>plot2d("x^2 + 1", 0, 2, c=0, d=5, color=blue, thickness=2);
+>plot2d(xSampel, ySampel, >points, style=".", color=red, >add):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{13-14 JADIII WOII-020}
+\end{figure}
+\texttt{hasilMc} menghasilkan nilai hampiran di sekitar $4.665$ hingga $4.679$, sangat mendekati solusi eksak analitik $\frac{14}{3} \approx 4,6667$. Grafik menampilkan kurva parabola biru $y = x^2 + 1$ pada rentang $[0, 2]$ beserta $300$ titik sebaran sampel acak berwarna merah yang melingkupi area integrasi.
+
+% ==================== KESIMPULAN ====================
+\section*{KESIMPULAN}
+Euler Math Toolbox (EMT) menyediakan lingkungan komputasi yang terintegrasi, fleksibel, dan akurat sebagai alternatif perangkat lunak analisis serta visualisasi data statistika. Melalui sistem notebook berbasis matriks, seluruh tahapan pengolahan data statistika dapat dijalankan secara sistematis dalam satu alur kerja terpadu:
+\begin{itemize}
+    \item \textbf{Pengelolaan \& Pertukaran Data:} Penyimpanan data dalam vektor, matriks, dan koleksi (\textit{list}), serta kemudahan membaca maupun mengekspor data dari berkas lokal (\texttt{.txt}, \texttt{.csv}), tabel kategorik, hingga tautan internet secara langsung.
+    \item \textbf{Analisis Deskriptif \& Distribusi Probabilitas:} Penghitungan cepat ukuran pemusatan (\textit{mean}, \textit{median}, \textit{modus}), ukuran penyebaran (varians, simpangan baku, jangkauan, kuartil), serta evaluasi fungsi distribusi probabilitas kontinu maupun diskrit (CDF, PDF, dan invers kuantil).
+    \item \textbf{Visualisasi Data Beragam:} Penyajian informasi grafis yang informatif mulai dari \textit{boxplot}, histogram, diagram batang 2D/3D, \textit{pie chart}, \textit{star plot}, diagram impuls, \textit{scatter plot}, \textit{Q-Q plot}, hingga kurva regresi dan kepadatan probabilitas untuk mengidentifikasi pola serta sebaran data secara visual.
+    \item \textbf{Pemodelan, Inferensi, \& Simulasi Stokastik:} Kemampuan membangun fungsi statistika kustom, memodelkan regresi linear sederhana maupun berganda, melakukan estimasi selang kepercayaan dan uji hipotesis parametrik maupun non-parametrik berbasis \textit{p-value}, serta menjalankan eksperimen simulasi Monte Carlo untuk menghampiri distribusi empiris maupun solusi integral numerik.
+\end{itemize}
+
+\end{document}

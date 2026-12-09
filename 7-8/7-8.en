@@ -1,0 +1,739 @@
+﻿% * Menggambar Kurva dan Grafik Tiga Dimensi (3D) dengan Menggunakan EMT
+% 
+% 
+% NAMA: Najwa Kaiza Saputri
+%% NIM: 25030630015
+%% Prodi/Kelas: Matematika E
+%% Mata Kuliah: Aplikasi Komputer
+% 
+% 
+% ** Pendahuluan
+%% Visualisasi tiga dimensi (3D) merupakan kemampuan krusial dalam
+% perangkat lunak matematika modern, di mana Euler Math Toolbox (EMT)
+% menyediakan fungsi plot3d() yang sangat fleksibel untuk menggambar
+% beragam objek seperti permukaan fungsi dua variabel, kurva parametrik,
+% permukaan implisit, grafik interaktif, animasi, hingga rendering
+% berkualitas tinggi menggunakan POV-Ray. Untuk menghasilkan tampilan
+% permukaan yang realistis, EMT menerapkan algoritma pengurutan guna
+% menyembunyikan bagian latar belakang serta menggunakan proyeksi
+% sentral dari kuadran positif $x-y$ menuju titik asal $(0,0,0)$ yang
+% sudut dan ketinggiannya dapat diubah sesuai kebutuhan. Disusun sebagai
+% laporan tugas yang mencakup 15 subtopik lengkap dengan teori, perintah
+% EMT, hasil, dan interpretasi, notebook ini memuat perintah-perintah
+% yang telah dijalankan serta dimodifikasi untuk mengeksplorasi berbagai
+% kemungkinan visual terbaik dari EMT.
+% 
+% 
+% ** Tujuan Pembelajaran
+%% 1. Menggambar Grafik Fungsi Dua Variabel dalam Bentuk Ekspresi
+% Langsung
+%% 2. Menggambar Grafik Fungsi Dua Variabel yang Rumusnya Disimpan dalam
+% Variabel Ekspresi
+%% 3. Menggambar Grafik Fungsi Dua Variabel yang Fungsinya Didefinisikan
+% sebagai Fungsi Numerik
+%% 4. Menggambar Grafik Fungsi Dua Variabel yang Fungsinya Didefinisikan
+% sebagai Fungsi Simbolik
+%% 5. Menggambar Data x, y, z pada ruang Tiga Dimensi (3D)
+%% 6. Membuat Gambar Grafik Tiga Dimensi (3D) yang Bersifat Interaktif
+% dan     animasi grafik 3D
+%% 7. Menggambar Fungsi Parametrik Tiga Dimensi (3D)
+%% 8. Menggambar Fungsi Implisit Tiga Dimensi (3D)
+%% 9. Menggambar Titik pada ruang Tiga Dimensi (3D)
+%% 10. Mengatur tampilan, warna dan sudut pandang gambar permukaan Tiga
+% Dimensi (3D)
+%% 11. Menampilkan kontur dan bidang kontur permukaan Tiga Dimensi (3D)
+%% 12. Menggambar Grafik Tiga Dimensi alam modus anaglif
+%% 13. Menggambar Diagram Batang Tiga Dimensi
+%% 14. Menggambar Permukaan Benda Putar
+%% 15. Menggambar Grafik 3D dengan Povray di EMT.
+% 
+% 
+% ** BAB 1. Grafik Fungsi dua Variabel dalam Bentuk Ekspresi Langsung
+%% Grafik fungsi dua variabel z = f(x,y) merepresentasikan himpunan titik
+% (x, y, f(x,y)) dalam ruang tiga dimensi (3D). Setiap titik (x,y) pada
+% bidang domain dipetakan ke suatu tingkat ketinggian z = f(x,y),
+% sehingga membentuk sebuah permukaan geometris. Dalam Kalkulus,
+% visualisasi permukaan ini sangat penting untuk menganalisis perilaku
+% fungsi, seperti menentukan lokasi nilai maksimum dan minimum lokal,
+% mengidentifikasi titik pelana (saddle point), serta memahami
+% karakteristik geometrisnya secara menyeluruh.
+% 
+% Untuk memvisualisasikan fungsi dua variabel tersebut, Euler Math
+% Toolbox (EMT) menyediakan cara paling langsung melalui perintah
+% `plot3d()`, di mana ekspresi matematika dituliskan sebagai *string*
+% dalam variabel x dan y. Selain itu, parameter `r` pada perintah ini
+% digunakan untuk mengatur rentang plot simetris di sekitar titik asal
+% (0,0).
+% 
+% Contoh:
+% 
+% Fungsi Sederhana
+>aspect(1.5); plot3d("x^2+sin(y)", r=pi):
+ %image% 7-8-001.png
+% Perintah ini menghasilkan permukaan z=x^2 + sin (y) pada rentang
+%% latex: -\pi \le x,y \le \pi
+%% Parameter aspect(1.5) mengatur rasio aspek gambar menjadi 1.5:1.
+% Permukaan menunjukkan kombinasi parabola dalam arah x dan fungsi sinus
+% dalam arah y.
+% 
+% Paraboloid
+>plot3d("x^2+y^2"):
+ %image% 7-8-002.png
+% Perintah tersebut menghasilkan paraboloid z=x^2+y^2 dengan rentang
+% default [-2,2] untuk x dan y. Permukaan berbentuk mangkuk yang terbuka
+% ke atas
+% 
+% Fungsi dengan Rentang Kustom
+>plot3d("exp(-x^2-y^2)", -2,2,-2,2):
+ %image% 7-8-003.png
+% Fungsi Gelombang
+>plot3d("sin(x)*sin(y)", -pi, pi, -pi, pi, grid=15):
+ %image% 7-8-004.png
+% Menghasilkan pola gelombang 2D dengan puncak dan lembah periodik.
+% 
+% Fungsi Rasional
+>plot3d("1/(1+x^2+y^2)", r=4, n=80, zoom=5):
+ %image% 7-8-005.png
+% 
+% 
+% Dari beberapa contoh di tunjukkan bagaimana ekspresi langsung dapat
+% memplot berbagai jenis permukaan. Parameter r menentukan rentang
+% simetris, n menentukan jumlah interval, dan zoom mengatur perbesaran
+% tampilan.
+% 
+% 
+% ** BAB 2. Menggambar Grafik Fungsi Dua Variabel yang Rumusnya Disimpan
+% dalam Variabel Ekspresi
+%% Dalam komputasi matematika, menyimpan ekspresi dalam variabel
+% memungkinkan penggunaan kembali ekspresi yang sama untuk berbagai
+% keperluan, seperti plotting, evaluasi, atau manipulasi simbolik. Di
+% EMT, ekspresi dapat disimpan sebagai string dalam variabel, lalu
+% digunakan sebagai argumen plot3d(). Ini sangat berguna ketika ekspresi
+% kompleks dan akan digunakan berulang kali.
+% 
+% Contoh:
+% 
+% Ekspresi Trigonometri
+>expr := "exp(-x^2-y^2)";
+>plot3d(expr, r=2):
+ %image% 7-8-006.png
+>expr2 := "sin(x)*cos(y)";
+>plot3d(expr2, r=2*pi):
+ %image% 7-8-007.png
+% Perintah ini menghasilkan permukaan gelombang dua dimensi yang
+% merupakan hasil perkalian fungsi sinus dan kosinus. Permukaan ini
+% memiliki pola bergelombang dengan puncak dan lembah yang tersusun
+% secara periodik. Pada titik-titik di mana sin(x)=0 atau cos(y)=0,
+% nilai z=0.
+%% Permukaan ini menunjukkan simetri terhadap sumbu x dan y.
+% 
+% Ekspresi Eksponensial
+>expr2 := "exp(-(x^2+y^2)/2)";
+>plot3d(expr2, r=3, >hue, angle=45°, height=45°):
+ %image% 7-8-008.png
+% Menghasilkan distribusi Gaussian 2D yang halus dengan shading berbasis
+% warna.
+% 
+% Ekspresi Polinomial
+>expr3 := "x^4+y^4-2*x^2-2*y^2+1";
+>plot3d(expr3, r=2, >contour, n=100):
+ %image% 7-8-009.png
+% Menghasilkan permukaan dengan empat lembah dan satu puncak di tengah.
+% 
+% Dengan menyimpan ekspresi dalam variabel expr2, kita dapat dengan
+% mudah memodifikasi atau menggunakan kembali ekspresi tersebut tanpa
+% harus menulis ulang. Parameter >hue memberikan shading warna, >contour
+% menambahkan garis kontur, dan angle/height mengatur sudut pandang.
+% 
+% 
+% ** BAB 3. Menggambar Grafik Fungsi Dua Variabel yang Fungsinya
+% Didefinisikan sebagai Fungsi Numerik
+%% Fungsi numerik dalam EMT didefinisikan dengan sintaks function 
+%% f(x,y) := .... Fungsi numerik memungkinkan evaluasi fungsi pada
+% titik-titik tertentu dan dapat digunakan sebagai argumen plot3d()
+% dengan menuliskan nama fungsi dalam tanda kutip. Pendekatan ini lebih
+% fleksibel daripada ekspresi langsung karena fungsi dapat memiliki
+% parameter tambahan dan dapat dipanggil berulang kali.
+% 
+% Contoh:
+>function f(x,y) := x*y;
+>plot3d("f", r=2):
+ %image% 7-8-010.png
+>function g(x,y) := sqrt(x^2+y^2);
+>plot3d ("g", r=4):
+ %image% 7-8-011.png
+% Perintah ini menghasilkan permukaan kerucut (cone) yang terbuka ke
+% atas. Fungsi 
+%% latex: g(x,y) = \sqrt{x^2+y^2}
+%% jarak Euclidean dari titik (x,y) ke titik asal (0,0). Permukaan ini
+% simetris terhadap sumbu z dan memiliki garis-garis level berbentuk
+% lingkaran konsentris. Pada titik asal, nilai fungsi adalah 0, dan
+% semakin jauh dari titik asal, nilai fungsi semakin besar. Permukaan
+% ini memiliki gradien yang tidak terdefinisi di titik asal karena
+% terdapat titik tajam (cusp).
+% 
+% Fungsi Jarak
+>function f1(x,y) := sqrt(5x^6+4y^6);
+>plot3d("f1", r=5):
+ %image% 7-8-012.png
+% 
+% Fungsi dengan Parameter
+>function f2(x,y,a=2) := a*sin(x)*cos(y);
+>plot3d("f2", r=pi, a=2, title="a=2"):
+ %image% 7-8-013.png
+% Menghasilkan gelombang dengan amplitudo 2. Parameter a diteruskan
+% melalui semicolon.
+% 
+% Fungsi Komposit
+>function f3(x,y) := exp(-(x^2+y^2)) * cos(4*x);
+>plot3d("f3", r=2, grid=20, >spectral):
+ %image% 7-8-014.png
+% Menghasilkan gelombang teredam dengan pola osilasi.
+% 
+% Jaadi fungsi numerik memberikan fleksibilitas dalam mendefinisikan
+% operasi matematika yang kompleks. Parameter tambahan memungkinkan
+% plotting fungsi yang sama dengan nilai parameter berbeda.
+% 
+% ** BAB 4. Menggambar Grafik Fungsi Dua Variabel yang Fungsinya
+% Didefinisikan sebagai Fungsi Simbolik
+%% Fungsi simbolik dalam EMT didefinisikan menggunakan Maxima dengan
+% awalan &. Fungsi simbolik memungkinkan manipulasi aljabar seperti
+% diferensiasi, integrasi, dan penyederhanaan sebelum plotting. Dengan
+% fungsi simbolik, kita dapat memplot turunan parsial, gradien, atau
+% ekspresi simbolik lainnya secara langsung.
+% 
+% Contoh:
+% 
+% Turunan Parsial
+>function f(x,y) &= x^2+y^3;
+>plot3d(&f(x,y), r=2):
+ %image% 7-8-015.png
+% Mendefinisikan fungsi simbolik
+%% latex: h(x,y)= x^3-3xy^2
+%% dan memplot turunan parsialnya terhadap x, yaitu
+%% latex: \frac{\partial h}{\partial x} = 3x^2y-y^3.
+>function h(x,y) &= x^3-3*x*y^2;
+>plot3d(&diff(h(x,y),x), r=2):
+ %image% 7-8-016.png
+% Perintah ini menghasilkan permukaan paraboloid hiperbolik yang
+% merupakan turunan parsial dari fungsi kubik. Turunan parsial 
+%% latex: \frac {\partial h}{\partial x}= 3x^2-3y^2
+%% memiliki bentuk yang mirip dengan x^2-y^2, yaitu permukaan pelana. Ini
+% menunjukkan bagaimana fungsi simbolik dapat digunakan untuk
+% mengeksplorasi sifat-sifat turunan dari suatu fungsi sebelum
+% memplotnya. Dengan menggunakan &diff(), kita dapat dengan mudah
+% menghitung turunan parsial dan memvisualisasikannya.
+% 
+% Gradien
+>function h2(x,y) &= sin(x)*cos(y);
+>plot3d(&diff(h2(x,y),y), r=pi, >hue):
+ %image% 7-8-017.png
+% Menghasilkan turunan parsial terhadap y, yaitu -sin(x)sin(y).
+% 
+% Fungsi Simbolik Langsung
+>function h3(x,y) &= exp(x)*sin(y);
+>plot3d(&h3(x,y), r=2, >contour, color=red):
+ %image% 7-8-018.png
+% Menghasilkan permukaan eksponensial-sinusoidal dengan kontur merah.
+% 
+% Sehingga fungsi simbolik memungkinkan eksplorasi sifat-sifat turunan
+% dan gradien sebelum visualisasi. Parameter >contour dan color
+% menambahkan detail visual.
+% 
+% 
+% ** BAB 5. Menggambar Data x,y,z pada Ruang Tiga Dimensi (3D)
+%% Selain fungsi, EMT dapat memplot data dalam bentuk matriks atau vektor
+% x, y, dan z. Data ini dapat berupa titik-titik (point cloud), kurva,
+% atau permukaan yang didefinisikan oleh koordinat parametrik. Untuk
+% data 3D, kita perlu menyediakan tiga matriks atau vektor yang
+% merepresentasikan koordinat x, y, dan z. Plot data berguna untuk
+% visualisasi data eksperimen, simulasi, atau hasil komputasi numerik.
+% 
+% Contoh:
+>n=500;
+>plot3d(normal(1,n), normal(1,n), normal(1,n), points=true, style="."):
+ %image% 7-8-019.png
+% Heliks/ Spiral
+>t= linspace(0, 6*pi, 500);
+>x = cos(t); y = sin(t); z = t;
+>plot3d(x,y,z, >wire, zoom=3):
+ %image% 7-8-020.png
+% Perintah ini menghasilkan kurva heliks (spiral) yang membentuk pegas
+% di ruang 3D. Kurva ini memiliki persamaan parametrik x(t)=cos(t),
+%% y(t)=sin(t), dan z(t)=t.
+>t = linspace(0,8*pi, 1000);
+>plot3d(cos(t), sin(t), t/(2*pi), >wire, zoom=3):
+ %image% 7-8-021.png
+% Menghasilkan kurva heliks 4 lilitan dengan ketinggian yang meningkat.
+% 
+% Kurva Lissajous 3D
+>t=linspace (0, 2*pi, 1000);
+>plot3d(sin(3*t), sin(4*t), cos(5*t), >wire, color=blue, zoom=2.5):
+ %image% 7-8-022.png
+>n= 500;
+>x = normal(1, n); y = normal(1, n); z = normal(1, n);
+>plot3d(x, y, z, points=true, style="o", color=red, zoom=2):
+ %image% 7-8-023.png
+% 
+% Plot data 3D berguna untuk visualisasi data eksperimen, simulasi, dan
+% kurva parametrik. Parameter >wire memplot kurva sebagai garis,
+% points=true memplot titik, dan style mengatur bentuk marker.
+% 
+% 
+% ** BAB 6. Membuat Gambar Grafik Tiga Dimensi (3D) yang Bersifat
+% Interaktif dan Animasi Grafik 3D
+%% EMT menyediakan fitur interaktif untuk grafik 3D melalui parameter
+% >user. Dengan fitur ini, pengguna dapat memutar, memperbesar, dan
+% menggeser grafik secara langsung menggunakan keyboard dan mouse.
+% Selain itu, EMT juga mendukung animasi grafik 3D melalui fungsi
+% seperti rotate() yang secara otomatis memutar sudut pandang dan
+% menghasilkan frame-frame animasi. Fitur ini sangat berguna untuk
+% eksplorasi visual dan presentasi.
+% 
+% Contoh:
+>plot3d("exp(-x^2+y^2)", >user, title="Putar dengan tombol vektor (tekan return untuk selesai)"):
+ %image% 7-8-024.png
+% Interaktif Sederhana
+>plot3d("x^2-y^2", r=2, >user, title="Putar dengan tombol panah, +/- untuk zoom"):
+ %image% 7-8-025.png
+% Interaktif dengan Warna
+>plot3d("sin(x)*sin(y)", r=pi, >user, >hue, title="Eksplorasi Gelombang 3D"):
+ %image% 7-8-026.png
+>
+% 
+% Animasi Rotasi
+>function animplot() := plot3d("x^2+y^3", r=1.5);
+>rotate("animplot");
+% Perintah-perintah di atas dapat di lakukan dengan:
+%% > Memutar sudut pandang dengan tombol panah kiri/kanan/atas/bawah.
+%% > Memperbesar/memperkecil dengan tombol + dan -.
+%% > Mereset tampilan dengan tombol spasi.
+%% > Mengakhiri interaksi dengan tombol return.
+% 
+% Fitur ini memungkinkan eksplorasi visual yang mendalam terhadap bentuk
+% permukaan, termasuk identifikasi puncak, lembah, dan titik pelana.
+% 
+% 
+% ** BAB 7. Menggambar Fungsi Parametrik Tiga Dimensi (3D)
+%% Fungsi parametrik 3D mendefinisikan permukaan atau kurva melalui tiga
+% fungsi koordinat: x(t,s), y(t,s), dan z(t,s), di mana t dan s adalah
+% parameter.
+% 
+% Dalam Kalkulus, permukaan parametrik digunakan untuk mendeskripsikan
+% objek geometris kompleks seperti bola, torus, dan permukaan minimal.
+% EMT dapat memplot permukaan parametrik dengan menyediakan tiga matriks
+% atau vektor yang merepresentasikan koordinat x, y, dan z.
+% 
+% Contoh:
+% 
+% Bola
+>t=linspace(0,2*pi,180); s=linspace(-pi/2,pi/2,90)';
+>x=cos(s)*cos(t); y=cos(s)*sin(t); z=sin(s);
+>plot3d(x,y,z,>hue, color=blue, <frame, grid=[10,20], values=s, contourcolor=red, level=[90°-24°;90°-22°], scale=1.4, height=50°):
+ %image% 7-8-027.png
+>u= linspace(0, 2*pi, 100); v = linspace(0, pi, 50)';
+>x = sin(v)*cos(u); y = sin(v)*sin(u); z = cos(v);
+>plot3d(x, y, z, >hue, <frame, grid=[10,10], scale=1.2):
+ %image% 7-8-028.png
+% Torus(Donat)
+%% Kita akan memplot dengan parameter u dan v, menggunakan persamaan
+% parametrik:
+%% latex: x(u,v) = (R+r cos v)cos u
+%% latex: y(u,v) = (R+r cos v)sin u
+%% latex: z(u,v) = sin v
+%% dengan R= 3 dam r=1
+>u=linspace(0, 2*pi, 100); v = linspace(0, 2*pi, 100)';
+>R = 3; r = 1;
+>x = (R + r*cos(v))*cos(u); y = (R + r*cos(v))*sin(u); z = r*sin(v);
+>plot3d(x, y, z, >spectral, <frame, scale=1.3):
+ %image% 7-8-029.png
+% Perintah ini menghasilkan permukaan torus (donat) yang halus dan
+% simetris. Torus adalah permukaan yang dibentuk oleh rotasi lingkaran
+% kecil (jari-jari r) mengelilingi lingkaran besar (jari-jari R).
+% 
+% Parameter >hue memberikan shading berbasis warna untuk menunjukkan
+% ketinggian, sedangkan <frame menghilangkan kotak pembatas. Permukaan
+% ini memiliki lengkungan Gaussian yang bervariasi: positif di bagian
+% luar, negatif di bagian dalam, dan nol di lingkaran atas dan bawah.
+% 
+% 
+% ** BAB 8. Menggambar Fungsi Implisit Tiga Dimensi (3D)
+%% Fungsi implisit 3D didefinisikan oleh persamaan f(x,y,z)=0, yang
+% mendeskripsikan permukaan dalam ruang 3D. Berbeda dengan fungsi
+% eksplisit z=f(x,y), fungsi implisit tidak dapat langsung ditulis
+% sebagai fungsi z terhadap x dan y.
+% 
+% EMT menggunakan parameter implicit untuk memplot irisan-irisan
+% permukaan yang sejajar dengan bidang xy, xz, atau yz. Ini sangat
+% berguna untuk visualisasi permukaan seperti bola, ellipsoid, dan
+% permukaan aljabar lainnya.
+% 
+% Contoh:
+% 
+% Bola
+>plot3d("x^2+y^2+4*x*z+z^3", >implicit, r=2, zoom=2.5):
+ %image% 7-8-030.png
+>plot3d("x^2+y^2+z^2-4", >implicit, r=3, zoom=2.5):
+ %image% 7-8-031.png
+% Perintah ini menghasilkan bola dengan jari-jari 2 yang berpusat di
+% titik asal. Persamaan bola staandar seperti berikut:
+%% latex: x^2+y^2+z^2=4
+% 
+% Ellipsoid
+>plot3d("x^2/4+y^2/9+z^2/16-1", >implicit, r=5, zoom=2):
+ %image% 7-8-032.png
+% Menghasilkan ellipsoid dengan sumbu semi-mayor 4, 3, dan 2.
+% 
+% Permukaan Aljabar
+>plot3d("x^2*y-z^2", >implicit, r=2, angle=45°, height=30°):
+ %image% 7-8-033.png
+% Menghasilkan permukaan aljabar yang memiliki titik singular di titik
+% asal.
+% 
+% Oleh karena itu parameter >implicit memungkinkan visualisasi permukaan
+% implisit dengan irisan yang sejajar bidang koordinat. Sudut pandang
+% dan zoom dapat diatur untuk memperjelas struktur permukaan.
+% 
+% 
+% 
+% ** BAB 9. Menggambar Titik pada Ruang Tiga Dimensi (3D)
+%% Plot titik (point cloud) dalam ruang 3D digunakan untuk
+% memvisualisasikan distribusi data atau sampel acak. Dalam statistika
+% dan machine learning, point cloud sering digunakan untuk
+% merepresentasikan data multidimensi. EMT menyediakan parameter
+% points=true untuk memplot titik-titik individual, dengan berbagai gaya
+% titik seperti ".", "o", "*", dan sebagainya.
+% 
+% Contoh:
+% 
+% Titik Acak Normal
+>n=500;
+>plot3d(normal(1,n), normal(1,n), normal(1,n), points=true, style="."):
+ %image% 7-8-034.png
+>n=300;
+>x = normal(1, n); y = normal(1, n); z = normal(1, n);
+>plot3d(x, y, z, points=true, style="*", color=blue, zoom=2.5):
+ %image% 7-8-035.png
+% Perintah ini menghasilkan awan titik (point cloud) yang terdistribusi
+% normal dalam ruang 3D. Setiap titik direpresentasikan sebagai bintang
+% kecil berwarna biru.Distribusi normal (Gaussian) dalam 3D memiliki
+% kepadatan tertinggi di sekitar titik asal dan menurun secara
+% eksponensial seiring jarak dari pusat. 
+% 
+% Titik dengan Ukuran Berbeda
+>n=100;
+>x = random(1,n); y = random(1,n); z = random(1,n);
+>plot3d(x, y, z, points=true, style="[]", color=green, zoom=1.5):
+ %image% 7-8-036.png
+% Menghasilkan titik-titik dengan marker berbentuk kotak.
+% 
+% 
+% Plot titik 3D berguna untuk visualisasi data statistik, klaster, dan
+% outlier. Parameter style mengatur bentuk marker, color mengatur warna,
+% dan zoom mengatur perbesaran.
+% 
+% 
+% 
+% ** BAB 10. Mengatur Tampilan, Warna, dan Sudut Pandang Gambar
+% Permukaan Tiga Dimensi (3D)
+%% EMT menyediakan berbagai parameter untuk mengatur tampilan grafik 3D,
+% termasuk:
+%% - distance: jarak pandang ke plot.
+%% - zoom: nilai zoom.
+%% - angle: sudut terhadap sumbu y negatif (dalam radian).
+%% - height: ketinggian pandangan (dalam radian).
+%% - center: titik pusat plot.
+%% - color: warna permukaan.
+%% - light: arah sumber cahaya.
+%% - amb: cahaya ambien (0-1).
+% 
+% Parameter-parameter ini memungkinkan kustomisasi visual yang mendalam
+% untuk menghasilkan grafik yang informatif dan estetis.
+% 
+% Contoh:
+% 
+% Sudut Pandang Berbeda
+>plot3d("x^2+y^2", r=2, >hue, angle=60°, height=45°, color=blue,  zoom=3):
+ %image% 7-8-037.png
+>plot3d("x^4+y^2", a=0, b=1, c=-1, d=1, angle=-20°, height=20°, center=[0.4, 0, 0], zoom=5):
+ %image% 7-8-038.png
+% Dua gambar yang mirip namun berbeda sudut pengambilan gambar, yang
+% satu terlihat dari atas sedangkan yang satunya lagi terlihat dari
+% samping ujung. 
+% 
+% Warna dan Cahaya
+>plot3d("sin(x)*cos(y)", r=pi, >hue, color=blue, light=[1,0,1], amb=0.3):
+ %image% 7-8-039.png
+% Menghasilkan gelombang dengan warna biru dan pencahayaan dari arah
+% (1,0,1).
+% 
+% Pusat Kustom
+>plot3d("x^2-y^2", r=2, center=[0.5, 0.5, 0], angle=30°, height=20°):
+ %image% 7-8-040.png
+% Menghasilkan permukaan pelana dengan pusat plot di (0.5, 0.5, 0).
+% 
+% 
+% Pengaturan tampilan memungkinkan kustomisasi visual yang mendalam.
+% angle dan height mengatur orientasi kamera, color dan light mengatur
+% pencahayaan, dan center mengatur titik fokus. color=blue mengubah
+% warna permukaan. Pengaturan ini memungkinkan pengguna untuk
+% menyesuaikan tampilan sesuai kebutuhan presentasi atau analisis.
+% 
+% 
+% ** BAB 11. Menampilkan Kontur dan Bidang Kontur Permukaan Tiga Dimensi
+% (3D)
+%% Kontur adalah garis-garis yang menghubungkan titik-titik dengan nilai
+% fungsi yang sama. Dalam grafik 3D, kontur dapat ditampilkan sebagai
+% garis level pada permukaan atau sebagai bidang kontur (contour plane)
+% di bawah permukaan. EMT menyediakan parameter >contour, level, >cp
+% (contour plane), cpcolor, dan cpdelta untuk mengatur tampilan kontur.
+% Kontur sangat berguna untuk memahami gradien dan arah
+% kenaikan/penurunan fungsi.
+% 
+% Contoh:
+% 
+% Kontur Otomatis
+>plot3d("x^2+y^2", r=2, >contour, >spectral, n=100):
+ %image% 7-8-041.png
+% Menghasilkan paraboloid dengan kontur otomatis dan shading spektral.
+% 
+% Kontur dengan level kustom
+>plot3d("sin(x)*cos(y)", r=pi, level=-1:0.25:1, >contour, color=red):
+ %image% 7-8-042.png
+% Menghasilkan gelombang dengan garis kontur pada level -1, -0.75, ...,
+% 1.
+% 
+% Bidang Kontur
+>plot3d("x^2+y^2", r=2, >cp, cpcolor=green, cpdelta=0.3, angle=30°):
+ %image% 7-8-043.png
+>plot3d("exp(-x^2-y^2)", r=2, n=100, level="thin", >contour, >spectral, fscale=1, scale=1.1, angle=45°, height=20°):
+ %image% 7-8-044.png
+>plot3d("x^2+y^2", r=2, >contour, >cp, cpcolor=green, cpdelta=0.2, angle=30°, height=25°):
+ %image% 7-8-045.png
+% Perintah ini menghasilkan permukaan paraboloid dengan garis kontur
+% pada permukaan dan bidang kontur (contour plane) berwarna hijau di
+% bawahnya. Garis kontur menunjukkan lingkaran-lingkaran konsentris yang
+% merepresentasikan nilai z yang sama. Bidang kontur memberikan
+% representasi 2D dari fungsi, sehingga memudahkan untuk melihat pola
+% level. Parameter cpdelta=0.2 mengatur jarak bidang kontur dari
+% permukaan, sedangkan angle=30° dan height=25° mengatur sudut pandang.
+% 
+% 
+% ** BAB 12. Menggambar Grafik Tiga Dimensi dalam Modus Anaglif
+%% Anaglif adalah teknik visualisasi 3D yang menggunakan dua gambar
+% berwarna berbeda (biasanya merah dan cyan) yang ditumpuk untuk
+% menghasilkan efek kedalaman ketika dilihat dengan kacamata merah-cyan.
+%% EMT mendukung modus anaglif melalui parameter >anaglyph. Teknik ini
+% berguna untuk presentasi 3D tanpa memerlukan perangkat keras khusus
+% selain kacamata anaglif.
+% 
+% Contoh:
+% 
+% Anaglif Sederhana
+>plot3d("x^2+y^2", r=2, >anaglyph, angle=30°):
+ %image% 7-8-046.png
+% Menghasilkan paraboloid dalam modus anaglif
+% 
+% Anaglif dengan Kontur
+>plot3d("sin(x)*cos(y)", r=pi, >anaglyph, >contour, angle=45°, height=30°):
+ %image% 7-8-047.png
+% Perintah ini menghasilkan grafik 3D dari fungsi z=sin(x)cos(y) dalam
+% modus anaglif, yang akan terlihat memiliki kedalaman 3D ketika dilihat
+% dengan kacamata merah-cyan. Garis kontur ditambahkan untuk memperjelas
+% struktur permukaan.
+% 
+% Anaglif dengan Spektral
+>plot3d("x^2-y^2", r=2, >anaglyph, >spectral, zoom=3):
+ %image% 7-8-048.png
+% Menghasilkan permukaan pelana dengan shading spektral dalam modus
+% anaglif.
+% 
+% Modus anaglif menghasilkan efek 3D yang dapat dilihat dengan kacamata
+% merah-cyan. Parameter >anaglyph mengaktifkan mode ini, dan parameter
+% lain seperti >contour dan >spectral menambahkan detail visual.
+% 
+% 
+% ** BAB 13. Menggambar Diagram Batang Tiga Dimensi
+%% Diagram batang 3D (3D bar chart) digunakan untuk memvisualisasikan
+% data yang terdistribusi dalam grid 2D, di mana ketinggian batang
+% merepresentasikan nilai data. Dalam statistika, diagram batang 3D
+% berguna untuk menampilkan distribusi frekuensi, matriks korelasi, atau
+% data tabular lainnya. EMT menyediakan parameter bar=true untuk membuat
+% diagram batang 3D.
+% 
+% Contoh:
+% 
+% Diagram Batang Fungsi
+>x = -1:0.1:1; y=x'; z=x^2+y^2;
+>xa=(x|1.1)-0.05; ya=(y_1.1)-0.05;
+>plot3d(xa, ya, z, bar=true):
+ %image% 7-8-049.png
+>x = -2:0.4:2; y = x'; z = sin(x) + cos(y);
+>xa = (x|2.4)-0.2; ya = (y_2.4)-0.2;
+>plot3d(xa, ya, z, bar=true, angle=30°, height=25°):
+ %image% 7-8-050.png
+% Perintah ini menghasilkan diagram batang 3D yang menunjukkan nilai
+% z=sin(x)+cos(y) pada grid 10x10. Setiap batang merepresentasikan nilai
+% fungsi pada titik grid tertentu, dengan ketinggian batang sebanding
+% dengan nilai z.
+% 
+% Diagram Batang Data Acak
+>x = 1:10; y = 1:10; z = random(10,10);
+>plot3d(x, y, z, >hue, >spectral, zoom=2.5):
+ %image% 7-8-051.png
+>z = random(10,10);
+>plot3d(z, >bar, >spectral, zoom=2.5):
+ %image% 7-8-052.png
+% gambar tersebut adalah "maket kota miniatur 3D" dengan ciri-ciri: 100
+% Tiang 3D (10 x 10): Berdiri di atas papan grid. Tinggi Acak: Tiang
+% tinggi dan pendeknya tidak beraturan karena dibuat dari angka
+% acak.Warna Pelangi: Warna tiang mengikuti tingginya (pendek =
+% biru/ungu, sedang = hijau/kuning, tinggi = merah). Tampilan Miring 3D:
+% Terlihat jelas tinggi-rendahnya dari sudut pandang yang pas.
+% 
+% Diagram Batang Polinomial
+>x = -1:0.2:1; y = x'; z = x^2 + y^2;
+>xa = (x|1.2)-0.1; ya = (y_1.2)-0.1;
+>plot3d(xa, ya, z, bar=true, color=blue, angle=45°):
+ %image% 7-8-053.png
+% Diagram batang 3D memudahkan visualisasi data diskrit dan perbandingan
+% nilai antar titik grid. Parameter bar=true mengaktifkan mode batang,
+% >spectral menambahkan shading warna, dan color mengatur warna batang.
+% 
+% 
+% ** BAB 14, Menggambar Permukaan Benda Putar
+%% Permukaan benda putar (surface of revolution) dibentuk dengan memutar
+% kurva 2D mengelilingi sumbu tertentu (biasanya sumbu x atau y). Dalam
+% Kalkulus, volume dan luas permukaan benda putar dihitung menggunakan
+% integral. EMT dapat memplot permukaan benda putar dengan
+% mendefinisikan kurva parametrik dan memutarnya menggunakan koordinat
+% parametrik.
+% 
+% Contoh:
+>function f(x) := x^3 - x + 1;
+>x = -1:0.01:1; t = linspace(0, 2*pi, 100)';
+>Z = x; X = cos(t)*f(x); Y = sin(t)*f(x);
+>plot3d(X, Y, Z, angle=40°, height=20°, zoom=3):
+ %image% 7-8-054.png
+% Perintah tersebut menghasilkan gambar benda putar 3D (surface of
+% revolution dengan bentuk utama berupa objek simetris (seperti vas
+% bunga atau piala) yang terbentuk dari kurva f(x) = x^3 - x + 1 yang
+% diputar 360° mengelilingi sumbu tinggi. Struktur Permukaan gambar
+% memiliki badan yang meliuk halus sesuai grafik fungsi f(x).Sudut
+% Pandang (angle=40°, height=20°): Dilihat dari samping-atas dengan
+% kemiringan sudut 40° dan ketinggian pandang 20°.
+% 
+% Paraboloid Putar
+>function f(x) := sqrt(x);
+>x = 0:0.05:4; t = linspace(0, 2*pi, 100)';
+>Z = ones(length(t),1)*x; X = cos(t)*f(x); Y = sin(t)*f(x);
+>plot3d(X, Y, Z, angle=45°, height=25°, zoom=2.5, >hue):
+ %image% 7-8-055.png
+>
+% Perintah perbaikan di atas menghasilkan gambar Paraboloid 3D (Benda
+% Putar Parabola) dengan
+%% bentuk utamanya mirip mangkuk terbuka atau kubah terbalik, hasil dari
+% memutar grafik akar kuadrat
+%% latex: f(x)= \sqrt x
+%% sebesar 360°. Gambar tersebut memiliki tekstur permukaan 3D yang halus
+% dengan efek kilatan cahaya dan bayangan realistis. Tampilan Kamera:
+% Terlihat miring dengan sudut pandang 45° dan ketinggia 25°
+% 
+% Bola Putar
+>function f(x) := sqrt(max(0, 1-x^2));
+>x = -1:0.02:1; t = linspace(0, 2*pi, 100)';
+>Z = ones(length(t),1)*x; X = cos(t)*f(x); Y = sin(t)*f(x);
+>plot3d(X, Y, Z, angle=30°, height=20°, >spectral):
+ %image% 7-8-056.png
+% Gambar tersebut adalah representasi dari Fungsi 
+%% latex: f(x) = \sqrt{1-x^2}
+%% adalah persamaan matematika untuk setengah lingkaran. Ketika diputar
+% 360° mengelilingi sumbunya (melalui variabel sudut t), putaran
+% tersebut membentuk sebuah bola utuh yang padat.
+% 
+% Permukaan bola diwarnai menggunakan gradasi warna spektrum pelangi, di
+% mana perubahan warna mengikuti ketinggian titik pada sumbu Z.
+%% Kamera diarahkan sedikit miring dari samping (sudut horizontal 30°)
+% dan sedikit menyudut dari atas (ketinggian 20°) sehingga dimensi
+% kebulatan dan kedalaman bola 3D terlihat jelas.
+% 
+% Torus Putar
+>function f(x) := 1 + 0.5*cos(x);
+>x = 0:0.05:2*pi; t = linspace(0, 2*pi, 100)';
+>Z = ones(length(t),1)*sin(x); X = cos(t)*f(x); Y = sin(t)*f(x);
+>plot3d(X, Y, Z, angle=45°, height=30°, >contour):
+ %image% 7-8-057.png
+% Gambar yang dihasilkan adalah Torus Terdistorsi / Donat Bergelombang
+% dengan Garis Kontur (>contour)dengan
+%% bentuk utamanya mirip bentuk donat 3D atau tabung melingkar, tetapi
+% permukaannya naik-turun secara periodik karena sumbu tingginya diatur
+% oleh fungsi gelombang
+%% =sin(x).
+%%  Permukaan objek dihiasi garis-garis kontur melingkar yang menunjukkan
+% tingkat ketinggian kisi 3D.
+% 
+% Permukaan benda putar sangat berguna dalam aplikasi teknik, seperti
+% desain tangki, nosel, dan komponen mesin. Parameter >hue, >spectral,
+% dan >contour menambahkan detail visual untuk memperjelas bentuk
+% permukaan
+% 
+% 
+% ** BAB 15. Menggambar Grafik 3D dengan Povray di EMT
+%% Povray (Persistence of Vision Raytracer) adalah perangkat lunak ray
+% tracing yang menghasilkan gambar 3D fotorealistis dengan pencahayaan,
+% bayangan, dan tekstur.
+% 
+% EMT menyediakan antarmuka Povray melalui fungsi pov3d(), povstart(),
+% povend(), dan berbagai fungsi objek seperti povsphere(),
+% povcylinder(), povbox(), dan povtorus(). Povray memungkinkan
+% visualisasi 3D yang jauh lebih realistis dibandingkan plot3d() biasa,
+% dengan dukungan untuk material transparan, pantulan cahaya, dan
+% bayangan.
+% 
+% Contoh:
+% 
+% Povray Sederhana
+>plot3d("sin(x)*cos(y)", r=pi, level=-1:0.5:1, zoom=3, angle=30°, >hue):
+ %image% 7-8-058.png
+>plot3d("sin(x)*cos(y)", r=pi, level=-1:0.5:1, zoom=2, angle=30°, >spectral):
+ %image% 7-8-059.png
+>t = linspace(0, 4*pi, 100)'; r = linspace(0.2, 2, 50);
+>X = cos(t)*r; Y = sin(t)*r; Z = t*ones(size(r));
+>plot3d(X, Y, Z, zoom=3.5, angle=50°, height=20°, >spectral):
+ %image% 7-8-060.png
+>plot3d("x^3 - 3*x*y^2", r=2, zoom=3, angle=40°, height=25°, >spectral):
+ %image% 7-8-061.png
+>plot3d("cos(sqrt(x^2+y^2)*3)", r=5, zoom=2, angle=45°, height=30°, >spectral):
+ %image% 7-8-062.png
+% 
+% 
+% ** KESIMPULAN 
+%%    EMT merupakan perangkat lunak matematika yang sangat komprehensif
+% dan fleksibel dalam menangani berbagai kebutuhan visualisasi 3D.
+% Fungsi inti `plot3d()` menjadi tulang punggung yang memungkinkan
+% pengguna untuk menggambar grafik dari berbagai sumber data dan
+% definisi fungsi, mulai dari ekspresi langsung, variabel ekspresi,
+% fungsi numerik, hingga fungsi simbolik berbasis Maxima. Selain itu,
+% EMT mampu memvisualisasikan data x, y, z dalam bentuk kurva, awan
+% titik, maupun permukaan parametrik, serta mendukung kurva parametrik
+% 3D seperti bola dan torus, dan fungsi implisit 3D yang didefinisikan
+% oleh persamaan f(x,y,z)=0. 
+% 
+% Kemampuan interaktif melalui parameter `>user` dan animasi melalui
+% fungsi `rotate()` memungkinkan eksplorasi visual secara dinamis,
+% sementara pengaturan tampilan, warna, dan sudut pandang (melalui
+% parameter seperti `angle`, `height`, `zoom`, `color`, dan `light`)
+% memberikan kontrol penuh atas estetika grafik. EMT juga mendukung
+% kontur dan bidang kontur, modus anaglif untuk efek 3D dengan kacamata
+% merah-cyan, diagram batang 3D, serta permukaan benda putar yang
+% dibentuk dengan memutar kurva 2D mengelilingi sumbu tertentu. 
+% 
+% Puncaknya, integrasi dengan Povray memungkinkan rendering
+% fotorealistis dengan pencahayaan, bayangan, dan tekstur yang
+% realistis, menjadikan EMT alat yang sangat powerful untuk presentasi
+% visual, publikasi ilmiah, dan eksplorasi geometri 3D yang kompleks.
+% Secara keseluruhan, penguasaan 15 topik ini membekali pengguna dengan
+% keterampilan lengkap untuk memvisualisasikan, menganalisis, dan
+% mengeksplorasi fungsi matematika dalam ruang tiga dimensi secara
+% efektif, estetis, dan mendalam.
+>

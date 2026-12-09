@@ -1,0 +1,1004 @@
+\documentclass[12pt, a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[indonesian]{babel}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{float}
+
+\geometry{top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm}
+
+% Konfigurasi tampilan kode EMT
+\lstdefinestyle{emtstyle}{
+    backgroundcolor=\color{gray!10},
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    frame=single,
+    rulecolor=\color{gray!40},
+    keepspaces=true,
+    showstringspaces=false
+}
+\lstset{style=emtstyle}
+
+\begin{document}
+
+% ==================== HALAMAN JUDUL / HEADER ====================
+\begin{center}
+    {\LARGE \textbf{MENYELESAIKAN MASALAH KALKULUS DENGAN EMT}} \\[0.5cm]
+    \begin{tabular}{ll}
+        \textbf{NAMA} & : Najwa Kaiza Saputri \\
+        \textbf{NIM} & : 25030630015 \\
+        \textbf{Prodi} & : Matematika E \\
+        \textbf{Mata Kuliah} & : Aplikasi Komputer \\
+    \end{tabular}
+\end{center}
+\vspace{0.5cm}
+
+% ==================== PENDAHULUAN ====================
+\section*{Pendahuluan}
+Kalkulus adalah cabang matematika yang tidak seharusnya terjebak pada sekadar hafalan rumus dan prosedur matematis semata, melainkan harus berfokus pada pemahaman konseptual yang mendalam tentang limit, kontinuitas, laju perubahan, serta akumulasi. Di sinilah perangkat lunak Euler Math Toolbox (EMT) berperan penting sebagai lingkungan eksplorasi interaktif yang mengubah abstraksi matematis menjadi representasi visual yang intuitif. Keunggulan utama EMT terletak pada kemampuannya mengombinasikan komputasi numerik yang cepat dengan komputasi simbolik eksak berbasis Maxima, serta didukung oleh fungsi visualisasi kaya seperti \texttt{plot2d()} dan \texttt{plot3d()}. Melalui pendekatan pembelajaran aktif ini, mahasiswa tidak hanya bertindak sebagai penerima informasi pasif, melainkan diajak untuk bereksplorasi secara mandiri seperti memverifikasi nilai limit, mengamati hubungan antara grafik fungsi dengan garis singgung turunannya, memvisualisasikan jumlah parsial deret, hingga mengeksplorasi permukaan tiga dimensi secara kuantitatif. Pada akhirnya, EMT hadir sebagai jembatan yang menghubungkan teori abstrak dan intuisi visual, menjadikan kalkulus sebagai disiplin ilmu yang hidup, dinamis, dan relevan dengan penerapannya di dunia nyata.
+
+% ==================== TUJUAN PEMBELAJARAN ====================
+\section*{Tujuan Pembelajaran}
+\begin{enumerate}
+    \item Fungsi (fungsi aljabar, trigonometri, eksponensial, logaritma, komposisi fungsi): definisi, kurva, dan sifat-sifatnya;
+    \item Limit Fungsi (mencakup semua jenis fungsi di atas): definisi limit kiri, limit kanan, limit, visualisasi limit;
+    \item Turunan Fungsi (mencakup semua jenis fungsi di atas): definisi, visualisasi dan kurva fungsi turunan, sifat-sifat, dan aplikasinya;
+    \item Integral Tak Tentu (mencakup semua jenis fungsi di atas): definisi, kurva fungsi antiderivatif, sifat-sifat, dan rumus-rumus integral tak tentu;
+    \item Integral Tentu (mencakup semua jenis fungsi di atas): definisi, visualisasi, sifat-sifat, dan aplikasi integral tentu;
+    \item Barisan dan Deret: definisi, visualisasi, rumus deret berhingga, rumus deret tak hingga, limit barisan, kekonvergenan barisan dan deret, dan aplikasinya.
+    \item Fungsi multivariabel: definisi, grafik, turunan, integral, dan aplikasinya.
+\end{enumerate}
+
+% ==================== BAB 1 ====================
+\section*{BAB 1. Fungsi dan Sifat-Sifatnya}
+Fungsi adalah aturan korespondensi yang memetakan setiap anggota domain ke tepat satu anggota kodomain. Dalam Kalkulus, fungsi menjadi objek utama karena kita mempelajari bagaimana ia berubah (turunan) dan bagaimana ia terakumulasi (integral). Jenis fungsi yang dipelajari meliputi fungsi aljabar (polinomial, rasional, akar), trigonometri, eksponensial, logaritma, serta komposisinya.
+
+Secara visual, grafik fungsi memberikan gambaran tentang perilaku fungsi: di mana ia naik/turun, di mana mencapai nilai ekstrem, dan bagaimana ia berperilaku di tak hingga. EMT menyediakan \texttt{plot2d()} untuk memvisualisasikan fungsi satu variabel secara cepat. Dalam lingkungan Euler Math Toolbox (EMT), fungsi direpresentasikan dalam dua cara komputasi:
+\begin{enumerate}
+    \item \textbf{Fungsi Numerik (\texttt{:=}):} Dievaluasi menggunakan aritmetika titik-ambang (\textit{floating-point}) oleh mesin inti EMT untuk kalkulasi desimal dan penggambaran grafik \texttt{plot2d()}.
+    \item \textbf{Fungsi Simbolik (\texttt{\&=}):} Disimpan sebagai ekspresi aljabar eksak dan diproses oleh mesin aljabar komputer Maxima (\texttt{::}), sehingga mempertahankan bentuk eksak seperti $\pi$, $e$, dan akar.
+\end{enumerate}
+
+\subsection*{1.1 Fungsi Aljabar (Polinomial, Rasional, dan Akar)}
+Fungsi yang dibentuk melalui operasi aljabar berhingga seperti: penjumlahan, pengurangan, perkalian, pembagian, dan penarikan akar.
+\[
+P(x) = a_n x^n + \dots + a_0 \quad \text{atau} \quad R(x) = \frac{P(x)}{Q(x)}
+\]
+\begin{lstlisting}
+>function f(x) := x^3 - 3*x + 1;
+>f(2)
+3
+>plot2d("x^3 - 3*x + 1", -2.5, 2.5, title="Kurva Fungsi Aljabar f(x) = x^3 - 3x + 1"):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{9-10-001}
+\end{figure}
+Kurva menunjukkan fungsi kubik kontinu yang naik pada $(-\infty, -1)$, turun pada $(-1, 1)$, dan naik kembali pada $(1, \infty)$.
+
+\textbf{Sifat-Sifat:}
+\begin{enumerate}
+    \item Polinomial memiliki domain seluruh bilangan riil ($x \in \mathbb{R}$) dan kontinu di mana-mana.
+    \item Fungsi rasional memiliki diskontinuitas (asimtot tegak) pada pembuat nol penyebut ($Q(x) = 0$).
+\end{enumerate}
+
+\subsection*{1.2 Fungsi Trigonometri}
+Fungsi yang mengaitkan sudut dalam radian dengan rasio sisi segitiga siku-siku pada lingkaran satuan, meliputi $\sin(x)$, $\cos(x)$, dan $\tan(x)$. Fungsi trigonometri mendefinisikan hubungan antara besar sudut pusat $\theta$ (diukur dalam radian) pada lingkaran satuan $x^2 + y^2 = 1$ dengan koordinat titik $(x, y)$ pada keliling lingkaran tersebut, di mana:
+\[
+\cos(\theta) = x, \quad \sin(\theta) = y, \quad \text{dan} \quad \tan(\theta) = \frac{\sin(\theta)}{\cos(\theta)}, \quad \text{untuk } \cos(\theta) \neq 0
+\]
+\begin{lstlisting}
+>function g(x) &= sin(x)*cos(x);
+>g(pi/4)
+0.5
+>plot2d(["sin(x)", "cos(x)"], 0, 2*pi, color=[red, blue], title="Kurva sin(x) dan cos(x)");
+>labelbox(["sin(x)", "cos(x)"], colors=[red, blue]):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{9-10-002}
+\end{figure}
+\texttt{g(pi/4)} menghasilkan nilai eksak $1/2$. Grafik memperlihatkan gelombang periodik yang saling bergeser fase sebesar $\pi/2$ radian.
+
+\textbf{Sifat-sifat:}
+\begin{enumerate}
+    \item \textbf{Periodik:} $\sin(x + 2\pi) = \sin(x)$, $\cos(x + 2\pi) = \cos(x)$, dan $\tan(x + \pi) = \tan(x)$.
+    \item \textbf{Terbatas:} Nilai $\sin(x)$ dan $\cos(x)$ selalu berada dalam selang $[-1, 1]$.
+    \item \textbf{Paritas:} Fungsi ganjil $\sin(-x) = -\sin(x)$ dan fungsi genap $\cos(-x) = \cos(x)$.
+\end{enumerate}
+
+\subsection*{1.3 Fungsi Eksponensial}
+Fungsi eksponensial adalah fungsi dengan variabel bebas terletak pada pangkat, didefinisikan sebagai $f(x) = a^x$ dengan bilangan pokok $a > 0$ dan $a \neq 1$. Basis paling fundamental dalam kalkulus adalah bilangan Euler:
+\[
+e = \lim_{n \to \infty} \left(1 + \frac{1}{n}\right)^n \approx 2.71828
+\]
+yang membentuk fungsi eksponensial alami $f(x) = e^x$.
+\begin{lstlisting}
+>:: exp(2)
+E^2
+>plot2d(["exp(x)", "exp(-x)"], -2, 2, color=[green, orange], title="Kurva Pertumbuhan dan Peluruhan Eksponensial");
+>labelbox(["e^x (Tumbuh)", "e^(-x) (Meluruh)"], colors=[green, orange]):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{9-10-003}
+\end{figure}
+\texttt{exp(2)} menghasilkan $e^2$. Kurva $e^x$ meningkat tajam secara eksponensial, sedangkan $e^{-x}$ meluruh mendekati nol.
+
+\textbf{Sifat-Sifat:}
+\begin{enumerate}
+    \item Domain $(-\infty, \infty)$ dan range selalu positif $(0, \infty)$.
+    \item Memiliki asimtot datar $y = 0$ dan memotong sumbu-$y$ di $(0, 1)$.
+    \item Sifat Aljabar Pangkat: $e^{x+y} = e^x e^y$, $e^{x-y} = \frac{e^x}{e^y}$, dan $e^0 = 1$.
+\end{enumerate}
+
+\subsection*{1.4 Fungsi Logaritma}
+Invers dari fungsi eksponensial, ditulis $f(x) = \log_a(x)$. Dalam EMT/Maxima, \texttt{log(x)} menyatakan logaritma natural $\ln(x)$ berbasis $e$. Fungsi logaritma $f(x) = \log_a(x)$ ($a > 0, a \neq 1, x > 0$) didefinisikan sebagai fungsi invers dari fungsi eksponensial, yakni:
+\[
+y = \log_a(x) \iff a^y = x
+\]
+Logaritma dengan basis $e$ disebut logaritma natural dan ditulis $\ln(x) = \log_e(x)$.
+\begin{lstlisting}
+>:: log(%e^3)
+3
+>plot2d("log(x)", 0.05, 5, color=blue, title="Kurva Logaritma Natural f(x) = ln(x)"):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{9-10-004}
+\end{figure}
+\texttt{log(e\^{}3)} menghasilkan $3$. Kurva hanya terdefinisi di sebelah kanan sumbu-$y$ ($x > 0$) dan memotong sumbu-$x$ di $(1, 0)$.
+
+\textbf{Sifat-Sifat:}
+\begin{enumerate}
+    \item Domain $(0, \infty)$ dan range $(-\infty, \infty)$.
+    \item Monoton naik lambat dan memiliki asimtot tegak $x = 0$.
+    \item Hukum Logaritma: $\ln(xy) = \ln(x) + \ln(y)$, $\ln(x/y) = \ln(x) - \ln(y)$, dan $\ln(x^r) = r \ln(x)$.
+\end{enumerate}
+
+\subsection*{1.5 Komposisi Fungsi}
+Penggabungan dua fungsi $f$ dan $g$ sehingga keluaran $g(x)$ menjadi masukan bagi $f(x)$ dinotasikan:
+\[
+(f \circ g)(x) = f(g(x))
+\]
+\begin{lstlisting}
+>:: f(x) &= sqrt(x^2 + 1); g(x) &= tan(x);
+>:: trigsimp(f(g(x)))
+1 / cos(x)
+>plot2d("sin(x^2)", -3, 3, title="Kurva Komposisi f(g(x)) = sin(x^2)"):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{9-10-005}
+\end{figure}
+Komposisi $\sqrt{\tan^2(x) + 1}$ disederhanakan menjadi $1/\cos(x)$ ($\sec x$). Pada grafik $\sin(x^2)$ frekuensi osilasi semakin rapat saat $|x|$ membesar.
+
+\textbf{Sifat-sifat:}
+\begin{enumerate}
+    \item Umumnya tidak komutatif: $(f \circ g)(x) \neq (g \circ f)(x)$.
+    \item Asosiatif: $((f \circ g) \circ h)(x) = (f \circ (g \circ h))(x)$.
+    \item Domain Komposisi: $\text{Domain}(f \circ g) = \{x \in \text{Domain}(g) \mid g(x) \in \text{Domain}(f)\}$.
+\end{enumerate}
+
+% ==================== BAB 2 ====================
+\section*{BAB 2. Limit Fungsi}
+Secara formal, $\lim_{x \to a} f(x) = L$ berarti untuk setiap $\epsilon > 0$, terdapat $\delta > 0$ sedemikian sehingga jika $0 < |x - a| < \delta$, maka $|f(x) - L| < \epsilon$. Limit dua sisi ada jika dan hanya jika limit kiri ($x \to a^-$) dan limit kanan ($x \to a^+$) ada dan bernilai sama.
+
+\subsection*{2.1 Definisi Limit Kiri, Limit Kanan, dan Limit Dua Sisi}
+\begin{itemize}
+    \item \textbf{Limit Kanan} ($\lim_{x \to a^+} f(x) = L_1$): Pendekatan $x$ menuju $a$ dari nilai lebih besar ($x > a$).
+    \item \textbf{Limit Kiri} ($\lim_{x \to a^-} f(x) = L_2$): Pendekatan $x$ menuju $a$ dari nilai lebih kecil ($x < a$).
+\end{itemize}
+\begin{lstlisting}
+>:: limit(1/x, x, 0, plus)   // Limit kanan (x -> 0+)
+inf
+>:: limit(1/x, x, 0, minus)  // Limit kiri (x -> 0-)
+minf
+\end{lstlisting}
+Karena limit kiri ($\texttt{minf} = -\infty$) $\neq$ limit kanan ($\texttt{inf} = +\infty$), limit dua sisi di $x = 0$ tidak ada.
+
+\subsection*{2.2 Evaluasi Limit pada Kelima Jenis Fungsi}
+\begin{lstlisting}
+>// 1. Limit Fungsi Aljabar (Rasional bentuk tak tentu 0/0)
+>:: limit((x^2 - 1)/(x - 1), x, 1)
+2
+>// 2. Limit Fungsi Trigonometri
+>:: limit(sin(x)/x, x, 0)
+1
+>// 3. Limit Fungsi Eksponensial (Bentuk tak tentu 1^inf)
+>:: limit((1 + 2/x)^x, x, inf)
+E^2
+>// 4. Limit Fungsi Logaritma (Pendekatan batas Domain x -> 0+)
+>:: limit(x*log(x), x, 0, plus)
+0
+>// 5. Limit Komposisi Fungsi
+>:: limit(exp(sin(x)/x), x, 0)
+E
+\end{lstlisting}
+Dari berbagai percobaan di atas terbukti bahwa Maxima mampu mengevaluasi seluruh jenis fungsi secara simbolik, termasuk hukum limit komposisi:
+\[
+\lim_{x \to 0} e^{\frac{\sin x}{x}} = e^{\lim_{x \to 0} \frac{\sin x}{x}} = e^1 = e
+\]
+
+\subsection*{2.3 Visualisasi Limit}
+\begin{lstlisting}
+>plot2d("sin(x)/x", -10, 10, title="Visualisasi Limit sin(x)/x saat x -> 0");
+>plot2d(0, 1, >points, >add, color=red);
+>label("Limit = 1", 0, 1, pos="lc"):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{9-10-006}
+\end{figure}
+Grafik memperlihatkan kurva mendekati ketinggian $y = 1$ secara simetris dari kiri maupun kanan saat $x \to 0$.
+
+% ==================== BAB 3 ====================
+\section*{BAB 3. Turunan Fungsi}
+Turunan mengukur laju perubahan sesaat dan kemiringan garis singgung kurva di titik $(x, f(x))$ asalkan limit tersebut ada:
+\[
+f'(x) = \lim_{h \to 0} \frac{f(x+h) - f(x)}{h}
+\]
+Secara geometris, $f'(a)$ menyatakan kemiringan (gradien) garis singgung kurva $y = f(x)$ di titik $(a, f(a))$, sedangkan secara fisis menyatakan laju perubahan sesaat.
+
+\subsection*{3.1 Implementasi Turunan}
+\begin{lstlisting}
+>// 1. Turunan Fungsi Aljabar
+>:: diff(x^3 - 3*x^2 + 2*x, x)
+3*x^2 - 6*x + 2
+>// 2. Turunan Fungsi Trigonometri
+>:: diff(sin(x)*cos(x), x)
+cos(x)^2 - sin(x)^2
+>// 3. Turunan Fungsi Eksponensial
+>:: diff(exp(3*x), x)
+3*E^(3*x)
+>// 4. Turunan Fungsi Logaritma
+>:: diff(log(x), x)
+1/x
+>// 5. Turunan Komposisi Fungsi (Aturan Rantai)
+>:: diff(sin(x^2 + 1), x)
+2*x*cos(x^2 + 1)
+\end{lstlisting}
+Hasilnya secara berurutan adalah $3x^2 - 6x + 2$, $\cos(x)^2 - \sin(x)^2$, $3e^{3x}$, $\frac{1}{x}$, dan $2x\cos(x^2+1)$.
+
+\subsection*{3.2 Visualisasi dan Kurva Fungsi Turunan}
+\begin{lstlisting}
+>function f(x) &= x^3 - 3*x;
+>function df(x) &= diff(f(x), x);
+>plot2d(&f(x), -2, 2, color=black, title="Kurva Fungsi f(x) dan Turunannya");
+>plot2d(&df(x), color=red, style="--", >add);
+>labelbox(["f(x)", "f'(x)"], colors=[black, red], styles=["-", "--"]):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{9-10-007}
+\end{figure}
+Saat kurva turunan $f'(x)$ (merah) bernilai positif, grafik fungsi asli $f(x)$ (hitam) bergerak naik; tepat ketika $f'(x) = 0$ di $x = \pm 1$, kurva $f(x)$ mencapai titik balik maksimum dan minimum lokalnya.
+
+\subsection*{3.3 Sifat-Sifat}
+\begin{enumerate}
+    \item \textbf{Linearitas:} $(a f(x) + b g(x))' = a f'(x) + b g'(x)$.
+    \item \textbf{Aturan Perkalian (\textit{Product Rule}):} $(u \cdot v)' = u'v + uv'$.
+    \item \textbf{Aturan Pembagian (\textit{Quotient Rule}):} $\left(\frac{u}{v}\right)' = \frac{u'v - uv'}{v^2}$.
+    \item \textbf{Aturan Rantai (\textit{Chain Rule}):} $\frac{d}{dx}[f(g(x))] = f'(g(x)) \cdot g'(x)$.
+\end{enumerate}
+
+\subsection*{3.4 Aplikasi Turunan (Titik Ekstrem \& Optimasi)}
+\begin{lstlisting}
+>// Mencari titik kritis dan menentukan jenis ekstrem dengan Uji Turunan Kedua
+>:: solve(diff(x^3 - 3*x + 1, x) = 0, x)
+[x = -1, x = 1]
+>:: diff(x^3 - 3*x + 1, x, 2) with x = -1
+-6
+>:: diff(x^3 - 3*x + 1, x, 2) with x = 1
+6
+\end{lstlisting}
+
+% ==================== BAB 4 ====================
+\section*{BAB 4. Integral Fungsi Tak Tentu}
+Suatu fungsi $F(x)$ disebut antiturunan (antiderivatif) dari $f(x)$ pada selang $I$ apabila $F'(x) = f(x)$ untuk setiap $x \in I$. Himpunan semua antiturunan dari $f(x)$ disebut integral tak tentu dari $f(x)$ terhadap $x$, dinotasikan sebagai:
+\[
+\int f(x) \, dx = F(x) + C, \quad \text{dengan } C \in \mathbb{R} \text{ adalah konstanta integrasi sembarang.}
+\]
+
+\subsection*{4.1 Implementasi}
+Rumus dasar:
+\begin{itemize}
+    \item $\int x^n \, dx = \frac{x^{n+1}}{n+1} + C \quad (n \neq -1)$
+    \item $\int \sin(x) \, dx = -\cos(x) + C$
+    \item $\int e^{kx} \, dx = \frac{1}{k} e^{kx} + C$
+    \item $\int \ln(x) \, dx = x \ln(x) - x + C$
+    \item $\int f'(g(x)) g'(x) \, dx = f(g(x)) + C$
+\end{itemize}
+\begin{lstlisting}
+>// 1. Integral Fungsi Aljabar
+>:: integrate(x^2 + 2*x + 1, x)
+x^3/3 + x^2 + x
+>// 2. Integral Fungsi Trigonometri
+>:: integrate(sin(x), x)
+-cos(x)
+>// 3. Integral Fungsi Eksponensial
+>:: integrate(exp(2*x), x)
+E^(2*x)/2
+>// 4. Integral Fungsi Logaritma (integral parsial)
+>:: integrate(log(x), x)
+x*log(x) - x
+>// 5. Integral Komposisi Fungsi (metode substitusi)
+>:: integrate(2*x*cos(x^2), x)
+sin(x^2)
+\end{lstlisting}
+
+\subsection*{4.2 Kurva Fungsi Antiderivatif}
+\begin{lstlisting}
+>plot2d("x^2", -3, 3, color=black, title="Keluarga Kurva Antiderivatif F(x) = x^2 + C");
+>for C=-2 to 2 step 1; plot2d("x^2 + C", -3, 3, >add); end:
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{9-10-008}
+\end{figure}
+Menggambarkan keluarga kurva parabola $F(x) = x^2 + C$ untuk $C \in \{-2, -1, 0, 1, 2\}$. Seluruh kurva sejajar secara vertikal karena memiliki turunan yang identik ($F'(x) = 2x$).
+
+\subsection*{4.3 Sifat-Sifat}
+\begin{enumerate}
+    \item \textbf{Invers Diferensiasi:} $\frac{d}{dx}\left[\int f(x) \, dx\right] = f(x)$ dan $\int F'(x) \, dx = F(x) + C$.
+    \item \textbf{Sifat Linearitas:} $\int [k_1 f(x) \pm k_2 g(x)] \, dx = k_1 \int f(x) \, dx \pm k_2 \int g(x) \, dx$.
+    \item \textbf{Ketidaktunggalan:} Dua antiturunan dari fungsi yang sama hanya berbeda sebesar konstanta aditif $C$.
+\end{enumerate}
+
+% ==================== BAB 5 ====================
+\section*{BAB 5. Integral Tentu}
+\subsection*{5.1 Definisi}
+Jika $f$ terdefinisi pada selang tertutup $[a, b]$, maka integral tentu $f$ dari $a$ ke $b$ didefinisikan sebagai limit jumlah Riemann:
+\[
+\int_a^b f(x) \, dx = \lim_{n \to \infty} \sum_{i=1}^n f(x_i^*) \Delta x
+\]
+Berdasarkan Teorema Dasar Kalkulus, jika $F$ adalah sembarang antiturunan dari $f$ pada $[a, b]$, maka:
+\[
+\int_a^b f(x) \, dx = F(b) - F(a)
+\]
+
+\subsection*{5.2 Implementasi}
+\begin{lstlisting}
+>// 1. Integral Tentu Fungsi Aljabar
+>:: integrate(x^2, x, 0, 3)
+9
+>// 2. Integral Tentu Fungsi Trigonometri
+>:: integrate(sin(x), x, 0, pi)
+2
+>// 3. Integral Tentu Fungsi Eksponensial
+>:: integrate(exp(-x), x, 0, 1)
+1 - 1/E
+>// 4. Integral Tentu Fungsi Logaritma
+>:: integrate(log(x), x, 1, %e)
+1
+>// 5. Integral Tentu Komposisi Fungsi
+>:: integrate(2*x * exp(x^2), x, 0, 1)
+E - 1
+\end{lstlisting}
+
+\subsection*{5.3 Visualisasi Integral Tentu}
+\begin{lstlisting}
+>plot2d("sin(x)", 0, pi, >filled, style="/", fillcolor=lightblue, title="Luas Daerah di Bawah Kurva sin(x) pada [0, pi]"):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{9-10-009}
+\end{figure}
+Arsiran biru muda menunjukkan daerah akumulasi antara kurva $\sin(x)$ dan sumbu-$x$ pada interval $[0, \pi]$ dengan luas eksak sebesar $2$ satuan luas.
+
+\subsection*{5.4 Sifat-Sifat}
+\begin{enumerate}
+    \item \textbf{Pembalikan Batas:} $\int_a^b f(x) \, dx = -\int_b^a f(x) \, dx$, dan $\int_a^a f(x) \, dx = 0$.
+    \item \textbf{Aditivitas Interval:} $\int_a^b f(x) \, dx + \int_b^c f(x) \, dx = \int_a^c f(x) \, dx$.
+    \item \textbf{Kelinearan:} $\int_a^b [c f(x) + d g(x)] \, dx = c \int_a^b f(x) \, dx + d \int_a^b g(x) \, dx$.
+\end{enumerate}
+
+\subsection*{5.5 Aplikasi Integral Tentu}
+\begin{lstlisting}
+>// 1. Luas daerah tertutup antara garis y = 2x + 3 dan parabola y = x^2
+>:: integrate((2*x + 3) - x^2, x, -1, 3)
+32/3
+>// 2. Volume benda putar y = sqrt(x) pada [0, 4] mengelilingi sumbu-x
+>:: pi * integrate((sqrt(x))^2, x, 0, 4)
+8*pi
+\end{lstlisting}
+
+% ==================== BAB 6 ====================
+\section*{BAB 6. Barisan dan Deret}
+\subsection*{6.1 Definisi}
+\begin{itemize}
+    \item \textbf{Barisan:} Suatu fungsi $a: \mathbb{N} \to \mathbb{R}$ yang memetakan setiap bilangan asli $n$ ke suku bilangan riil $a_n$, $\{a_n\}_{n=1}^\infty = a_1, a_2, a_3, \dots$
+    \item \textbf{Limit Barisan:} $\lim_{n \to \infty} a_n = L$ jika untuk setiap $\epsilon > 0$ terdapat bilangan bulat $N$ sedemikian sehingga untuk semua $n > N$ berlaku $|a_n - L| < \epsilon$.
+    \item \textbf{Deret:} Penjumlahan suku-suku suatu barisan, baik berhingga $S_n = \sum_{k=1}^n a_k$ maupun tak hingga $\sum_{n=1}^\infty a_n = \lim_{n \to \infty} S_n$.
+\end{itemize}
+
+\subsection*{6.2 Rumus Deret}
+\begin{enumerate}
+    \item \textbf{Deret Aritmetika Berhingga:} $S_n = \frac{n}{2}(2a + (n-1)d)$
+    \item \textbf{Deret Geometri Berhingga:} $S_n = \frac{a(1 - r^n)}{1 - r}, \quad r \neq 1$
+    \item \textbf{Deret Geometri Tak Hingga:} $S_\infty = \frac{a}{1 - r}$ konvergen jika $|r| < 1$ dan divergen jika $|r| \ge 1$
+    \item \textbf{Deret-$p$:} $\sum_{n=1}^\infty \frac{1}{n^p}$ konvergen jika $p > 1$ dan divergen jika $p \le 1$
+\end{enumerate}
+
+\subsection*{6.3 Implementasi}
+\begin{lstlisting}
+>// 1. Deret Berhingga
+>sum(1:100)
+5050
+>// 2. Limit Barisan Pembentuk Konstanta Euler (e)
+>:: limit((1 + 1/n)^n, n, inf)
+E
+>// 3. Kekonvergenan Deret Tak Hingga
+>:: sum(1/k^2, k, 1, inf), simpsum;
+pi^2 / 6
+\end{lstlisting}
+
+\subsection*{6.4 Visualisasi}
+\begin{lstlisting}
+>n = 1:20;
+>plot2d(n, 1/n, >points, title="Konvergensi Barisan a_n = 1/n -> 0"):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{9-10-010}
+\end{figure}
+
+\begin{lstlisting}
+>plot2d(n, cumsum(1/2^n), >points, title="Konvergensi Deret Geometri S_n -> 1"):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{9-10-011}
+\end{figure}
+
+\subsection*{6.5 Aplikasi Barisan dan Deret}
+\begin{lstlisting}
+>// Modal awal P = 10 juta dengan bunga r = 6% per tahun selama t = 5 tahun
+>10 * exp(0.06*5)
+13.4985880758
+\end{lstlisting}
+Jadi pertumbuhan bunga majemuknya adalah sebesar $13.498588$ juta, diturunkan langsung dari limit barisan bunga majemuk:
+\[
+A = P \lim_{n \to \infty} \left(1 + \frac{r}{n}\right)^{nt} = P e^{rt}
+\]
+
+% ==================== BAB 7 ====================
+\section*{BAB 7. Fungsi Multivariabel}
+\subsection*{7.1 Definisi}
+Fungsi dua variabel adalah aturan $f: D \subseteq \mathbb{R}^2 \to \mathbb{R}$ yang memetakan setiap pasangan terurut bilangan riil $(x, y) \in D$ ke tepat satu bilangan riil tunggal $z = f(x, y)$. Secara geometris, grafik fungsi $z = f(x, y)$ membentuk sebuah permukaan (\textit{surface}) di dalam ruang koordinat tiga dimensi $\mathbb{R}^3$.
+
+\subsection*{7.2 Grafik Permukaan 3D dan Kontur}
+\begin{lstlisting}
+>plot3d("x^2 + y^2", >spectral, >contour, title="Permukaan Paraboloid z = x^2 + y^2"):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{9-10-012}
+\end{figure}
+Menampilkan permukaan paraboloid 3D berbentuk mangkuk simetris dengan titik minimum di pusat $(0, 0, 0)$, dilengkapi gradasi warna ketinggian (\texttt{>spectral}) dan garis kurva tingkat (\texttt{>contour}).
+
+\subsection*{7.3 Turunan Parsial}
+Turunan parsial $f(x, y)$ terhadap $x$ dan terhadap $y$ didefinisikan sebagai:
+\[
+\frac{\partial f}{\partial x} = \lim_{h \to 0} \frac{f(x+h, y) - f(x, y)}{h}, \quad \frac{\partial f}{\partial y} = \lim_{k \to 0} \frac{f(x, y+k) - f(x, y)}{k}
+\]
+\begin{lstlisting}
+>:: diff(x^2*y + y^3, x)
+2*x*y
+>:: diff(x^2*y + y^3, y)
+3*y^2 + x^2
+\end{lstlisting}
+
+\subsection*{7.4 Integral Lipat Dua}
+Integral lipat dua atas daerah persegi panjang $D = [a, b] \times [c, d]$ menyatakan volume bersih di bawah permukaan $z = f(x, y)$ di atas bidang-$xy$:
+\[
+\iint_D f(x, y) \, dA = \int_a^b \int_c^d f(x, y) \, dy \, dx
+\]
+\begin{lstlisting}
+>:: integrate(integrate(x*y, y, 0, 1), x, 0, 2)
+1
+\end{lstlisting}
+
+\subsection*{7.5 Aplikasi Fungsi Multivariabel}
+Titik ekstrem lokal suatu fungsi dua variabel $f(x, y)$ dicari dengan menyelesaikan sistem persamaan titik kritis:
+\[
+\frac{\partial f}{\partial x} = 0, \quad \frac{\partial f}{\partial y} = 0
+\]
+kemudian diuji menggunakan determinan Hessian $D = f_{xx} f_{yy} - (f_{xy})^2$.
+\begin{lstlisting}
+>// Optimasi fungsi biaya f(x,y) = x^2 + y^2 - 4x - 6y + 15
+>:: f(x,y) &= x^2 + y^2 - 4*x - 6*y + 15;
+>:: solve([diff(f(x,y), x) = 0, diff(f(x,y), y) = 0], [x, y])
+[[x = 2, y = 3]]
+>:: f(2, 3)
+2
+\end{lstlisting}
+Titik kritis berada di $[x = 2, y = 3]$ dengan nilai biaya minimum global sebesar $2$. Dalam industri dan ekonomi, metode ini digunakan untuk menentukan kombinasi dua variabel produksi agar mencapai biaya terendah atau keuntungan maksimum.
+
+% ==================== CONTOH SOAL ====================
+\section*{Contoh Soal}
+
+\begin{enumerate}
+    \item Tentukan daerah asal, titik potong sumbu koordinat, asimtot tegak, serta asimtot datar dari fungsi rasional berikut:
+    \[
+    f(x) = \frac{2x - 4}{x - 1}
+    \]
+    Gambarkan kurvanya!
+    
+    \textbf{Jawab:}\\
+    \textbf{Domain:} Penyebut tidak boleh bernilai nol ($x - 1 \neq 0 \Rightarrow x \neq 1$). Jadi, $D_f = \{x \in \mathbb{R} \mid x \neq 1\}$.\\
+    \textbf{Titik Potong Sumbu:}
+    \begin{itemize}
+        \item Sumbu-$x$ ($y = 0$): $2x - 4 = 0 \Rightarrow x = 2 \rightarrow (2, 0)$
+        \item Sumbu-$y$ ($x = 0$): $f(0) = \frac{-4}{-1} = 4 \rightarrow (0, 4)$
+    \end{itemize}
+    \textbf{Asimtot:}
+    \begin{itemize}
+        \item Asimtot Tegak: Pembuat nol penyebut, yaitu garis $x = 1$.
+        \item Asimtot Datar: Rasio koefisien pangkat tertinggi $\lim_{x \to \infty} \frac{2x - 4}{x - 1} = \frac{2}{1} = 2$, yaitu garis $y = 2$.
+    \end{itemize}
+\begin{lstlisting}
+>function f(x) &= (2*x - 4)/(x - 1);
+>:: solve(denom(f(x)) = 0, x) // Mencari asimtot tegak
+[x = 1]
+>:: limit(f(x), x, inf) // Mencari asimtot datar
+2
+>plot2d("(2*x - 4)/(x - 1)", -4, 6, c=-6, d=10, title="Fungsi Rasional f(x) = (2x-4)/(x-1)");
+>plot2d("2", -4, 6, >add, color=red, style="--");
+>plot2d([1, 1], [-6, 10], >add, color=blue, style="--"):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{9-10-013}
+\end{figure}
+    Kurva terbelah menjadi dua cabang hiperbola yang mendekati garis asimtot tegak biru ($x = 1$) dan asimtot datar merah ($y = 2$) tanpa pernah memotongnya.
+
+    \item Selesaikan persamaan eksponensial $3 \cdot e^{2x-1} = 15$ secara analitis dan simbolik, lalu buktikan secara grafis bahwa $f(x) = e^{2x}$ dan $g(x) = \frac{1}{2}\ln(x)$ saling invers.
+    
+    \textbf{Jawab:}\\
+    Bagi kedua ruas dengan $3$: $e^{2x-1} = 5$. Kenakan logaritma natural ($\ln$) pada kedua ruas:
+    \[
+    \ln(e^{2x-1}) = \ln(5) \Rightarrow 2x - 1 = \ln(5) \Rightarrow x = \frac{1 + \ln(5)}{2} \approx 1.3047
+    \]
+    Fungsi $g(x)$ adalah invers $f(x)$ karena $(f \circ g)(x) = e^{2(\frac{1}{2}\ln x)} = e^{\ln x} = x$.
+\begin{lstlisting}
+>sol &= solve(3*exp(2*x - 1) = 15, x)
+[x = (log(5) + 1)/2]
+>sol()
+1.30471895622
+>plot2d(["exp(2*x)", "0.5*log(x)"], -2, 4, c=-2, d=5, color=[green, red], title="Sifat Invers e^(2x) dan 0.5*ln(x)");
+>plot2d("x", -2, 4, >add, style="--", color=black):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{9-10-014}
+\end{figure}
+    Grafik hijau ($e^{2x}$) dan merah ($\frac{1}{2}\ln(x)$) merupakan pencerminan simetris satu sama lain terhadap garis diagonal hitam $y = x$.
+
+    \item Diketahui $f(x) = \sqrt{4 - x^2}$ dan $g(x) = 2\sin(x)$. Tentukan rumus eksplisit dan domain dari $(f \circ g)(x)$ pada interval $x \in \left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$.
+    
+    \textbf{Jawab:}\\
+    Substitusikan $g(x)$ ke dalam $f(x)$:
+    \[
+    (f \circ g)(x) = f(2\sin x) = \sqrt{4 - (2\sin x)^2} = \sqrt{4(1 - \sin^2 x)} = \sqrt{4\cos^2 x} = 2|\cos x|
+    \]
+    Karena pada selang $\left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$, $\cos(x) \ge 0$, maka $(f \circ g)(x) = 2\cos(x)$.
+\begin{lstlisting}
+>:: f(x) &= sqrt(4 - x^2); g(x) &= 2*sin(x);
+>:: assume(cos(x) > 0); trigsimp(f(g(x)))
+2*cos(x)
+>plot2d("sqrt(4 - (2*sin(x))^2)", -pi/2, pi/2, color=blue, title="Kurva Komposisi f(g(x)) = 2*cos(x)"):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{9-10-015}
+\end{figure}
+    Komposisi bentuk akar kuadrat dengan sinus menghasilkan busur gelombang kosinus mulus dengan amplitudo $2$ pada selang $\left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$.
+
+    \item Selidiki apakah $\lim_{x \to 3} \frac{|x - 3|}{x - 3}$ ada dengan mengevaluasi limit kiri dan limit kanannya!
+    
+    \textbf{Jawab:}\\
+    Berdasarkan definisi nilai mutlak:
+    \[
+    |x - 3| = \begin{cases} x - 3, & \text{jika } x > 3 \\ -(x - 3), & \text{jika } x < 3 \end{cases}
+    \]
+    \begin{itemize}
+        \item \textbf{Limit Kanan:} $\lim_{x \to 3^+} \frac{x - 3}{x - 3} = \lim_{x \to 3^+} 1 = 1$
+        \item \textbf{Limit Kiri:} $\lim_{x \to 3^-} \frac{-(x - 3)}{x - 3} = \lim_{x \to 3^-} (-1) = -1$
+    \end{itemize}
+    Karena limit kiri ($-1$) $\neq$ limit kanan ($1$), maka limit dua sisi tidak ada.
+\begin{lstlisting}
+>:: limit(abs(x - 3)/(x - 3), x, 3, plus)
+1
+>:: limit(abs(x - 3)/(x - 3), x, 3, minus)
+-1
+>plot2d("abs(x - 3)/(x - 3)", 0, 6, c=-2, d=2, title="Diskontinuitas Loncat di x = 3"):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{9-10-016}
+\end{figure}
+    Terlihat lompatan vertikal dari ketinggian $y = -1$ di sebelah kiri $x = 3$ ke ketinggian $y = 1$ di sebelah kanan $x = 3$.
+
+    \item Hitunglah nilai eksak dari limit berikut:
+    \[
+    \lim_{x \to 0} \frac{1 - \cos(4x)}{x^2}
+    \]
+    
+    \textbf{Jawab:}\\
+    Gunakan identitas sudut rangkap $\cos(4x) = 1 - 2\sin^2(2x)$ sehingga $1 - \cos(4x) = 2\sin^2(2x)$. Gunakan limit fundamental $\lim_{x \to 0} \frac{\sin(kx)}{x} = k$:
+    \[
+    \lim_{x \to 0} \frac{2\sin^2(2x)}{x^2} = 2 \lim_{x \to 0} \left(\frac{\sin(2x)}{x}\right)^2 = 2 \cdot (2)^2 = 2 \cdot 4 = 8
+    \]
+\begin{lstlisting}
+>:: limit((1 - cos(4*x))/x^2, x, 0)
+8
+>plot2d("(1 - cos(4*x))/x^2", -2, 2, title="Limit (1 - cos(4x))/x^2 saat x -> 0");
+>plot2d(0, 8, >points, >add, color=red):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{9-10-017}
+\end{figure}
+    Kurva bergerak simetris dari kiri dan kanan menuju puncak ketinggian $y = 8$ (ditandai titik merah) saat $x \to 0$.
+
+    \item Tentukan nilai dari dua limit berikut:
+    \[
+    \text{(a)} \lim_{x \to \infty} \left(1 - \frac{4}{x}\right)^{3x} \qquad \text{(b)} \lim_{x \to 1} \frac{\ln(x)}{x - 1}
+    \]
+    
+    \textbf{Jawab:}\\
+    (a) Gunakan bentuk limit bilangan Euler $\lim_{x \to \infty} \left(1 + \frac{a}{x}\right)^{bx} = e^{ab}$ dengan $a = -4$ dan $b = 3$:
+    \[
+    \lim_{x \to \infty} \left(1 - \frac{4}{x}\right)^{3x} = e^{(-4)(3)} = e^{-12}
+    \]
+    (b) Bentuk tak tentu $0/0$. Dengan Aturan L'H\^opital (menurunkan pembilang dan penyebut):
+    \[
+    \lim_{x \to 1} \frac{\frac{d}{dx}[\ln(x)]}{\frac{d}{dx}[x - 1]} = \lim_{x \to 1} \frac{1/x}{1} = \frac{1}{1} = 1
+    \]
+\begin{lstlisting}
+>:: limit((1 - 4/x)^(3*x), x, inf)
+E^(-12)
+>:: limit(log(x)/(x - 1), x, 1)
+1
+>plot2d("log(x)/(x - 1)", 0.1, 4, title="Limit ln(x)/(x - 1) saat x -> 1");
+>plot2d(1, 1, >points, >add, color=red):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{9-10-018}
+\end{figure}
+    Pada grafik (b), kurva melintas mulus melewati ketinggian $y = 1$ tepat di absis $x = 1$.
+
+    \item Tentukan turunan pertama $f'(x)$ dari fungsi komposisi $f(x) = e^{\sin(3x)}$.
+    
+    \textbf{Jawab:}\\
+    Terapkan Aturan Rantai dua tingkat: misalkan $u = \sin(3x)$ dan $v = 3x$. Turunkan bertahap dari fungsi terluar ke terdalam:
+    \[
+    f'(x) = \frac{d}{du}(e^u) \cdot \frac{d}{dv}(\sin(v)) \cdot \frac{d}{dx}(3x) = e^{\sin(3x)} \cdot \cos(3x) \cdot 3 = 3\cos(3x)e^{\sin(3x)}
+    \]
+\begin{lstlisting}
+>:: diff(exp(sin(3*x)), x)
+3*E^sin(3*x)*cos(3*x)
+\end{lstlisting}
+
+    \item Tentukan persamaan garis singgung pada kurva $f(x) = x \ln(x)$ di titik dengan absis $x = e$, lalu gambarkan kurva beserta garis singgungnya.
+    
+    \textbf{Jawab:}\\
+    \textbf{Titik Singgung:} Untuk $x = e$, $y_1 = f(e) = e \ln(e) = e \cdot 1 = e \Rightarrow (e, e)$.\\
+    \textbf{Gradien Garis Singgung:} Gunakan aturan perkalian $(uv)' = u'v + uv'$:
+    \[
+    f'(x) = 1 \cdot \ln(x) + x \cdot \frac{1}{x} = \ln(x) + 1
+    \]
+    Di $x = e$, gradiennya adalah $m = f'(e) = \ln(e) + 1 = 1 + 1 = 2$.\\
+    \textbf{Persamaan Garis Singgung:} $y - y_1 = m(x - x_1) \Rightarrow y - e = 2(x - e) \Rightarrow y = 2x - e$.
+\begin{lstlisting}
+>:: diff(x*log(x), x)
+log(x) + 1
+>plot2d(["x*log(x)", "2*x - E"], 0.2, 5, color=[black, red], title="Kurva f(x) = x ln(x) dan Garis Singgung di x = e");
+>plot2d(E, E, >points, >add, color=blue):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{9-10-019}
+\end{figure}
+    Garis lurus merah $y = 2x - e$ menyinggung kurva hitam tepat di titik biru $(e, e) \approx (2.718, 2.718)$.
+
+    \item Selembar karton persegi berukuran $12\text{ cm} \times 12\text{ cm}$ akan dibuat kotak tanpa tutup dengan memotong bujur sangkar identik berukuran $x\text{ cm}$ di setiap keempat sudutnya lalu melipat sisi-sisinya. Tentukan ukuran $x$ agar volume kotak maksimum dan hitung volume maksimumnya!
+    
+    \textbf{Jawab:}\\
+    Panjang alas $= 12 - 2x$, lebar alas $= 12 - 2x$, tinggi $= x$ dengan syarat $0 < x < 6$.
+    \[
+    V(x) = x(12 - 2x)^2 = 4x^3 - 48x^2 + 144x
+    \]
+    \textbf{Mencari Titik Kritis ($V'(x) = 0$):}
+    \[
+    V'(x) = 12x^2 - 96x + 144 = 12(x^2 - 8x + 12) = 12(x - 2)(x - 6) = 0
+    \]
+    Diperoleh $x = 2$ (memenuhi $0 < x < 6$) dan $x = 6$ (tidak memenuhi).\\
+    \textbf{Uji Turunan Kedua:} $V''(x) = 24x - 96 \Rightarrow V''(2) = 48 - 96 = -48 < 0$ (maksimum).\\
+    \textbf{Volume Maksimum:} $V(2) = 2(12 - 4)^2 = 2(64) = 128\text{ cm}^3$.
+\begin{lstlisting}
+>function V(x) &= x*(12 - 2*x)^2;
+>:: solve(diff(V(x), x) = 0, x)
+[x = 2, x = 6]
+>:: V(2)
+128
+>plot2d("x*(12 - 2*x)^2", 0, 6, title="Kurva Volume Kotak V(x) dengan Puncak Maksimum di x = 2");
+>plot2d(2, 128, >points, >add, color=red):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{9-10-020}
+\end{figure}
+    Titik merah berada tepat di puncak kurva $(2, 128)$, membuktikan volume maksimum $128\text{ cm}^3$ dicapai saat potongan sudut $x = 2\text{ cm}$.
+
+    \item Tentukan hasil dari $\int \left(4x^3 - \frac{3}{x^2} + 5\cos(x)\right) dx$.
+    
+    \textbf{Jawab:}\\
+    Ubah bentuk pangkat negatif $\frac{3}{x^2} = 3x^{-2}$, lalu gunakan sifat linearitas:
+    \[
+    \int (4x^3 - 3x^{-2} + 5\cos(x)) \, dx = 4\frac{x^4}{4} - 3\frac{x^{-1}}{-1} + 5\sin(x) + C = x^4 + \frac{3}{x} + 5\sin(x) + C
+    \]
+\begin{lstlisting}
+>:: integrate(4*x^3 - 3/x^2 + 5*cos(x), x)
+x^4 + 3/x + 5*sin(x)
+\end{lstlisting}
+
+    \item Selesaikan integral komposisi berikut: $\int x^2 e^{x^3 + 1} \, dx$.
+    
+    \textbf{Jawab:}\\
+    Misalkan $u = x^3 + 1 \Rightarrow \frac{du}{dx} = 3x^2 \Rightarrow x^2 \, dx = \frac{1}{3} \, du$. Substitusikan ke dalam integral:
+    \[
+    \int e^u \cdot \frac{1}{3} \, du = \frac{1}{3} e^u + C = \frac{1}{3} e^{x^3 + 1} + C
+    \]
+\begin{lstlisting}
+>:: integrate(x^2 * exp(x^3 + 1), x)
+E^(x^3 + 1)/3
+\end{lstlisting}
+
+    \item Tentukan antiturunan umum dari $f(x) = 2x \ln(x)$ menggunakan integrasi parsial, lalu visualisasikan keluarga kurva antiderivatifnya untuk $C \in \{-2, 0, 2\}$.
+    
+    \textbf{Jawab:}\\
+    Gunakan rumus integral parsial $\int u \, dv = uv - \int v \, du$:
+    \[
+    u = \ln(x) \Rightarrow du = \frac{1}{x} \, dx, \qquad dv = 2x \, dx \Rightarrow v = x^2
+    \]
+    \[
+    \int 2x \ln(x) \, dx = x^2 \ln(x) - \int x^2 \cdot \frac{1}{x} \, dx = x^2 \ln(x) - \int x \, dx = x^2 \ln(x) - \frac{1}{2}x^2 + C
+    \]
+\begin{lstlisting}
+>:: integrate(2*x*log(x), x)
+x^2*log(x) - x^2/2
+>plot2d("x^2*log(x) - x^2/2", 0.1, 3, color=black, title="Keluarga Kurva Antiderivatif F(x) = x^2 ln(x) - x^2/2 + C");
+>for C=-2 to 2 step 2; plot2d("x^2*log(x) - x^2/2 + C", 0.1, 3, >add); end:
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{9-10-021}
+\end{figure}
+    Ketiga kurva memiliki bentuk dan kemiringan identik pada setiap absis $x > 0$, hanya tergeser secara vertikal sejauh nilai $C$.
+
+    \item Hitunglah nilai eksak dari $\int_0^{\pi/2} \cos(x) e^{\sin(x)} \, dx$.
+    
+    \textbf{Jawab:}\\
+    Misalkan $u = \sin(x) \Rightarrow du = \cos(x) \, dx$. Ubah batas integrasi: saat $x = 0 \Rightarrow u = \sin(0) = 0$; saat $x = \frac{\pi}{2} \Rightarrow u = \sin\left(\frac{\pi}{2}\right) = 1$. Evaluasi integral:
+    \[
+    \int_0^1 e^u \, du = \Big[e^u\Big]_0^1 = e^1 - e^0 = e - 1
+    \]
+\begin{lstlisting}
+>:: integrate(cos(x) * exp(sin(x)), x, 0, pi/2)
+E - 1
+>plot2d("cos(x)*exp(sin(x))", 0, pi/2, >filled, fillcolor=lightblue, title="Luas Daerah cos(x)*e^sin(x) pada [0, pi/2]"):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{9-10-022}
+\end{figure}
+    Daerah berarsir biru muda menunjukkan luas eksak sebesar $e - 1 \approx 1.7183$.
+
+    \item Hitung luas daerah yang dibatasi oleh kurva $y = 4 - x^2$ dan garis $y = x + 2$.
+    
+    \textbf{Jawab:}\\
+    Cari titik potong kedua kurva:
+    \[
+    4 - x^2 = x + 2 \Rightarrow x^2 + x - 2 = 0 \Rightarrow (x + 2)(x - 1) = 0
+    \]
+    Batas integrasi adalah $x = -2$ dan $x = 1$. Pada selang $[-2, 1]$, kurva parabola $4 - x^2$ berada di atas garis $x + 2$:
+    \[
+    L = \int_{-2}^1 [(4 - x^2) - (x + 2)] \, dx = \int_{-2}^1 (2 - x - x^2) \, dx = \left[2x - \frac{1}{2}x^2 - \frac{1}{3}x^3\right]_{-2}^1 = \frac{7}{6} - \left(-\frac{10}{3}\right) = \frac{27}{6} = \frac{9}{2} = 4.5
+    \]
+\begin{lstlisting}
+>:: solve(4 - x^2 = x + 2, x)
+[x = 1, x = -2]
+>:: integrate((4 - x^2) - (x + 2), x, -2, 1)
+9/2
+>plot2d(["4 - x^2", "x + 2"], -3, 2, color=[blue, red], title="Luas Tertutup Antara y = 4 - x^2 dan y = x + 2"):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{9-10-023}
+\end{figure}
+    Terbentuk kantong tertutup di antara parabola biru dan garis merah dari $x = -2$ sampai $x = 1$ dengan luas $4.5$ satuan luas.
+
+    \item Daerah yang dibatasi oleh kurva $y = 1/x$, sumbu-$x$, garis $x = 1$, dan garis $x = 4$ diputar $360^\circ$ mengelilingi sumbu-$x$. Tentukan volume benda putar yang terbentuk!
+    
+    \textbf{Jawab:}\\
+    Gunakan Metode Cakram $V = \pi \int_a^b [f(x)]^2 \, dx$:
+    \[
+    V = \pi \int_1^4 \left(\frac{1}{x}\right)^2 dx = \pi \int_1^4 x^{-2} \, dx = \pi \left[-\frac{1}{x}\right]_1^4 = \pi\left(-\frac{1}{4} - (-1)\right) = \frac{3}{4}\pi \text{ satuan volume}
+    \]
+\begin{lstlisting}
+>:: pi * integrate((1/x)^2, x, 1, 4)
+3*pi/4
+\end{lstlisting}
+
+    \item (a) Hitung jumlah 50 suku pertama dari barisan aritmetika $3, 7, 11, 15, \dots$\\
+    (b) Hitung jumlah 8 suku pertama dari barisan geometri $64, 32, 16, 8, \dots$
+    
+    \textbf{Jawab:}\\
+    (a) Deret Aritmetika ($a = 3, d = 4, n = 50$):
+    \[
+    S_{50} = \frac{50}{2}(2(3) + (50 - 1)(4)) = 25(6 + 196) = 25 \times 202 = 5050
+    \]
+    (b) Deret Geometri ($a = 64, r = \frac{1}{2}, n = 8$):
+    \[
+    S_8 = \frac{64\left(1 - \left(\frac{1}{2}\right)^8\right)}{1 - \frac{1}{2}} = 128\left(1 - \frac{1}{256}\right) = 128 \times \frac{255}{256} = \frac{255}{2} = 127.5
+    \]
+\begin{lstlisting}
+>sum(3 + 4*(0:49))
+5050
+>sum(64*(1/2)^(0:7))
+127.5
+\end{lstlisting}
+
+    \item (a) Tentukan limit barisan $a_n = \frac{5n^2 - 3n + 1}{2n^2 + 7}$ saat $n \to \infty$.\\
+    (b) Tentukan jumlah tak hingga dari deret teleskopik $\sum_{n=1}^\infty \frac{1}{n(n+1)}$.
+    
+    \textbf{Jawab:}\\
+    (a) Bagi pembilang dan penyebut dengan $n^2$:
+    \[
+    \lim_{n \to \infty} \frac{5 - \frac{3}{n} + \frac{1}{n^2}}{2 + \frac{7}{n^2}} = \frac{5 - 0 + 0}{2 + 0} = \frac{5}{2}
+    \]
+    (b) Pecah pecahan menjadi $\frac{1}{n(n+1)} = \frac{1}{n} - \frac{1}{n+1}$. Jumlah parsial ke-$N$:
+    \[
+    S_N = \left(1 - \frac{1}{2}\right) + \left(\frac{1}{2} - \frac{1}{3}\right) + \dots + \left(\frac{1}{N} - \frac{1}{N+1}\right) = 1 - \frac{1}{N+1}
+    \]
+    Maka jumlah tak hingga: $S = \lim_{N \to \infty} \left(1 - \frac{1}{N+1}\right) = 1$.
+\begin{lstlisting}
+>:: limit((5*n^2 - 3*n + 1)/(2*n^2 + 7), n, inf)
+5/2
+>:: sum(1/(n*(n+1)), n, 1, inf), simpsum;
+1
+>n = 1:25;
+>plot2d(n, cumsum(1/(n*(n + 1))), >points, title="Konvergensi Jumlah Parsial Deret Teleskopik -> 1");
+>plot2d(0, 1, >add, color=red, style="--"):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{9-10-024}
+\end{figure}
+    Titik-titik jumlah parsial $S_N$ bergerak naik mendekati garis merah $y = 1$.
+
+    \item Sebuah bola dijatuhkan dari ketinggian $10\text{ meter}$. Setiap kali menyentuh lantai, bola memantul kembali mencapai $3/5$ dari ketinggian sebelumnya. Hitung total panjang lintasan vertikal yang ditempuh bola hingga berhenti!
+    
+    \textbf{Jawab:}\\
+    \begin{itemize}
+        \item \textbf{Lintasan Turun:} $10 + 10\left(\frac{3}{5}\right) + 10\left(\frac{3}{5}\right)^2 + \dots$ ($a = 10, r = \frac{3}{5}$) $\Rightarrow S_{\text{turun}} = \frac{10}{1 - \frac{3}{5}} = \frac{10}{2/5} = 25\text{ meter}$
+        \item \textbf{Lintasan Naik:} $10\left(\frac{3}{5}\right) + 10\left(\frac{3}{5}\right)^2 + \dots$ ($a = 6, r = \frac{3}{5}$) $\Rightarrow S_{\text{naik}} = \frac{6}{1 - \frac{3}{5}} = \frac{6}{2/5} = 15\text{ meter}$
+        \item \textbf{Total Lintasan:} $S_{\text{total}} = 25 + 15 = 40\text{ meter}$.
+    \end{itemize}
+\begin{lstlisting}
+>:: sum(10*(3/5)^k, k, 0, inf) + sum(6*(3/5)^k, k, 0, inf), simpsum;
+40
+\end{lstlisting}
+
+    \item Diketahui fungsi dua variabel $f(x, y) = x^3 y^2 + e^{2x} \sin(y)$. Tentukan $\frac{\partial f}{\partial x}, \frac{\partial f}{\partial y}$, dan buktikan bahwa $\frac{\partial^2 f}{\partial y \partial x} = \frac{\partial^2 f}{\partial x \partial y}$.
+    
+    \textbf{Jawab:}\\
+    \textbf{Turunan Parsial terhadap $x$ ($y$ dianggap konstanta):} $f_x = \frac{\partial f}{\partial x} = 3x^2 y^2 + 2e^{2x} \sin(y)$\\
+    \textbf{Turunan Parsial terhadap $y$ ($x$ dianggap konstanta):} $f_y = \frac{\partial f}{\partial y} = 2x^3 y + e^{2x} \cos(y)$\\
+    \textbf{Turunan Parsial Campuran:}
+    \[
+    f_{xy} = \frac{\partial}{\partial y}(3x^2 y^2 + 2e^{2x}\sin(y)) = 6x^2 y + 2e^{2x}\cos(y)
+    \]
+    \[
+    f_{yx} = \frac{\partial}{\partial x}(2x^3 y + e^{2x}\cos(y)) = 6x^2 y + 2e^{2x}\cos(y)
+    \]
+    Terbukti $f_{xy} = f_{yx}$ sesuai Teorema Clairaut.
+\begin{lstlisting}
+>function f(x,y) &= x^3*y^2 + exp(2*x)*sin(y);
+>:: diff(f(x,y), x)
+2*E^(2*x)*sin(y) + 3*x^2*y^2
+>:: diff(f(x,y), y)
+E^(2*x)*cos(y) + 2*x^3*y
+>:: is(diff(diff(f(x,y), x), y) = diff(diff(f(x,y), y), x))
+true
+>plot3d("x^3*y^2 + exp(2*x)*sin(y)", r=1.5, >spectral, >contour, title="Permukaan f(x,y) = x^3 y^2 + e^(2x) sin(y)"):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{9-10-025}
+\end{figure}
+
+    \item Hitunglah volume benda pejal yang dibatasi di atas oleh permukaan $z = 6 - x - 2y$ dan di bawah oleh daerah persegi panjang $R = [0, 2] \times [0, 1]$ pada bidang-$xy$.
+    
+    \textbf{Jawab:}\\
+    Susun integral lipat dua berulang:
+    \[
+    V = \iint_R (6 - x - 2y) \, dA = \int_0^2 \int_0^1 (6 - x - 2y) \, dy \, dx
+    \]
+    \textbf{Evaluasi Integral Dalam terhadap $y$:}
+    \[
+    \int_0^1 (6 - x - 2y) \, dy = \Big[6y - xy - y^2\Big]_{y=0}^{y=1} = (6 - x - 1) - 0 = 5 - x
+    \]
+    \textbf{Evaluasi Integral Luar terhadap $x$:}
+    \[
+    V = \int_0^2 (5 - x) \, dx = \left[5x - \frac{1}{2}x^2\right]_0^2 = (10 - 2) - 0 = 8 \text{ satuan volume}
+    \]
+\begin{lstlisting}
+>:: integrate(integrate(6 - x - 2*y, y, 0, 1), x, 0, 2)
+8
+>plot3d("6 - x - 2*y", a=0, b=2, c=0, d=1, >spectral, title="Bidang Miring z = 6 - x - 2y di atas [0,2]x[0,1]"):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{9-10-026}
+\end{figure}
+    Menampilkan atap bidang miring di atas persegi panjang $[0, 2] \times [0, 1]$ yang membatasi prisma terpancung dengan volume $8$ satuan volume.
+
+    \item Sebuah perusahaan memproduksi dua jenis barang dengan jumlah $x$ unit dan $y$ unit. Fungsi keuntungan (dalam jutaan rupiah) dimodelkan oleh:
+    \[
+    P(x, y) = 40x + 60y - x^2 - 2y^2 - xy
+    \]
+    Tentukan jumlah produksi $(x, y)$ agar keuntungan mencapai maksimum serta hitung keuntungan maksimumnya!
+    
+    \textbf{Jawab:}\\
+    \textbf{Cari Titik Kritis:}
+    \[
+    P_x = 40 - 2x - y = 0 \Rightarrow y = 40 - 2x
+    \]
+    \[
+    P_y = 60 - 4y - x = 0
+    \]
+    Substitusikan $y = 40 - 2x$ ke persamaan kedua:
+    \[
+    60 - 4(40 - 2x) - x = 0 \Rightarrow 60 - 160 + 8x - x = 0 \Rightarrow 7x = 100 \Rightarrow x = \frac{100}{7} \approx 14.29 \text{ unit}
+    \]
+    \[
+    y = 40 - 2\left(\frac{100}{7}\right) = \frac{80}{7} \approx 11.43 \text{ unit}
+    \]
+    \textbf{Uji Turunan Kedua (Determinan Hessian):} Karena $P_{xx} = -2$, $P_{yy} = -4$, dan $P_{xy} = -1$, maka:
+    \[
+    D = P_{xx} P_{yy} - (P_{xy})^2 = (-2)(-4) - (-1)^2 = 8 - 1 = 7 > 0
+    \]
+    Karena $D = 7 > 0$ dan $P_{xx} = -2 < 0$, titik $\left(\frac{100}{7}, \frac{80}{7}\right)$ adalah maksimum lokal (dan global).\\
+    \textbf{Keuntungan Maksimum:}
+    \[
+    P\left(\frac{100}{7}, \frac{80}{7}\right) = \frac{4400}{7} \approx 628.57 \text{ juta rupiah}
+    \]
+\begin{lstlisting}
+>:: P(x,y) &= 40*x + 60*y - x^2 - 2*y^2 - x*y;
+>:: solve([diff(P(x,y), x) = 0, diff(P(x,y), y) = 0], [x, y])
+[[x = 100/7, y = 80/7]]
+>:: float(P(100/7, 80/7))
+628.5714285714286
+>plot3d("40*x + 60*y - x^2 - 2*y^2 - x*y", a=0, b=30, c=0, d=25, >spectral, >contour, title="Permukaan Keuntungan P(x,y) dengan Puncak Maksimum"):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{9-10-027}
+\end{figure}
+    Permukaan kubah merah menunjukkan puncak keuntungan maksimum sebesar Rp 628,57 juta yang tercapai pada kombinasi produksi $x \approx 14.29$ unit dan $y \approx 11.43$ unit.
+\end{enumerate}
+
+% ==================== KESIMPULAN ====================
+\section*{KESIMPULAN}
+Penerapan Euler Math Toolbox (EMT) dalam pembelajaran Kalkulus berhasil menjembatani kesenjangan antara abstraksi teoretis dan intuisi visual melalui pendekatan komputasi yang terintegrasi. Dengan menggabungkan kecepatan kalkulasi numerik (\texttt{:=}) dan ketelitian aljabar simbolik berbasis Maxima (\texttt{\&=}, \texttt{::}), seluruh spektrum materi mulai dari analisis fungsi dasar, limit, turunan, integral tak tentu dan tentu, konvergensi barisan serta deret, hingga permukaan multivariabel tiga dimensi dapat diverifikasi secara analitis maupun dieksplorasi secara interaktif.
+
+Melalui penyajian yang terstruktur dari definisi matematis formal, implementasi kode, hingga visualisasi kurva dua dan tiga dimensi (\texttt{plot2d} dan \texttt{plot3d}), EMT terbukti bukan sekadar alat bantu hitung, melainkan laboratorium eksplorasi matematis. Pendekatan ini mendorong pemahaman konseptual yang mendalam terhadap perilaku perubahan dan akumulasi, sekaligus membekali pengguna dengan keterampilan komputasional untuk memodelkan dan memecahkan persoalan optimasi maupun fenomena dinamis di dunia nyata.
+
+\end{document}

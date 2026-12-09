@@ -1,0 +1,902 @@
+\documentclass[12pt, a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[indonesian]{babel}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+% Mencari gambar baik di folder utama maupun jika ter-upload di dalam folder
+\graphicspath{{./}{images/}{gambar/}{5-6 APLIKOM/}}
+\usepackage{geometry}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{float}
+
+\geometry{top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm}
+
+% Konfigurasi tampilan kode EMT
+\lstdefinestyle{emtstyle}{
+    backgroundcolor=\color{gray!10},
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    frame=single,
+    rulecolor=\color{gray!40},
+    keepspaces=true,
+    showstringspaces=false
+}
+\lstset{style=emtstyle}
+
+\begin{document}
+
+% ==================== HALAMAN JUDUL / HEADER ====================
+\begin{center}
+    {\LARGE \textbf{GRAFIK 2D DENGAN EULER MATH TOOLBOX (EMT)}} \\[0.5cm]
+    \begin{tabular}{ll}
+        \textbf{Nama} & : Najwa Kaiza Saputri \\
+        \textbf{NIM} & : 25030630015 \\
+        \textbf{Prodi} & : Matematika \\
+        \textbf{Mata Kuliah} & : Aplikasi Komputer \\
+    \end{tabular}
+\end{center}
+\vspace{0.5cm}
+
+% ==================== PENDAHULUAN ====================
+\section*{PENDAHULUAN}
+Euler Math Toolbox (EMT) merupakan perangkat lunak matematika yang menyediakan kemampuan visualisasi data dan fungsi matematika yang sangat fleksibel. Fungsi utama untuk membuat grafik dua dimensi (2D) adalah \texttt{plot2d()}. Fungsi ini setara dengan \texttt{plot} yang digunakan di MATLAB dan GNU Octave, namun memiliki karakteristik unik: semua pengaturan harus didefinisikan secara tekstual sebelum perintah dijalankan, tidak seperti MATLAB yang memungkinkan pengeditan properti grafik secara interaktif setelah plot dibuat.
+
+\texttt{plot2d()} sendiri adalah fungsi serbaguna untuk membuat plot di bidang 2D. Fungsi ini dapat memplot ekspresi matematika, fungsi, data vektor, kurva parametrik, fungsi implisit, grafik batang, grid kompleks, dan polygon.[cite: 2]
+
+% ==================== MATERI ====================
+\section*{MATERI}
+\begin{enumerate}
+    \item Gambar grafik fungsi satu variabel (ekspresi langsung, disimpan di variabel, fungsi numerik, fungsi simbolik)
+    \item Gambar beberapa kurva sekaligus (terpisah atau dalam satu bidang koordinat)
+    \item Kasih label sumbu, label kurva, dan legend
+    \item Atur ukuran gambar, format, dan warna kurva
+    \item Gambar sekumpulan kurva pakai satu perintah \texttt{plot2d}
+    \item Bikin gambar kurva interaktif
+    \item Gambar kurva parametrik, implisit, dan kompleks
+    \item Gambar daerah yang dibatasi beberapa kurva
+    \item Gambar segi banyak
+\end{enumerate}[cite: 3]
+
+% ==================== BAB 1 ====================
+\section*{BAB 1. Grafik Fungsi Satu Variabel}
+
+\subsection*{A. Ekspresi Langsung}
+Ekspresi ditulis langsung sebagai string dalam perintah \texttt{plot2d()}. Secara default, rentang $x$ adalah $-2$ hingga $2$.[cite: 3]
+
+\textbf{Contoh:}\\
+Parabola Sederhana[cite: 3]
+\begin{lstlisting}
+>plot2d("x^2"):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{5-6 APLIKOM-001}
+\end{figure}
+
+\begin{lstlisting}
+>plot2d("x^3-3*x", -2, 3):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{5-6 APLIKOM-002}
+\end{figure}
+Parameter \texttt{-2, 3} menentukan rentang sumbu $x$ dari $-2$ hingga $3$. Fungsi $y = x^3 - 3x$ memiliki dua titik balik yang terlihat jelas.[cite: 5, 6]
+
+Fungsi Trigonometri dengan Judul[cite: 6]
+\begin{lstlisting}
+>plot2d("sin(x)", 0, 4*pi, title="Grafik y = sin(x)", xl="x (radian)", yl="y"):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{5-6 APLIKOM-003}
+\end{figure}
+\texttt{title} menambahkan judul, \texttt{xl} dan \texttt{yl} memberikan label pada sumbu $x$ dan $y$. Rentang $0$ hingga $4\pi$ menunjukkan dua periode penuh fungsi sinus.[cite: 7]
+
+\subsection*{B. Ekspresi dalam Variabel}
+Ekspresi dapat disimpan dalam variabel string, lalu digunakan sebagai argumen \texttt{plot2d()}.[cite: 7]
+
+\textbf{Contoh:}\\
+Fungsi Rasional[cite: 7]
+\begin{lstlisting}
+>expr := "(x^2-1)/(x^2+1)";
+>plot2d(expr, -5, 5, title="Fungsi Rasional", grid=6):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{5-6 APLIKOM-004}
+\end{figure}
+Variabel \texttt{expr} menyimpan string ekspresi. Fungsi ini memiliki asimtot horizontal $y = 1$ saat $x \to \infty$.[cite: 8]
+
+Fungsi Logaritma dengan Label[cite: 9]
+\begin{lstlisting}
+>expr := "log(x)/x";
+>plot2d(expr, 0.5, 8, title="y = log(x)/x", xl="x", yl="y");
+>label("Titik Maksimum", E, expr(E), pos="lc"):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{5-6 APLIKOM-005}
+\end{figure}
+Fungsi $\log(x)/x$ memiliki nilai maksimum di $x = e$. Label ditambahkan pada titik maksimum dengan posisi \texttt{"lc"} (\textit{left center}).[cite: 10]
+
+\subsection*{C. Fungsi Numerik}
+Fungsi numerik didefinisikan dengan \texttt{function f(x) := .....}[cite: 10]
+
+\textbf{Contoh:}\\
+Fungsi polinomial[cite: 10]
+\begin{lstlisting}
+>function f(x) := x^4-5*x^2+4;
+>plot2d("f", -3, 3, r=10):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{5-6 APLIKOM-006}
+\end{figure}
+Parameter \texttt{r=10} menghasilkan rentang $[-10, 10]$ untuk sumbu $y$.[cite: 11]
+
+Fungsi dengan Parameter[cite: 11]
+\begin{lstlisting}
+>function g(x,a) := a*sin(x)+cos(2*x);
+>plot2d("g", 0, 2*pi; 2, title="g(x)=2sin(x) + cos(2x)"):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{5-6 APLIKOM-007}
+\end{figure}
+Parameter $a$ diteruskan melalui semicolon \texttt{;2}. Cara ini memungkinkan plotting fungsi yang sama dengan parameter berbeda.[cite: 12]
+
+\subsection*{D. Fungsi Simbolik}
+Fungsi simbolik didefinisikan menggunakan Maxima dengan awalan \texttt{\&}.[cite: 12]
+
+\textbf{Contoh:}\\
+Turunan Fungsi[cite: 12]
+\begin{lstlisting}
+>function f(x) &= x^3-3*x^2+2*x;
+>plot2d(&f(x), a=-1, b=3, title="f(x)=x^3-3x^2+2x"):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{5-6 APLIKOM-008}
+\end{figure}
+
+Turunan pertama dan kedua[cite: 14]
+\begin{lstlisting}
+>function f(x) &= x^4-2*x^2;
+>plot2d(&f(x), a=-2, b=2, color=black, title="Fungsi dan Turunannya");
+>plot2d(&diff(f(x),x), color=blue, style="--", >add);
+>plot2d(&diff(f(x),x,2), color=red, style="-.", >add);
+>labelbox(["f(x)","f'(x)","f''(x)"], styles=["-","--","-."], colors=[black, blue, red]):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{5-6 APLIKOM-009}
+\end{figure}
+Perintah ini menampilkan fungsi $f(x) = x^4 - 2x^2$, turunan pertama $f'(x) = 4x^3 - 4x$, dan turunan kedua $f''(x) = 12x^2 - 4$ dalam satu bidang koordinat.[cite: 15]
+
+% ==================== BAB 2 ====================
+\section*{BAB 2. Menggambar Beberapa Kurva}
+
+\subsection*{A. Beberapa Kurva Terpisah dengan Figure()}
+Perintah \texttt{figure()} membagi jendela grafik menjadi beberapa bagian.[cite: 15]
+
+\textbf{Contoh:}\\
+Empat fungsi berbeda[cite: 15]
+\begin{lstlisting}
+>figure(2,2);
+>figure(1); plot2d("sin(x)", 0, 2*pi, title="sin(x)");
+>figure(2); plot2d("cos(x)", 0, 2*pi, title="cos(x)");
+>figure(3); plot2d("tan(x)", -pi/2+0.1, pi/2-0.1, title="tan(x)");
+>figure(4); plot2d("exp(x)", -2, 2, title="exp(x)");
+>figure(0):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{5-6 APLIKOM-010}
+\end{figure}
+\texttt{figure(2,2)} membagi jendela menjadi 4 bagian (2 baris, 2 kolom). Setiap \texttt{figure(n)} memilih bagian ke-$n$. \texttt{figure(0)} mengembalikan ke tampilan default.[cite: 17]
+
+Perbandingan fungsi polinomial[cite: 17]
+\begin{lstlisting}
+>figure(3,1);
+>figure(1); plot2d("x", -2, 2, title="Linear");
+>figure(2); plot2d("x^2", -2, 2, title="Kuadrat");
+>figure(3); plot2d("x^3", -2, 2, title="Kubik");
+>figure(0):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{5-6 APLIKOM-011}
+\end{figure}
+
+\subsection*{B. Beberapa Kurva dalam Satu Bidang dengan \texttt{>add}}
+\textbf{Contoh:}\\
+Fungsi trigonometri[cite: 18]
+\begin{lstlisting}
+>plot2d("sin(x)", 0, 2*pi, color=red, thickness=2);
+>plot2d("cos(x)", color=blue, style="--", thickness=2, >add);
+>plot2d("sin(2*x)", color=green, style="-.", thickness=2, >add);
+>labelbox(["sin(x)", "cos(x)", "sin(2x)"], styles=["-","--","-."], colors=[red, blue, green]):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{5-6 APLIKOM-012}
+\end{figure}
+Tiga kurva ditampilkan dengan warna dan style berbeda. Fungsi dari penggunaan \texttt{>add} adalah untuk menambahkan kurva ke plot yang sudah ada.[cite: 20]
+
+Keluarga Kurva[cite: 20]
+\begin{lstlisting}
+>plot2d("x^2", -2, 2, color=black, thickness=2);
+>for a=1 to 5; plot2d("a*x^2", color=a, style="--", >add); end;
+>title("Keluarga Kurva y = ax^2"):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{5-6 APLIKOM-013}
+\end{figure}
+
+% ==================== BAB 3 ====================
+\section*{BAB 3. Label Sumbu, Label Kurva, dan Legend}
+
+\subsection*{A. Label Sumbu}
+\begin{lstlisting}
+>plot2d("x^3-3*x", -2, 2, title="Fungsi Kubik", xl="x", yl="y=f(x)"):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{5-6 APLIKOM-014}
+\end{figure}
+
+\subsection*{B. Label Pada Kurva}
+Fungsi \texttt{label()} menambahkan teks pada koordinat tertentu. Posisi label (\texttt{pos}): \texttt{"lc"} (\textit{left center}), \texttt{"ll"} (\textit{lower left}), \texttt{"ul"} (\textit{upper left}), \texttt{"ur"} (\textit{upper right}), \texttt{"lr"} (\textit{lower right}).[cite: 22]
+
+\textbf{Contoh:}\\
+Label titik penting[cite: 22]
+\begin{lstlisting}
+>function f(x) := x^3-3*x;
+>plot2d("f", -2, 2, title="Titik Kritis dan Titik Belok");
+>x1=-1; x2=1;
+>label("Maksimum Lokal", x1, f(x1), pos="lc");
+>label("Minimum Lokal", x2, f(x2), pos="rc");
+>label("Titik Belok", 0, 0, pos="ur"):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{5-6 APLIKOM-015}
+\end{figure}
+
+Label dengan Offset[cite: 24]
+\begin{lstlisting}
+>plot2d("sin(x)", 0, 2*pi);
+>label("puncak", pi/2, 1, pos="lc", offset=20):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{5-6 APLIKOM-016}
+\end{figure}
+
+\subsection*{C. Legend dengan \texttt{labelbox()}}
+\textbf{Contoh:}\\
+Legend dua kurva[cite: 25]
+\begin{lstlisting}
+>function f(x) &= x^2 + exp(-x^2);
+>plot2d(&f(x), a=-3, b=3, c=-1, d=2, color=black);
+>plot2d(&diff(f(x),x), color=blue, style="--", >add);
+>labelbox(["f(x)", "f'(x)"], styles=["-","--"], colors=[black,blue], w=0.4):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{5-6 APLIKOM-017}
+\end{figure}
+
+Legend dengan posisi kustom[cite: 26]
+\begin{lstlisting}
+>plot2d(["sin(x)", "cos(x)"], 0, 2*pi, color=[red, blue]);
+>labelbox(["sin(x)","cos(x)"], colors=[red, blue], x=0.7, y=0.8, >left):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{5-6 APLIKOM-018}
+\end{figure}
+Parameter \texttt{x} dan \texttt{y} mengatur posisi legend. \texttt{>left} menempatkan legend di kiri atas.[cite: 27]
+
+% ==================== BAB 4 ====================
+\section*{BAB 4. Mengatur Ukuran, Format, dan Warna Kurva}
+
+\subsection*{A. Ukuran Gambar (Aspect Ratio)}
+\begin{lstlisting}
+>aspect(2); // Rasio 2:1 (lebar 2x tinggi)
+>plot2d(["sin(x)", "cos(x)"], 0, 2*pi):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{5-6 APLIKOM-019}
+\end{figure}
+
+\begin{lstlisting}
+>aspect(1.5); // Rasio 3:2
+>plot2d("x^3-3*x", -2, 2):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{5-6 APLIKOM-020}
+\end{figure}
+
+\subsection*{B. Warna Kurva}
+Warna Konstanta: \texttt{white}, \texttt{black}, \texttt{red}, \texttt{green}, \texttt{blue}, \texttt{cyan}, \texttt{olive}, \texttt{lightgray}, \texttt{gray}, \texttt{darkgray}, \texttt{orange}, \texttt{lightgreen}, \texttt{turquoise}, \texttt{lightblue}, \texttt{lightorange}, \texttt{yellow}.\\
+RGB Color: \texttt{rgb(red, green, blue)} dengan nilai $0$--$1$.[cite: 29]
+
+\textbf{Contoh:}\\
+Warna Konstanta[cite: 29]
+\begin{lstlisting}
+>plot2d("exp(-x^2)", r=2, color=red, thickness=3, style="--"):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{5-6 APLIKOM-021}
+\end{figure}
+
+RGB Color[cite: 30]
+\begin{lstlisting}
+>plot2d("sin(x)", 0, 2*pi, color=rgb(0.8, 0.2, 0.5), thickness=2):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{5-6 APLIKOM-022}
+\end{figure}
+
+Vektor Warna[cite: 31]
+\begin{lstlisting}
+>plot2d(["sin(x)", "cos(x)", "tan(x)"], -pi/2+0.1, pi/2-0.1, color=[red, blue, green]):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{5-6 APLIKOM-023}
+\end{figure}
+
+\subsection*{C. Format Garis (Style)}
+Style Garis: \texttt{"-"} (solid), \texttt{"--"} (dashed), \texttt{"-."} (dash-dot), \texttt{"."} (dotted), \texttt{".."} (points)\\
+Style Titik: \texttt{"[]"}, \texttt{"<>"}, \texttt{"o"}, \texttt{"*"}, \texttt{"+"}, \texttt{"x"}[cite: 33]
+
+\textbf{Contoh:}\\
+Berbagai Style Garis[cite: 33]
+\begin{lstlisting}
+>figure(3,1);
+>figure(1); plot2d("x^2", -1, 1, style="-", title="Solid");
+>figure(2); plot2d("x^2", -1, 1, style="--", title="Dashed");
+>figure(3); plot2d("x^2", -1, 1, style="-.", title="Dash-Dot");
+>figure(0):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{5-6 APLIKOM-024}
+\end{figure}
+
+Style Titik[cite: 34]
+\begin{lstlisting}
+>plot2d("x^2", -1, 1, style="o", >points, color=red):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{5-6 APLIKOM-025}
+\end{figure}
+
+\subsection*{D. Grid dan Frame}
+Nilai grid:
+\begin{itemize}
+    \item $0 =$ tanpa grid, frame, atau sumbu
+    \item $1 =$ sumbu $x$ dan $y$
+    \item $2 =$ default dengan ticks dan label
+    \item $3 =$ sumbu dalam dengan label
+    \item $4 =$ tanpa ticks, hanya label
+    \item $5 =$ default tanpa margin
+    \item $6 =$ sumbu saja tanpa ticks
+    \item $7 =$ sumbu dengan ticks di axis
+    \item $8 =$ sumbu dengan sub-ticks
+\end{itemize}[cite: 36]
+
+\textbf{Contoh:}\\
+Perbandingan Grid[cite: 36]
+\begin{lstlisting}
+>figure(2,2);
+>figure(1); plot2d("x^3-3*x", -2, 2, grid=0, title="grid=0");
+>figure(2); plot2d("x^3-3*x", -2, 2, grid=1, title="grid=1");
+>figure(3); plot2d("x^3-3*x", -2, 2, grid=2, title="grid=2");
+>figure(4); plot2d("x^3-3*x", -2, 2, grid=6, title="grid=6");
+>figure(0):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{5-6 APLIKOM-026}
+\end{figure}
+
+Frame Kustom[cite: 37]
+\begin{lstlisting}
+>plot2d("x^3-3*x", -2, 2, grid=0, <frame);
+>xgrid([-2,-1,0,1,2]); ygrid(0);
+>labelbox(["f(x)"], styles=["-"], colors=[black]):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{5-6 APLIKOM-027}
+\end{figure}
+
+% ==================== BAB 5 ====================
+\section*{BAB 5. Menggambar Sekumpulan Kurva dengan Satu Perintah}
+
+\subsection*{A. Vektor Ekspresi}
+\begin{lstlisting}
+>plot2d(["sin(x)", "cos(x)", "sin(2*x)"], 0, 2*pi, color=[red, blue, green]):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{5-6 APLIKOM-028}
+\end{figure}
+Perintah ini menghasilkan grafik $\sin(x)$, $\cos(x)$, dan $\sin(2x)$ dalam satu perintah. Warna akan otomatis berbeda.[cite: 40]
+
+\subsection*{B. Matriks Fungsi}
+Jika sebuah matriks fungsi memiliki satu fungsi per baris, semua fungsi akan digambar.[cite: 40]
+
+\textbf{Contoh:}\\
+Keluarga Kurva $x^n$[cite: 40]
+\begin{lstlisting}
+>n=(1:6)'; // vektor kolom 1 hingga 6
+>plot2d("x^n", 0, 1, color=1:6, thickness=2):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{5-6 APLIKOM-029}
+\end{figure}
+\texttt{n=(1:6)'} membuat vektor kolom. \texttt{plot2d("x\^{}n", 0, 1)} menggambar dengan sekaligus $x^1, x^2, \dots, x^6$.[cite: 41]
+
+Polinomial Bernstein[cite: 42]
+\begin{lstlisting}
+>x=linspace(0,1,500);
+>n=10; k=(0:n)';
+>y=bin(n,k)*x^k*(1-x)^(n-k);
+>plot2d(x,y, color=1:11):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{5-6 APLIKOM-030}
+\end{figure}
+Matriks \texttt{y} memiliki satu polinomial Bernstein per baris.[cite: 43]
+
+\subsection*{C. Loop dengan Call Collections}
+\begin{lstlisting}
+>function f(x,a) := a*sin(x)+cos(2*x);
+>plot2d("f(x,1)", 0, 2*pi, title="a=1");
+>for a=2:5; plot2d("f(x,"+a+")", >add); end;
+>labelbox(["a=1", "a=2", "a=3", "a=4", "a=5"], colors=1:5):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{5-6 APLIKOM-031}
+\end{figure}
+\texttt{\{["f", a]\}} adalah \textit{call collection} yang meneruskan parameter $a$ ke fungsi $f$. Loop menambahkan kurva untuk setiap nilai $a$.[cite: 45]
+
+% ==================== BAB 6 ====================
+\section*{BAB 6. Membuat Gambar Kurva Interaktif}
+
+\subsection*{A. Parameter \texttt{>user}}
+Kontrol:
+\begin{itemize}
+    \item Zoom dengan \texttt{(+)} atau \texttt{(-)}
+    \item Pindahkan dengan tombol kursor
+    \item Reset dengan spasi
+    \item Keluar dengan \texttt{return}
+\end{itemize}[cite: 44]
+
+\textbf{Contoh:}\\
+Eksplorasi Fungsi[cite: 44]
+\begin{lstlisting}
+>plot2d("exp(x)*sin(x)", -2, 2, >user, title="Tekan +/- atau tombol kursor (return untuk keluar)"):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{5-6 APLIKOM-032}
+\end{figure}
+
+Eksplorasi Data[cite: 45]
+\begin{lstlisting}
+>x = linspace(0, 10, 100);
+>y = sin(x) + 0.1*random(size(x));
+>plot2d(x, y, >user, title="Data dengan Noise"):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{5-6 APLIKOM-033}
+\end{figure}
+
+\subsection*{B. Fungsi \texttt{dragpoints()}}
+\textbf{Contoh:}\\
+Interpolasi Polinomial[cite: 47]
+\begin{lstlisting}
+>t = -1:0.5:1;
+>dragpoints("plotf", t, random(size(t))-0.5):
+\end{lstlisting}
+\texttt{plotf} adalah fungsi yang didefinisikan pengguna untuk menggambar plot berdasarkan titik-titik yang dapat digeser.[cite: 48]
+
+\subsection*{C. Fungsi \texttt{dragvalues()}}
+Slider interaktif untuk parameter fungsi:[cite: 48]
+\begin{lstlisting}
+>function plotf([a,b]) := plot2d("exp(a*x)+cos(2*pi*b*x)", 0, 2*pi; a, b);
+>dragvalues("plotf", ["a", "b"], [-1, 2], [[-2, 2]; [1, 10]], heading="Drag these values:"):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{5-6 APLIKOM-034}
+\end{figure}
+\texttt{["a","b"]} adalah nama parameter, \texttt{[-1,2]} nilai awal, \texttt{[[-2,2]; [1,10]]} rentang nilai untuk masing-masing parameter.[cite: 49]
+
+% ==================== BAB 7 ====================
+\section*{BAB 7. Kurva Parametrik, Implisit, dan Kompleks}
+
+\subsection*{A. Kurva Parametrik}
+Dua ekspresi dalam parameter yang sama:[cite: 49]
+\begin{lstlisting}
+>t = linspace(0, 2*pi, 1000);
+>plot2d(t*cos(2*pi*t), t*sin(2*pi*t), r=1):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{5-6 APLIKOM-035}
+\end{figure}
+Menghasilkan spiral $\gamma(t) = t(\cos(2\pi t), \sin(2\pi t))$. \texttt{linspace} membuat vektor parameter.[cite: 50, 51]
+
+Contoh lain:[cite: 51]
+\begin{lstlisting}
+>t = linspace(0, 1, 1000);
+>plot2d("x+cos(2*pi*x)", "x+sin(2*pi*x)", xmin=0, xmax=1, r=1):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{5-6 APLIKOM-036}
+\end{figure}
+Menggunakan dua ekspresi dengan parameter $x$ yang sama.[cite: 52]
+
+\subsection*{B. Kurva Implisit}
+Kurva yang didefinisikan oleh $f(x,y) = c$:[cite: 52]
+\begin{lstlisting}
+>plot2d("x^2+y^2-1", level=0, r=1.5):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{5-6 APLIKOM-037}
+\end{figure}
+Menghasilkan lingkaran $x^2 + y^2 = 1$. Parameter \texttt{level=0} menentukan nilai $c$.[cite: 52, 53]
+
+\begin{lstlisting}
+>plot2d("x^2+y^2", level=0:0.5:4, r=2):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{5-6 APLIKOM-038}
+\end{figure}
+
+\begin{lstlisting}
+>plot2d("x^2/4+y^2/9-1", level=0, r=3, title="Elips x^2/4 + y^2/9 = 1"):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{5-6 APLIKOM-039}
+\end{figure}
+
+\begin{lstlisting}
+>plot2d("(x^2+y^2-1)^3 - x^2*y^3", level=0, r=1.5, title="Kurva Hati"):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{5-6 APLIKOM-040}
+\end{figure}
+
+\textbf{Contoh Kurva Parametrik:}[cite: 55]
+\begin{lstlisting}
+>t = linspace(0, 2*pi, 1000);
+>plot2d(sin(3*t), cos(4*t), r=1.5, title="Kurva Lissajous"):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{5-6 APLIKOM-041}
+\end{figure}
+
+\begin{lstlisting}
+>t = linspace(0, 2*pi, 1000);
+>r = 1-cos(t);
+>plot2d(r*cos(t), r*sin(t), r=2, title="Cardioid"):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{5-6 APLIKOM-042}
+\end{figure}
+
+\begin{lstlisting}
+>t = linspace(0, 2*pi, 1000);
+>r = 1+sin(3*t)/2;
+>plot2d(r*cos(t), r*sin(t), r=1.5, title="Rose Curve"):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{5-6 APLIKOM-043}
+\end{figure}
+
+\subsection*{C. Kurva Kompleks}
+Vektor bilangan kompleks digambar di bidang kompleks.[cite: 58]
+
+\textbf{Contoh:}[cite: 58]
+\begin{lstlisting}
+>t = linspace(0, 2*pi, 1000);
+>plot2d(exp(I*t)+exp(4*I*t), r=2):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{5-6 APLIKOM-044}
+\end{figure}
+Menghasilkan kurva kompleks $z = e^{it} + e^{4it}$. EMT secara otomatis memisahkan bagian riil dan imajiner.[cite: 59, 60]
+
+\begin{lstlisting}
+>t = linspace(0, 2*pi, 1000);
+>plot2d(exp(I*t), r=1.5, title="Lingkaran Satuan di Bidang Kompleks"):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{5-6 APLIKOM-045}
+\end{figure}
+
+Grid Kompleks[cite: 60]
+\begin{lstlisting}
+>aspect(1.25);
+>r = linspace(0, 1, 50);
+>a = linspace(0, 2*pi, 200)';
+>z = r*exp(I*a);
+>plot2d(exp(z), cgrid=[40,10], title="Peta konformal exp(z)"):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{5-6 APLIKOM-046}
+\end{figure}
+
+% ==================== BAB 8 ====================
+\section*{BAB 8. Daerah yang Dibatasi Kurva}
+
+\subsection*{A. Daerah yang Diisi (Filled)}
+Parameter \texttt{>filled} mengisi daerah di bawah kurva.[cite: 62]
+
+\textbf{Contoh:}\\
+Kurva parametrik terisi[cite: 62]
+\begin{lstlisting}
+>t = linspace(0, 2*pi, 1000);
+>x = sin(t)*exp(t/pi);
+>y = cos(t)*exp(t/pi);
+>figure(1,2); aspect(16/9);
+>figure(1); plot2d(x, y, r=10);
+>figure(2); plot2d(x, y, r=10, >filled, style="//", fillcolor=red);
+>figure(0):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{5-6 APLIKOM-047}
+\end{figure}
+
+Cardioid terisi[cite: 62]
+\begin{lstlisting}
+>t = linspace(0, 2*pi, 1000);
+>r = 1-cos(t);
+>plot2d(r*cos(t), r*sin(t), r=2, >filled, style="#", fillcolor=blue, title="Cardioid Terisi"):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{5-6 APLIKOM-048}
+\end{figure}
+
+\subsection*{B. Daerah antara Dua Kurva}
+\texttt{level} dengan matriks $2 \times n$ untuk batas bawah dan atas:[cite: 63]
+\begin{lstlisting}
+>expr := "2*x^2+x+y+3*y^4+y";
+>plot2d(expr, level=[0;1], style="-", color=blue):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{5-6 APLIKOM-049}
+\end{figure}
+\texttt{level=[0;1]} berarti $0 \le f(x,y) \le 1$. Baris pertama adalah batas bawah sedangkan baris kedua adalah batas atas.[cite: 64]
+
+Daerah antara $y = x^2$ dan $y = 4$[cite: 64]
+\begin{lstlisting}
+>plot2d("x^2", -2, 2, color=green, thickness=2);
+>plot2d("4", -2, 2, color=blue, thickness=2, >add);
+>plot2d("4-x^2", -2, 2, >filled, style="//", fillcolor=red, >add);
+>title("Daerah antara y=x^2 dan y=4"):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{5-6 APLIKOM-050}
+\end{figure}
+
+Daerah antara Dua Fungsi[cite: 65]
+\begin{lstlisting}
+>plot2d("sin(x)", 0, pi, color=red, thickness=2);
+>plot2d("cos(x)", 0, pi, color=blue, thickness=2, >add);
+>plot2d("sin(x)-cos(x)", 0, pi, >filled, style="|", fillcolor=lightblue, >add);
+>title("Daerah antara sin(x) dan cos(x)"):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{5-6 APLIKOM-051}
+\end{figure}
+
+% ==================== BAB 9 ====================
+\section*{BAB 9. Menggambar Segi Banyak (Polygon)}
+
+\subsection*{A. Polygon Sederhana}
+\textbf{Contoh:}\\
+Segi lima[cite: 66]
+\begin{lstlisting}
+>t = linspace(0, 2*pi, 5);
+>plot2d(2*cos(t), 2*sin(t), >filled, style="/", fillcolor=blue, r=2.5, title="Segi Lima"):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{5-6 APLIKOM-052}
+\end{figure}
+
+Segi Enam[cite: 67]
+\begin{lstlisting}
+>t = linspace(0, 2*pi, 6);
+>plot2d(cos(t), sin(t), >filled, style="#", fillcolor=lightblue, r=1.2, title="Segi Enam"):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{5-6 APLIKOM-053}
+\end{figure}
+
+Segi Tujuh[cite: 68]
+\begin{lstlisting}
+>t = linspace(0, 2*pi, 7);
+>plot2d(cos(t), sin(t), r=1.2, >filled, style="\", fillcolor=orange, title="Segi Tujuh"):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{5-6 APLIKOM-054}
+\end{figure}
+
+\subsection*{B. Style Fill}
+Style yang tersedia:
+\begin{itemize}
+    \item \texttt{"\#"} $=$ solid
+    \item \texttt{"/"} $=$ diagonal
+    \item \texttt{"\textbackslash"} $=$ diagonal terbalik
+    \item \texttt{"|"} $=$ vertikal
+    \item \texttt{"-"} $=$ horizontal
+\end{itemize}[cite: 69]
+
+\begin{lstlisting}
+>figure(2,2);
+>t = linspace(0, 2*pi, 6);
+>figure(1); plot2d(cos(t), sin(t), >filled, style="#", title="Solid");
+>figure(2); plot2d(cos(t), sin(t), >filled, style="/", title="Diagonal");
+>figure(3); plot2d(cos(t), sin(t), >filled, style="|", title="Vertikal");
+>figure(4); plot2d(cos(t), sin(t), >filled, style="-", title="Horizontal");
+>figure(0):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{5-6 APLIKOM-055}
+\end{figure}
+
+Polygon dengan Outline[cite: 71]
+\begin{lstlisting}
+>t = linspace(0, 2*pi, 5);
+>plot2d(cos(t), sin(t), >filled, style="#", fillcolor=yellow, <outline, r=1.5):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{5-6 APLIKOM-056}
+\end{figure}
+
+% ==================== BAB 10 ====================
+\section*{BAB 10. Contoh Soal}
+
+\textbf{Soal 1:} Gambarlah grafik fungsi $f(x) = 2x^2 - 4x + 1$ pada rentang $x = -2$ hingga $x = 4$, dengan judul ``Fungsi Kuadrat'', label sumbu, dan label titik puncak.[cite: 72]
+\begin{lstlisting}
+>function f(x) := 2*x^2-4*x+1;
+>plot2d("f", -2, 4, title="Fungsi Kuadrat", xl="x", yl="y=f(x)");
+>plot2d(1, -3, >points, color=red, >add);
+>label("Puncak (1, -3)", 1.1, -2.5):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{5-6 APLIKOM-057}
+\end{figure}
+Fungsi didefinisikan dengan \texttt{function}. Rentang $x$ dari $-2$ hingga $4$. Titik puncak terletak di $x = 1$ dengan nilai $f(1) = -1$.[cite: 73]
+
+\textbf{Soal 2:} Gambarlah $y = \sin(x)$, $y = \cos(x)$, dan $y = \sin(2x)$ dalam satu bidang koordinat pada rentang $x = 0$ hingga $2\pi$. Berikan legenda dan warna berbeda.[cite: 73, 74]
+\begin{lstlisting}
+>plot2d("sin(x)", 0, 2*pi, color=blue, title="Grafik Trigonometri", xl="x", yl="y");
+>plot2d("cos(x)", >add, color=red);
+>plot2d("sin(2*x)", >add, color=green);
+>labelbox(["y = sin(x)", "y = cos(x)", "y = sin(2x)"], colors=[blue, red, green], x=0.75, y=0.85):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{5-6 APLIKOM-058}
+\end{figure}
+
+\textbf{Soal 3:} Gambarlah kurva parametrik $x(t) = t\cos(t)$, $y(t) = t\sin(t)$ untuk $t$ setiap anggota bilangan $[0, 4\pi]$, dengan judul dan warna biru.[cite: 75]
+\begin{lstlisting}
+>t = linspace(0, 4*pi, 500);
+>x = t*cos(t);
+>y = t*sin(t);
+>plot2d(x, y, color=blue, title="Kurva Parametrik Spiral: x=t*cos(t), y=t*sin(t)", xl="x", yl="y"):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{5-6 APLIKOM-059}
+\end{figure}
+
+\textbf{Soal 4:} Gambarlah kurva implisit $x^2 + y^2 - 4x + 2y - 4 = 0$, tentukan pusat jari-jari lingkaran.[cite: 76, 77]
+\begin{lstlisting}
+>plot2d("x^2+y^2-4*x+2*y-4", level=0, r=6, title="Lingkaran x^2+y^2-4x+2y-4=0"):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{5-6 APLIKOM-060}
+\end{figure}
+Persamaan dapat ditulis ulang menjadi $(x - 2)^2 + (y + 1)^2 = 9$ sehingga pusat lingkaran di $(2, -1)$ dengan jari-jari $3$.[cite: 78]
+
+\textbf{Soal 5:} Gambarlah segi delapan beraturan dengan jari-jari $3$, diisi dengan warna hijau dan outline hitam.[cite: 78]
+\begin{lstlisting}
+>t = linspace(0, 2*pi, 8);
+>plot2d(3*cos(t), 3*sin(t), >filled, style="#", fillcolor=green, <outline, r=3.5, title="Segi Delapan"):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{5-6 APLIKOM-061}
+\end{figure}
+
+\textbf{Soal 6:} Gambarlah daerah yang dibatasi oleh $y = x^2$ dan $y = 2x + 3$ di antara titik potongnya.[cite: 79, 80]
+\begin{lstlisting}
+>plot2d(["x^2", "2*x+3"], -2, 4, color=[red, blue], title="Daerah Dibatasi y=x^2 dan y=2x+3");
+>x = -1:0.01:3;
+>plot2d(x, 2*x+3, >filled, fillcolor=lightgray, >add);
+>plot2d(x, x^2, >filled, fillcolor=white, >add);
+>plot2d(["x^2", "2*x+3"], >add, color=[red, blue]):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{5-6 APLIKOM-062}
+\end{figure}
+
+\textbf{Soal 7:} Buatlah plot interaktif dari fungsi $f(x) = \sin(x) \cdot e^{-x/5}$ pada rentang $x = 0$ hingga $10$.[cite: 81]
+\begin{lstlisting}
+>function f(x) := sin(x)*exp(-x/5);
+>x = 0:0.5:10;
+>function plotf(xp, yp, s) := plot2d("f", 0, 10, title="Grafik Interaktif sin(x)*exp(-x/5)"); plot2d(xp, yp, >points, >add);
+>dragpoints("plotf", x, f(x)):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{5-6 APLIKOM-063}
+\end{figure}
+
+\textbf{Soal 8:} Gambarlah keluarga kurva $y = a\sin(x)$ untuk $a = 1, 2, 3, 4, 5$ dalam satu bidang koordinat.[cite: 82, 83]
+\begin{lstlisting}
+>plot2d("sin(x)", 0, 2*pi, color=1, thickness=2);
+>for a=2:5; plot2d("a*sin(x)", 0, 2*pi, color=a, thickness=2, >add); end;
+>labelbox(["a=1", "a=2", "a=3", "a=4", "a=5"], colors=1:5, x=0.1, y=0.9);
+>title("Keluarga Kurva y = a sin(x)"):
+\end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{5-6 APLIKOM-064}
+\end{figure}
+
+% ==================== KESIMPULAN ====================
+\section*{Kesimpulan}
+Fungsi \texttt{plot2d()} dalam Euler Math Toolbox (EMT) merupakan inti dari kemampuan visualisasi grafik 2D yang sangat fleksibel dan \textit{powerful}, memungkinkan pengguna menggambar berbagai representasi matematika---mulai dari ekspresi langsung, variabel string, fungsi numerik, hingga fungsi simbolik berbasis Maxima dengan kontrol penuh melalui parameter tekstual.[cite: 84]
+
+EMT mendukung penggambaran beberapa kurva sekaligus dalam satu bidang koordinat menggunakan \texttt{>add} maupun terpisah melalui \texttt{figure()}, serta mampu menampilkan sekumpulan kurva (keluarga kurva) hanya dengan satu perintah melalui vektor ekspresi, matriks fungsi, atau loop dengan \textit{call collections}. Kustomisasi visual yang lengkap tersedia, meliputi label sumbu dan legend (\texttt{title}, \texttt{xl}, \texttt{yl}, \texttt{label()}, \texttt{labelbox()}), warna dan format garis (konstanta, RGB, \texttt{thickness}, \texttt{style}), pengaturan grid dan frame (\texttt{grid} $0$--$8$), serta rasio aspek gambar (\texttt{aspect()}). Tidak hanya fungsi eksplisit $y = f(x)$, EMT juga mendukung kurva parametrik (dua ekspresi dalam parameter yang sama), kurva implisit (parameter \texttt{level} untuk $f(x,y) = c$), dan kurva kompleks (vektor bilangan kompleks yang otomatis dipetakan ke bidang kompleks).[cite: 84]
+
+Selain itu, EMT mampu memvisualisasikan daerah yang dibatasi kurva menggunakan \texttt{>filled} dan \texttt{fillcolor}, baik untuk kurva tunggal, daerah antara dua kurva, maupun segi banyak beraturan (polygon) dengan berbagai gaya isian. Fitur interaktif seperti \texttt{>user} (zoom, pan, reset), \texttt{dragpoints()} (menggeser titik data), dan \texttt{dragvalues()} (slider parameter \textit{real-time}) memungkinkan eksplorasi grafik secara langsung, menjadikan EMT alat visualisasi matematika yang komprehensif dan dinamis untuk keperluan pendidikan, penelitian, maupun analisis data.[cite: 84]
+
+\end{document}

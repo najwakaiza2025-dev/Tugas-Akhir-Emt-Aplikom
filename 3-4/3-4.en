@@ -1,0 +1,836 @@
+﻿% * MENYELESAIKAN MASALAH-MASALAH ALJABAR MENGGUNAKAN EMT
+% 
+% Nama: Najwa Kaiza Saputri
+%% NIM: 25030630015
+%% Prodi: Matematika
+%% Mata kuliah: Aplikasi Komputer
+% 
+% ** Pendahuluan
+% 
+% Euler Math Toolbox (EMT) merupakan perangkat lunak matematika yang
+% mampu melakukan perhitungan numerik maupun simbolik secara
+% terintegrasi. Dalam pembelajaran Aljabar, EMT berperan sebagai alat
+% bantu untuk menyederhanakan, menjabarkan, memfaktorkan, serta
+% menyelesaikan berbagai bentuk persamaan dan pertidaksamaan secara
+% sistematis. Melalui EMT, mahasiswa dapat memahami hubungan antara
+% konsep teoretis aljabar dengan implementasi komputasionalnya.
+% 
+% EMT memiliki antarmuka baris perintah (command line) yang memungkinkan
+% pengguna menuliskan ekspresi matematika secara langsung. Untuk
+% perhitungan simbolik, EMT terintegrasi dengan Computer Algebra System
+% (CAS) bernama Maxima, yang diaktifkan melalui awalan &. Sementara itu,
+% output dalam bentuk LaTeX dapat ditampilkan menggunakan awalan $&.
+% 
+% Notebook ini disusun sebagai laporan tugas yang mencakup operasi
+% bentuk aljabar, fungsi matematika, bilangan kompleks, matematika
+% simbolik, fungsi buatan sendiri, penyelesaian persamaan dan
+% pertidaksamaan, manipulasi matriks dan vektor, hingga penerapan
+% aljabar dalam kehidupan sehari-hari. Setiap bab dilengkapi dengan
+% contoh, perintah EMT, hasil, dan interpretasi.
+% 
+% ** Materi
+% 
+% 1. Melakukan operasi pada bentuk-bentuk aljabar menggunakan EMT.
+%% 2. Melakukan berbagai perhitungan numerik dan fungsi matematika
+% menggunakan EMT.
+%% 3. Menggunakan EMT untuk melakukan perhitungan secara simbolik.
+%% 4. Membuat dan menggunakan fungsi sendiri pada EMT.
+%% 5. Menyelesaikan persamaan dan sistem persamaan menggunakan EMT.
+%% 6. Menyelesaikan pertidaksamaan menggunakan EMT.
+%% 7. Melakukan manipulasi dan perhitungan menggunakan matriks dan
+% vektor.
+%% 8. Menggunakan EMT untuk membantu menyelesaikan permasalahan
+% matematika dan permasalahan dalam kehidupan sehari-hari.
+% 
+% ** BAB 1 Oprasi Bentuk-Bentuk Aljabar
+% 
+% 1.1 Menyederhanakan Bentuk Aljabar
+%% Menyederhanakan bentuk aljabar dilakukan dengan menggunakan
+% sifat-sifat operasi aljabar dan aturan pangkat sehingga diperoleh
+% bentuk yang lebih sederhana dan ekuivalen. Dalam EMT, operasi aljabar
+% dapat dilakukan menggunakan operator dasar seperti +, -, *, /, dan ^.
+% Untuk perhitungan simbolik, EMT menggunakan kemampuan aljabar simbolik
+% sehingga variabel tetap dipertahankan sebagai simbol.
+% 
+% Sebagai contoh, bentuk berikut dapat disederhanakan dengan mengalikan
+% koefisien dan menggunakan sifat perpangkatan
+>&6*x^(-3)*y^5*(-7*x^2*y^(-9))
+
+                                   42
+                                - ----
+                                     4
+                                  x y
+
+% Interpretasi: Koefisien menghasilkan
+%% latex: 6*(-7) = -42
+%% sedangkan pangkat masing-masing variabel dijumlahkan:
+%% latex: x^{-3}*x^2 = x^{-1}  dan  y^5*y^{-9} = y^{-4}
+%% Sehingga bentuk akhirnya dapat ditulis sebagai
+%% latex: -42x^{-1}y^{-4} = \frac{-42}{xy^4}.
+% 
+% Dalam aljabar, bentuk seperti 
+%% latex: 6x^{-3}y^5 
+%% disebut monomial, yaitu bentuk aljabar yang terdiri dari satu suku.
+% Operasi perkalian monomial dilakukan dengan mengalikan koefisien dan
+% menjumlahkan pangkat variabel yang sama. Konsep ini sejalan dengan
+% Hukum Eksponen:
+%% latex: a^m \cdot a^n = a^{m+n}
+%% latex: (a^m)^n = a^{mn}
+%% latex: \frac{a^m}{a^n} = a^{m-n}, untuk   a \neq 0
+% 
+% 
+% 1.2 Menjabarkan Bentuk Aljabar
+%% Menjabarkan bentuk aljabar berarti mengubah bentuk perkalian beberapa
+% faktor menjadi bentuk penjumlahan atau pengurangan suku-suku dengan
+% menggunakan sifat distributif. Secara umum, a(b+c)=ab+ac. EMT
+% menyediakan fungsi expand() untuk menjabarkan bentuk aljabar secara
+% simbolik.
+>&expand((6*x^(-3)+y^5)*(-7*x^2-y^(-9)))
+
+                          2  5   1      6     42
+                     - 7 x  y  - -- - ----- - --
+                                  4    3  9   x
+                                 y    x  y
+
+% Interpretasi: 
+%% Setiap suku pada faktor pertama dikalikan dengan setiap suku pada
+% faktor kedua. Fungsi expand() secara otomatis melakukan proses
+% penjabaran dan menghasilkan bentuk aljabar yang ekuivalen dengan
+% bentuk awal.
+% 
+% 
+% 
+% ** BAB 2 Command Line Pada EMT
+%% 2.1 Bentuk Umum Command Line
+%% Command line pada EMT dapat terdiri atas satu atau beberapa perintah.
+% Beberapa perintah dalam satu baris dapat dipisahkan menggunakan tanda
+% titik koma (;) atau koma (,). Tanda titik koma digunakan untuk
+% menjalankan perintah tanpa menampilkan hasilnya, sedangkan hasil
+% perintah terakhir akan ditampilkan jika tidak diakhiri dengan titik
+% koma.
+% 
+% Variabel dapat diberikan nilai menggunakan tanda = atau :=. Pada
+% notebook ini digunakan := agar lebih jelas membedakan proses pemberian
+% nilai kepada variabel.
+>r:=2;
+>h:=4;
+>pi*r^2*h/3
+16.7551608191
+% Interpretasi:
+%% VAriabel r diberi nilai 2 dan h diberi nilai 4. Selanjutnya Emt
+% menghitung
+%% latex: \frac{\pi*r^2*h}{3}
+%% dan menghasilkan nilai numerik
+%% latex: 16.7551608191
+% 
+% 
+% 2.2 Urutan Eksekusi Perintah
+%% Perintah pada EMT dijalankan sesuai urutan eksekusi. Nilai suatu
+% variabel dapat berubah setelah diberikan nilai baru. Simbol %
+% digunakan untuk merujuk pada hasil perhitungan sebelumnya.
+% 
+>x:=1;
+>x:=cos(x)
+0.540302305868
+% Interpretasi:
+%% Mula-mula x=1. Setelah dihitung cos(x), nilai x berubah menjadi
+%% latex: cos(1)\approx 0.5403
+%% Ketika perintah berikutnya dijalankan, nilai baru tersebut digunakan
+% sebagai masukan fungsi cos().
+% 
+% 
+% 
+% ** BAB 3 Fungsi Matematika
+%% 3.1 Operasi Dasar
+%% EMT menyediakan berbagai operator matematika untuk perhitungan numerik
+% maupun simbolik:
+%% > (+) untuk penjumlahan
+%% > (-) untuk pengurangan
+%% > (*) untuk perkalian
+%% > (/) untuk pembagian
+%% > (^) untuk perpangkatan
+%% > (!) untuk faktorial
+%% Penggunaan tanda kurung sangat penting untuk memastikan urutan
+% operasi.
+>(cos(pi/4)+1)^3*(sin(pi/4)+1)^2
+14.4978445072
+% Interpretasi:
+%% EMT mengikuti urutan operasi matematika; tanda kurung digunakan agar
+% bagian tertentu dihitung terlebih dahulu.
+% 
+% 
+% 3.2 Fungsi Matematika Standar
+%% EMT menyediakan fungsi matematika standar, antara lain:
+%% >Trigonometri: sin, cos, tan, arctan, arcsin, arccos
+%% >Logaritma & eksponensial: log, exp, log10
+%% >Akar: sqrt
+%% >Pembulatan: floor, ceil, round
+%% >Nilai mutlak: abs
+%% >Bilangan kompleks: re, im, conj, arg
+>sqrt(sin(10°)/cos(20°))
+0.429875017772
+% Fungsi trigonometri dalam EMT menggunakan satuan radian secara
+% default. Untuk menggunakan derajat, dapat digunakan simbol derajat (°)
+% atau mengalikan dengan
+%% latex: \frac{\pi}{180}
+% 
+% 
+% 3.3 Perhitungan Pecahan Secara Eksak
+%% Selain hasil desimal, EMT dapat menampilkan hasil pecahan eksak
+% menggunakan perintah fraction.
+>1/3+1/7
+0.47619047619
+>fraction(%)
+10/21
+% Interpretasi:
+%% Hasil
+%% latex: \frac{1}{3}+\frac{1}{7}=\frac{10}{20}
+%% ditampilkan dalam bentuk pecahan eksak.
+% 
+% 
+% 3.4 Format Hasil Perhitungan
+%% Format output dapat diubah menggunakan defformat (default, 12 digit)
+% dan longestformat (16 digit).
+>defformat; pi
+3.14159265359
+>longestformat; pi
+3.141592653589793
+% 
+% 
+% ** BAB 4 BIlangan Kompleks
+%% 4.1 Definisi Bilangan Kompleks
+%% Bilangan kompleks berbentuk
+%% latex: z=a+bi
+%% dengan a bagian riil, b koefisien imajiner, dan
+%% latex: i=\sqrt{-1}
+%% Dalam EMT, satuan imajiner ditulis dengan huruf I.
+% 
+% Bilangan kompleks memiliki representasi:
+%% 1. Bentuk Rectangular
+%% latex: z=a+bi
+%% 2. Bentuk Polar
+%% latex: z=r(cos\theta+i sin\theta)
+%% 3. Bentuk Eksponensial
+%% latex: z=re^{i\theta}
+% 
+% Dimana
+%% latex: r=|x|=\sqrt {a^2+b^2}
+%% adalah modulas dan
+%% latex: \theta=arg(z)
+%% adalah argumen
+% 
+% 
+% 4.2 Operasi pada Bilangan Kompleks
+%% Diberikan
+%% latex: z=2+3i
+%% Tentukan bagian riil, imajiner, konjugat, dan argumen.
+>z=2+3*I;
+>re(z)
+2
+>im(z)
+3
+>conj(z)
+2-3i
+>arg(z)
+0.9827937232473291
+>deg(arg(z))
+56.30993247402021
+% Interpretasi: 
+%% latex: Re(z)=2,  Im(z)=3,  konjugat =2-3i
+%% argumen dalam radian 
+%% latex: \approx 0.9828
+%% dan dalam derajat
+%% latex: \approx 56.31^\circ
+% 
+% 
+% 4.3 Akar Bilangan Negatif
+>sqrt(complex(-1))
+6.123233995736766e-17+1i
+% Interpretasi:
+%% Hasil mendekati
+%% latex: 0+i=i
+%% Bagian 6.12 x 10^{-17} muncul akibat pembulatan numerik.
+% 
+% 
+% ** BAB 5 Matematika Simbolik
+%% 5.1 Pengantar Maxima
+%% EMT menggunakan Maxima sebagai CAS. Perintah simbolik diawali dengan
+% &, dan output LaTeX dengan $&
+%% Maxima adalah sistem aljabar komputer yang dikembangkan sejak tahun
+% 1960-an. Maxima sering digunakan sebagai manipulasi ekspresi simbolik,
+% penyelesaian persamaan, kalkulus (turunan, integral, limit), aljabar
+% linear, teori bilangan
+% 
+% 
+% 5.2 Menyederhanakan dan Menjabarkan Ekspresi
+%% Sederhanakan dan jabarkan
+%% latex: (x+1)(x-2)
+>$&expand((x+1)*(x-2))
+ %image% 3-4-001.png
+% // latex: x^2-x-2
+% 
+% 
+% 5.3 Turunan Secara Simbolik
+%% Tentukan turunan dari
+%% latex: \frac{x^3-1}{x+1}
+>$&diff((x^3-1)/(x+1),x)
+ %image% 3-4-002.png
+% // latex: \frac{3\,x^2}{x+1}-\frac{x^3-1}{\left(x+1\right)^2}
+% Sederhanakan dengan ratsimp:
+>$&diff((x^3-1)/(x+1),x)|ratsimp
+ %image% 3-4-003.png
+% // latex: \frac{2\,x^3+3\,x^2+1}{x^2+2\,x+1}
+% 
+% 
+% 5.4 Faktorisasi
+>$&factor(x^2+9*x+20)
+ %image% 3-4-004.png
+% // latex: \left(x+4\right)\,\left(x+5\right)
+>
+% 
+% 
+% ** BAB 6 Fungsi Buatan Sendiri
+%% 6.1 Definisi Fungsi Numerik
+%% Fungsi numerik didefinisikan dengan function f(x) := ekspresi.
+%% Definisikan
+%% latex: f(x)=x\sqrt {x^2+1}
+>function f(x):=x*sqrt(x^2+1)
+>f(2)
+4.47213595499958
+% Interpretasi
+%% latex: f(2)=2\sqrt5\approx4.4721
+% 
+% Dalam EMT, terdapat dua cara mendefinisikan fungsi:
+%% 1. Fungsi numerik (function f(x) := ...): untuk perhitungan numerik
+%% 2. Fungsi simbolik (f(x) &= ...): untuk perhitungan simbolik dengan
+% Maxima
+% 
+% 
+% 6.2 Fungsi pada Vektor
+>f(0:0.1:1)
+[0,  0.1004987562112089,  0.2039607805437114,  0.3132091952673166,
+0.4308131845707604,  0.5590169943749475,  0.699714227381436,
+0.8544588931013591,  1.024499877989256,  1.210826164236634,
+1.414213562373095]
+% Fungsi vektorisasi otomatis diterapkan pada setiap elemen vektor.
+% 
+% 
+% ** BAB 7 Persamaan 
+%% 7.1 Persamaan Kuadrat
+%% Tentukan penyelesaian dari
+%% latex: x^2+2x=4
+>$&solve(x^2+2*x=4,x)
+ %image% 3-4-005.png
+% // latex: \left[ x=-\sqrt{5}-1 , x=\sqrt{5}-1 \right] 
+% Solusi numeriknya
+%% latex: x\approx -3.236  dan  x\approx 1.236
+% 
+% 
+% 7.2 Sistem Persamaan
+%% Selesaikan sistem
+%% latex: \begin{cases} x+y=3\\x^2+y^2=5\end {cases}
+>$&solve([x+y=3, x^2+y^2=5], [x,y])
+ %image% 3-4-006.png
+% // latex: \left[ \left[ x=2 , y=1 \right]  , \left[ x=1 , y=2 \right]    \right] 
+>
+% Terdapat dua pasangan solusi (x,y) yang memenuhi persamaan.
+% 
+% 
+% ** BAB 8 Pertidaksamaan
+%% 8.1 Pertidaksamaan Kuadrat
+%% Tentukan himpunan penyelesaian
+%% latex: x^2-1>0
+>&fourier_elim([x^2-1>0],[x])
+
+                                  2
+                   fourier_elim([x  - 1 > 0], [x])
+
+% Himpunan penyelesaian
+%% latex: (-\infty,-1)\cup(1,\infty)
+% 
+% Pertidaksamaan kuadrat
+%% latex: ax^2+bx+c.0
+%% dapat diselesaikan dengan 
+%% 1. Membentuk akar-akar persamaan 
+%% 2. Membuat garis bilangan dan menentukan tanda pada setiap interval
+%% 3, Menentukan interval yang sesuai dengan tanda pertidaksamaan
+% 
+% 
+% 8.2 Sistem Pertidaksamaan
+>$&fourier_elim([y-x<5, x-y<7, 10<y],[x,y])
+ %image% 3-4-007.png
+% // latex: {\it fourier\_\_elim}\left(\left[ y-x<5 , x-y<7 , 10<y \right]  ,   \left[ x , y \right] \right)
+>
+% Kondisi yang harus dipenuhi x dan y secara bersamaan.
+%% fourier_elim adalah fungsi dalam Maxima yang digunakan untuk
+% mengeliminasi variabel dari sistem pertidaksamaan linear. Fungsi ini
+% sangat berguna untuk menyelesaikan sistem pertidaksamaan dengan banyak
+% variabel.
+% 
+% 
+% ** BAB 9 Matriks dan Vektor
+%% 9.1 Vektor dan Matriks
+>v=[4,5,6,3,2,1]
+[4,  5,  6,  3,  2,  1]
+>A=[1,2;3,4]
+                      1                       2 
+                      3                       4 
+% Dalam EMT, matriks dan vektor adalah tipe data fundamental. Beberapa
+% cara membuat matriks:
+%% 1. Matriks 2x2
+>A=[1,2;3,4]
+                      1                       2 
+                      3                       4 
+% 
+% 2. Matriks 3x3 dengan semua elemen 0
+>A=zeros(3,3)
+Real 3 x 3 matrix
+
+                      0     ...
+                      0     ...
+                      0     ...
+% 
+% 3. Matriks 2x4 dengan semua elemen 1
+>A=ones(2,4)
+Real 2 x 4 matrix
+
+                      1     ...
+                      1     ...
+% 
+% 4. Matriks 3x3 dengan elemen acak
+>A=random(3,3)
+Real 3 x 3 matrix
+
+     0.6554163483485531     ...
+     0.2818865431288053     ...
+     0.4446156782993733     ...
+% 
+% 5. vektor dari 1 hingga 3 dengan langkah 0.5
+>v=1:0.5:3
+[1,  1.5,  2,  2.5,  3]
+% 
+% 
+% 9.2 Transpose dan Invers
+>b=[3;4];
+>b'
+[3,  4]
+>inv(A)
+Real 3 x 3 matrix
+
+    -0.6356645566201923     ...
+    -0.7016402246676636     ...
+      1.743075454559986     ...
+% 
+% 
+% 9.3 Perkalian Matriks
+>A=[1,2;3,4];
+>b=[2,0;1,3];
+>A.b
+                      4                       6 
+                     10                      12 
+% Interpretasi:
+%% Perkalian matriks menggunakan operator titik (.)
+% 
+% Dalam EMT, terdapat perbedaan penting antara operasi matriks dan
+% operasi elemen per-elemen:
+%% 1. A.B : perkalian matriks
+%% 2. A*B : perkalian elemen-per-elemen
+%% 3. A^2 : perpangkatan elemen-per-elemen
+%% 4. power(A,2) : perpangkatan matriks sebenarnya
+% 
+% 
+% ** BAB 10 Operasi Elemen per-Elemen
+%% 10.1 Perkalian Elemen
+>A*A
+                      1                       4 
+                      9                      16 
+% Interpretasi:
+%% Setiap elemen dikalikan dengan elemen yang posisinya sama, bukan
+% perkalian matriks.
+% 
+% 
+% 10.2 Pangkat Matriks
+>power(A,3)
+                     37                      54 
+                     81                     118 
+% fungsi power() dalam matriks adalah untuk perpangkatan matriks, dalam
+% contoh setiap elemen di dalam matriks di kali dengan 3.
+% 
+% 
+% ** BAB 11 Vektorisasi
+%% Vektorisasi adalah kemampuan EMT untuk menerapkan operasi atau fungsi
+% pada setiap elemen vektor secara otomatis
+% 
+% 
+% 11.1 Fungsi pada Vektor
+>v=1:5
+[1,  2,  3,  4,  5]
+>v^2
+[1,  4,  9,  16,  25]
+>sqrt(v)
+[1,  1.414213562373095,  1.732050807568877,  2,  2.23606797749979]
+% Interpretasi:
+%% latex:v=1:5
+%% memberitahukan bahwa anggota di dalam nya adalah 1 sampai 5 
+%% v^2 menghitungng setiap anggota dengan 2 sebagai koefisien dan
+% anggotanya menjadi perpangkatan
+%% latex: 2^1,2^2,....,2^5
+%% sqrt(v) adalah untuk mengakarkan setiap anggota.
+% 
+% 
+% 11.2 Perkalian Vektor
+>(1:5)*(1:5)'
+Real 5 x 5 matrix
+
+                      1     ...
+                      2     ...
+                      3     ...
+                      4     ...
+                      5     ...
+% Operasi ini menghasilkan matriks perkalian luar (outer product).
+% 
+% 
+% ** BAB 12 Penerapan Aljabar
+%% 12.1 Perhitungan Bunga Majemuk
+%% Misalkan modal awal 5000 dengan bunga 3% per-tahun maka:
+>K=5000;
+>q=1.03;
+>K*q
+5150
+% 
+% 
+% 12.2 Modal Setelah n Tahun
+%% Rumus:
+%% latex: K_n=K_0(1+r)^n
+%% latex: K_n=K_0\cdot q^n
+%% dengan 
+%% K0: modal awal
+%% r: suku bunga per-periode
+%% n: jumlah periode
+%% Kn: modal setelag n periode
+>K*q^10
+6719.581896720611
+% Jadi setelah 10 tahun, modal menjadi sekitar 6719.58.
+% 
+% 
+% 12.3 Vektor Pertumbuhan
+>K*q^(0:10)
+[5000,  5150,  5304.5,  5463.635,  5627.54405,  5796.3703715,
+5970.261482645001,  6149.369327124351,  6333.850406938082,
+6523.865919146225,  6719.581896720611]
+% 
+% 
+% 12.4 Fungsi Pertumbuhan
+>q=1.03;
+>function oneyear(K):=round(K*q,2)
+>oneyear(1234.57)
+1271.61
+% 
+% 
+% 
+% ** LATIHAN SOAL
+% 
+% 1. Sederhanakan bentuk aljabar berikut menggunakan EMT:
+%% latex: a. 4x^2y^{-3}\times(-2x^{-1}y^4)
+%% latex: b. (15a^3b^{-2})(5a^{-1}b^3)
+>&4*x^2*y^(-3)*(-2*x^(-1)*y^4)
+
+                               - 8 x y
+
+>&(15*a^3*b^(-2))*(5*a^(-1)*b^3)
+
+                                   2
+                               75 a  b
+
+% 
+% 2. Jabarkan bentuk aljabar berikut menggunakan fungsi expand():
+%% latex: a. (2x+3y)(4x-5y)
+%% latex: b. (x^2-2x+1)(x+3)
+>$&expand((2*x+3*y)*(4*x-5*y))
+ %image% 3-4-008.png
+% // latex: -15\,y^2+2\,x\,y+8\,x^2
+>$&expand((x^2-2*x+1)*(x+3))
+ %image% 3-4-009.png
+% // latex: x^3+x^2-5\,x+3
+>
+% 
+% 3. Berapakah hasil perhitungan berikut 
+%% >a:=3;
+%% >b:=4;
+%% >sqrt(a^2+b^2)
+%% Jika x:=2, berapakah nilai x setelah perintah x:=x^2+1 dijalankan?
+% 
+% Jelaskan perbedaan antara penggunaan ; dan , dalam command line EMT.
+>a:=3;
+>b:=4;
+>sqrt(a^2+b^2)
+5
+>x:=2
+2
+% 
+% Perbedaan penggunaan ; dan , di Command Line EMT
+%% adalah
+%% tanda titik koma (;) digunakan untuk mengeksekusi perintah tanpa
+% menampilkan hasil (suppress output) ke layar sedangkan tanda koma (,)
+% digunakana untuk mengeksekusi perintah dan langsung menampilkan hasil
+% ke layar.
+% 
+% 
+% 4. Hitunglah nilai dari
+%% latex: \sqrt {144} + sin(30^\circ) \times cos(60^\circ)
+>sqrt(144)+sin(30°)*cos(60°)
+12.25
+% 
+% 5. Tampilkan hasil dalam bentuk pecahan 
+%% latex: \frac {2}{5}+\frac{3}{8}
+>2/5+3/8
+0.775
+>fraction(%)
+31/40
+% 
+% 6. Hitunglah nilai 5!
+>5!
+120
+% 
+% 7. Tentukan nilai dari
+%% latex: log_{10}(1000)
+>log10(1000)
+3
+% 
+% 8. Diberikan
+%% latex: z_1=3+4i   dan   z_2=1-2i
+%% tentukan
+%% latex: a. z_1+z_2
+%% latex: b. z_1 \times z_2
+%% latex: c. \frac{z_1}{z_2}
+%% latex: d. |z_1|   dan   |z_2|
+>z1=3+4i;
+>z2=1-2i;
+>z1+z2
+4+2i
+>z1*z2
+11-2i
+>z1/z2
+-1+2i
+>abs(z1)
+5
+>abs(z2)
+2.23606797749979
+% 
+% 9. Tentukan konjugat dari z=-5+12i
+%% dan hitung juga akar dari (-16)
+>z=-5+12i;
+>conj(z)
+-5-12i
+>sqrt(complex(-16))
+2.449293598294706e-16+4i
+% 
+% 10. Jabarkan (2x-3y)^3
+>$&expand((2*x-3*y)^3)
+ %image% 3-4-010.png
+% // latex: -27\,y^3+54\,x\,y^2-36\,x^2\,y+8\,x^3
+% 
+% 11. Faktorkan x^3-27
+>$&factor(x^3-27)
+ %image% 3-4-011.png
+% // latex: \left(x-3\right)\,\left(x^2+3\,x+9\right)
+% 
+% 12. Tentukan turunan dari 
+%% latex: f(x)=x^4-3x^2+2x-1
+>&diff(x^4-3*x^2+2*x-1, x)
+
+                               3
+                            4 x  - 6 x + 2
+
+% 
+% 13. Sederhanakan
+%% latex: \frac{x^2-9}{x^2+6x+9}
+>&radcan(x^2-9/x^2+6*x+9)
+
+                          4      3      2
+                         x  + 6 x  + 9 x  - 9
+                         --------------------
+                                   2
+                                  x
+
+% 14. Definisikan fungsi 
+%% latex: g(x)=x^3-2x^2+x-1
+%% hitunglah g(3) dan g(0.5)
+>function g(x):=x^3-2*x^2+x-1
+>g(3)
+11
+>g(0.5)
+-0.875
+% 
+% 15. Buatlah fungsi dengan dua variabel 
+%% latex: h(x,y)=x^2+y^2
+%% hitunglah h(3,4)
+>function h(x,y):=x^2+y^2
+>h(3,4)
+25
+>
+% 
+% 17. Selesaikan persamaan berikut:
+%% latex: a. x^2-5x+6=0
+%% latex: b. \begin{cases} 2x+y=7\\x-y=2\end {cases}
+%% latex: c. x^3-6x^2+11x-6=0
+%% latex: d. \begin{cases} x^2+y^2=25\\x+y=7\end {cases}
+>$&solve(x^2-5*x+6=0,x)
+ %image% 3-4-012.png
+% // latex: \left[ x=3 , x=2 \right] 
+>$&solve([2*x+y=7, x-y=2],[x,y])
+ %image% 3-4-013.png
+% // latex: \left[ \left[ x=3 , y=1 \right]  \right] 
+>$&solve(x^3-6*x^2+11*x-6=0,x)
+ %image% 3-4-014.png
+% // latex: \left[ x=1 , x=2 , x=3 \right] 
+>$&solve([x^2+y^2=25, x+y=7],[x,y])
+ %image% 3-4-015.png
+% // latex: \left[ \left[ x=4 , y=3 \right]  , \left[ x=3 , y=4 \right]    \right] 
+% 
+% 18. Tentukan penyelesaian dari
+%% latex: a. x^2-4x+3>0
+%% latex: b. x^2+4x+7 \geq 5x+9
+>&load(fourier_elim)
+
+       C:/Program Files/Euler x64/maxima/share/maxima/5.35.1/share/fo\
+urier_elim/fourier_elim.lisp
+
+>$&fourier_elim([x^2-4*x+3>0],[x])
+ %image% 3-4-016.png
+% // latex: \left[ 3<x \right] \lor \left[ x<1 \right] 
+>$&fourier_elim([x^2+4*x+7 >= 5*x+9],[x])
+ %image% 3-4-017.png
+% // latex: \left[ x=-1 \right] \lor \left[ x=2 \right] \lor \left[ 2<x   \right] \lor \left[ x<-1 \right] 
+% 
+% 19. Diberikan matriks
+%% latex: A= \begin{matrix} 2&1\\5&3\end{matrix}   dan  B= \begin{matrix} 1&0\\2&4\end{matrix}   tentukan
+%% latex: a. A+B
+%% latex: b. A \times B
+%% latex: c. A^{-1}
+%% latex: Transpose dari A
+% 
+>A=[2,1;5,3];
+>B=[1,0;2,4];
+>A+B
+                      3                       1 
+                      7                       7 
+>A*B
+                      2                       0 
+                     10                      12 
+>inv(A)
+                      3                      -1 
+                     -5                       2 
+>A'
+                      2                       5 
+                      1                       3 
+% 
+% 20. Determinan dari matriks
+%% latex: C= \begin {matrix} 4&2\\ 1&3 \end {matrix}
+>C=[4,2;1,3];
+>det(C)
+10
+% 
+% 21. Diberikan matriks
+%% latex: A= \begin {matrix} 1&2\\3&4 \end {matrix}
+%% Hitunglah
+%% latex: a. A\cdot A
+%% latex: b. A*A
+%% latex: c. A^2
+%% latex: d. power (A,2)
+>A=[1,2;3,4];
+>A.A
+                      7                      10 
+                     15                      22 
+>A*A
+                      1                       4 
+                      9                      16 
+>A^2
+                      1                       4 
+                      9                      16 
+>power(A,2)
+                      7                      10 
+                     15                      22 
+% 
+% 22. Buatlah vektor v=1:10 hitunglah
+%% latex: a. v^2
+%% latex: b. \sqrt v
+%% latex: c. sin(v)
+%% latex: d. 2^v
+>v=1:10
+[1,  2,  3,  4,  5,  6,  7,  8,  9,  10]
+>v^2
+[1,  4,  9,  16,  25,  36,  49,  64,  81,  100]
+>sqrt(v)
+[1,  1.414213562373095,  1.732050807568877,  2,  2.23606797749979,
+2.449489742783178,  2.645751311064591,  2.82842712474619,  3,
+3.16227766016838]
+>sin(v)
+[0.8414709848078965,  0.9092974268256817,  0.1411200080598672,
+-0.7568024953079282,  -0.9589242746631385,  -0.2794154981989259,
+0.6569865987187891,  0.9893582466233818,  0.4121184852417566,
+-0.5440211108893698]
+>2^v
+[2,  4,  8,  16,  32,  64,  128,  256,  512,  1024]
+% 
+% 23. Hitunglah hasil dari (1:3)*(1:3)'
+>(1:3)*(1:3)'
+Real 3 x 3 matrix
+
+                      1     ...
+                      2     ...
+                      3     ...
+% 
+% 24. Modal awal Rp10.000.000 dengan bunga 5% per tahun. Berapakah modal
+% setelah 8 tahun?
+% 
+>1000000*(1+0.05)^8
+1477455.443789063
+% Jadi, modal setelah 8 tahun adalah Rp 14.774.554,44
+% 
+% 25. Sebuah investadi tumbuh dengan rumus
+%% latex: A(t)=2000(1.08)^t
+%% Hitunglah nilai investasi setelah 5 tahun!
+>2000*(1.08)^5
+2938.656153600001
+% Jadi, nilai investasi setealh 5 tahun adalah 2.938,66
+% 
+% 
+% 
+% * KESIMPULAN
+% 
+% Euler Math Toolbox (EMT) merupakan perangkat lunak matematika
+% (open-source) yang sangat efektif untuk komputasi aljabar karena mampu
+% menggabungkan perhitungan numerik dan simbolik secara terintegrasi
+% melalui Computer Algebra System (CAS) Maxima.
+% 
+% Dalam catatan ini, telah dibahas delapan materi utama, yaitu: (1)
+% Operasi Bentuk Aljabar, yang meliputi menyederhanakan, menjabarkan
+% dengan `expand()`, dan memfaktorkan dengan `factor()`; (2) Command
+% Line, yang mencakup penggunaan operator `=`, `:=`, `&=`, simbol `%`
+% untuk merujuk hasil sebelumnya, serta urutan eksekusi perintah; (3)
+% Fungsi Matematika, yang menyediakan fungsi trigonometri, logaritma,
+% eksponensial, akar, pembulatan, dan penampilan hasil dalam bentuk
+% pecahan eksak; (4) Bilangan Kompleks, yang mendukung operasi
+% penjumlahan, perkalian, konjugat, modulus, dan argumen dengan satuan
+% imajiner `I`; (5) Matematika Simbolik, yang memanfaatkan Maxima untuk
+% menjabarkan, menyederhanakan (`ratsimp()`), menurunkan (`diff()`), dan
+% mengintegralkan (`integrate()`) ekspresi aljabar; (6) Fungsi Buatan
+% Sendiri, yang dapat didefinisikan sebagai fungsi numerik (`function
+% f(x) := ...`) maupun simbolik (`f(x) &= ...`) serta mendukung
+% vektorisasi otomatis; (7) Persamaan, yang dapat diselesaikan baik
+% secara linear, kuadrat, polinomial, maupun sistem persamaan
+% menggunakan `solve()`; dan (8) Pertidaksamaan, yang diselesaikan
+% dengan bantuan `fourier_elim()` untuk berbagai jenis pertidaksamaan
+% termasuk sistem dan nilai mutlak.
+% 
+% Selain kedelapan materi tersebut, catatan ini juga dilengkapi dengan
+% materi pendukung mengenai matriks dan vektor, operasi
+% elemen-per-elemen, vektorisasi, serta penerapan aljabar, dalam
+% kehidupan sehari-hari seperti perhitungan bunga majemuk. Secara
+% keseluruhan, EMT terbukti sebagai alat bantu yang powerful, fleksibel,
+% dan mudah dipelajari—dengan sintaks yang mirip MATLAB—sehingga sangat
+% direkomendasikan untuk digunakan dalam pembelajaran, penelitian, dan
+% penyelesaian berbagai permasalahan matematika, khususnya di bidang
+% aljabar dan komputasi simbolik.
+>
